@@ -1,0 +1,90 @@
+# raea as people install it, for each system, from a tag. It's signed and published where the keys are, which isn't
+# here: deploy/engine/release.sh.
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  # Windows' FFmpeg, which is built on a Linux
+  ffmpeg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq gcc-mingw-w64-x86-64 libz-mingw-w64-dev nasm pkg-config python3-venv
+          deploy/engine/ffmpeg.sh deploy/out/ffmpeg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg
+          retention-days: 14
+          path: deploy/out/ffmpeg
+  engine:
+    needs: ffmpeg
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2025, name: windows-x86_64, pack: zip }
+          - { os: macos-15, name: macos-arm64, pack: tar.gz }
+          - { os: ubuntu-24.04, name: linux-x86_64, pack: tar.gz }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      RAEA_VERSION: 0.0.0
+      FILE: raea-0.0.0-${{ matrix.name }}.${{ matrix.pack }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - if: runner.os == 'Windows'
+        uses: actions/download-artifact@v4
+        with:
+          name: ffmpeg
+          path: deploy/out/ffmpeg
+      # raea is tried as it's packed, so what it wants of a Linux is there first
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg mesa-vulkan-drivers libasound2t64 libpipewire-0.3-0 bubblewrap socat python3-venv libavfilter-dev libavformat-dev libva-dev
+      - run: |
+          [ "$RUNNER_OS" != macOS ] || deploy/engine/ffmpeg.sh deploy/out/ffmpeg
+          bun deploy/engine/pack.mjs deploy/out/ffmpeg
+          mkdir deploy/out/v0.0.0 && mv "deploy/out/raea.${{ matrix.pack }}" "deploy/out/v0.0.0/$FILE"
+          cd deploy/out/v0.0.0 && if command -v sha256sum >/dev/null; then sha256sum "$FILE"; else shasum -a 256 "$FILE"; fi >"$FILE.sha256"
+          ls -l
+      # what follows is as on the computer of somebody who has none of this: raea.io's own installer, then a film
+      - if: runner.os != 'Windows'
+        run: |
+          curl -fsSL https://raea.io/install | RAEA_DOWNLOAD="file://$PWD/deploy/out" sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:RAEA_DOWNLOAD = "$PWD/deploy/out"
+          irm https://raea.io/install.ps1 | iex
+          "$HOME/.raea/bin" >> $env:GITHUB_PATH
+      - run: |
+          mkdir "$RUNNER_TEMP/new" && cd "$RUNNER_TEMP/new"
+          printf '%s\n' 'import { film } from "raea";' 'export default film({ width: 640, height: 360, frames: 60, view: () => <div style={{ fontSize: 60, color: "white" }}>Hello</div> });' > hello.tsx
+          raea render hello.tsx -o hello.mp4 && ls -l hello.mp4
+          raea help | head -3
+          test -f ~/.claude/skills/raea/SKILL.md
+      # what works in it too, with nobody's account: tests/agents/agents.mjs
+      - run: |
+          # Claude does without a sandbox, as an Ubuntu has none, and Codex on Linux needs it
+          bun tests/agents/agents.mjs claude "$HOME/.raea/share/raea"
+          [ "$RUNNER_OS" != Linux ] || sudo sysctl -qw kernel.apparmor_restrict_unprivileged_userns=0
+          bun tests/agents/agents.mjs codex "$HOME/.raea/share/raea"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          retention-days: 14
+          compression-level: 0
+          path: deploy/out/v0.0.0/raea-*

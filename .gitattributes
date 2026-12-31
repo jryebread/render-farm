@@ -1,0 +1,6 @@
+# read the same on every system
+* text=auto eol=lf
+*.tza binary
+# what Slang makes of the Slang (deploy/engine/rays.sh)
+sdk/rays/clean.wgsl linguist-generated=true
+sdk/rays/rays.wgsl linguist-generated=true
