@@ -1,0 +1,55 @@
+# Check every change for private names and secrets, then its types and form. A README edit alone can stop at the first.
+# The tests are run on the computer a change is made on, with `bun test tests/unit`.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      readme_only: ${{ steps.changes.outputs.readme_only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          v=8.30.1
+          curl -fsSL --retry 3 --retry-all-errors https://github.com/gitleaks/gitleaks/releases/download/v$v/gitleaks_${v}_linux_x64.tar.gz | tar -xz -C /usr/local/bin gitleaks
+      # the names are in a private list, which somebody else's pull request can't read: there it's only the patterns
+      - id: changes
+        env:
+          NAMES: ${{ secrets.RENDERFARM_GUARD_NAMES }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$NAMES" ]; then printf '%s\n' "$NAMES" > "$RUNNER_TEMP/names"; export RENDERFARM_GUARD_NAMES="$RUNNER_TEMP/names"; fi
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            if [[ $(git diff --name-status --no-renames "$BASE" HEAD) == $'M\tREADME.md' ]]; then
+              echo "readme_only=true" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            BASE=$(git rev-parse HEAD~1)
+          fi
+          tests/guard.sh range "$BASE..HEAD"
+  gates:
+    needs: guard
+    if: needs.guard.outputs.readme_only != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - run: bunx biome format . && bunx tsc -p . && bunx tsc -p ui
+      - run: bun test tests/unit/style.test.mjs
+      - run: deploy/engine/rays.sh same

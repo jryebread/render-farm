@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "lib": ["es2024", "dom"],
+    "types": ["bun", "@webgpu/types"],
+    "jsx": "preserve",
+    "jsxImportSource": "renderfarm",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "noUnusedLocals": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "paths": {
+      "renderfarm": ["./sdk/index.tsx"],
+      "renderfarm/automation": ["./sdk/automation.d.ts"],
+      "renderfarm/jsx-runtime": ["./sdk/jsx.d.ts"]
+    }
+  },
+  "include": ["sdk", "zoo", "tests"]
+}

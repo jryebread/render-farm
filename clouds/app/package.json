@@ -1,0 +1,8 @@
+{
+  "name": "renderfarm-data",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "convex": "1.52.0"
+  }
+}
