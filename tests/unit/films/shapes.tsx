@@ -1,5 +1,5 @@
 // A box and a ring, a title that passes through them, a lens that bends it all.
-import { film, ramp, type Shader, spring, useFrame } from "raea";
+import { film, ramp, type Shader, spring, useFrame } from "renderfarm";
 import { vec3 } from "three/tsl";
 
 const lens: Shader = (picture, { amount }) => {

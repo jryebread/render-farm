@@ -6,7 +6,7 @@ icon: M4 13h16v6H4zM7 16h6M17 16h.01M8 5h8
 ## Use it
 
 ```tsx
-import { Toast, toast } from "@/components/raea/toast";
+import { Toast, toast } from "@/components/renderfarm/toast";
 
 // once, at the end of the page
 <Toast />

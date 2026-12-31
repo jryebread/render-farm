@@ -63,7 +63,7 @@ function Choose(p: { space: Space }) {
         onBack={() => go(p.space.name)}
       />
       <div class="page">
-        <h2>What should raea make?</h2>
+        <h2>What should renderfarm make?</h2>
         {/* rows that come out even: two and two, not three and one */}
         <div
           class={["made stack", { lots: n() > 4 }]}
@@ -83,7 +83,7 @@ function Choose(p: { space: Space }) {
                 fallback={
                   <span>
                     <b>Something else</b>
-                    Write down what you want, and raea makes it.
+                    Write down what you want, and renderfarm makes it.
                   </span>
                 }
               >
@@ -244,7 +244,7 @@ export function Fill(p: { space: Space; product?: Product; title?: string; onDon
                 return (
                   <div class={["differs", `t${i % 6}`]}>
                     <input
-                      class="raea-input"
+                      class="renderfarm-input"
                       aria-label="What differs"
                       placeholder="Opening"
                       autocomplete="off"
@@ -252,7 +252,7 @@ export function Fill(p: { space: Space; product?: Product; title?: string; onDon
                       onInput={(e) => put({ name: e.currentTarget.value.replace(/[^\w -]/g, "") })}
                     />
                     <input
-                      class="raea-input"
+                      class="renderfarm-input"
                       aria-label="Its values, with commas between"
                       placeholder="the price, a vet, a question"
                       autocomplete="off"

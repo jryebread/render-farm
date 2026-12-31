@@ -11,7 +11,7 @@ type Own = {
 export type SectionProps = Own & Omit<ComponentProps<"section">, keyof Own>;
 /** A part of a page under its own heading. */
 export const Section = ({ title, count, className, children, ...rest }: SectionProps) => (
-  <section {...rest} className={cx("raea raea-section", className)}>
+  <section {...rest} className={cx("renderfarm renderfarm-section", className)}>
     <h2>
       {title}
       {count !== undefined && <small>{count}</small>}

@@ -36,7 +36,7 @@ let c: ReturnType<typeof dlopen<typeof shapes>>["symbols"], device: GPUDevice;
 export function begin(): boolean {
   const lib = `frames.${process.platform === "darwin" ? "dylib" : "so"}`,
     at =
-      process.env.RAEA_VIDEO_DEVICE !== "" &&
+      process.env.RENDERFARM_VIDEO_DEVICE !== "" &&
       (process.env.PATH ?? "")
         .split(delimiter)
         .map((d) => join(d, lib))

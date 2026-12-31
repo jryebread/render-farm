@@ -60,10 +60,12 @@ const LEFT = ["library.tsx ask", "people.tsx field", "share.tsx field"];
 test("nothing is built twice", () => {
   for (const [file, text] of views) {
     if (file === "parts.tsx") continue;
-    for (const [, kind] of text.matchAll(/<[a-z]+\b[^>]*?class="[^"]*\braea raea-([a-z]+)/g))
+    for (const [, kind] of text.matchAll(
+      /<[a-z]+\b[^>]*?class="[^"]*\brenderfarm renderfarm-([a-z]+)/g,
+    ))
       assert.ok(
         LEFT.includes(`${file} ${kind}`),
-        `${file} makes its own .raea-${kind}: the library has one`,
+        `${file} makes its own .renderfarm-${kind}: the library has one`,
       );
   }
 });

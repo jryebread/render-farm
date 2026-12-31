@@ -1,4 +1,4 @@
-.raea-say {
+.renderfarm-say {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -18,7 +18,7 @@
     background: none;
     box-shadow: none;
   }
-  > .raea-face {
+  > .renderfarm-face {
     margin-left: 4px;
   }
   > button[type="submit"] {

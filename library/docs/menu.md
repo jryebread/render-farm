@@ -6,8 +6,8 @@ icon: M5 4h14v16H5zM8.5 8.5h7M8.5 12h7M8.5 15.5h4
 ## Use it
 
 ```tsx
-import { IconButton } from "@/components/raea/button";
-import { Menu, menu } from "@/components/raea/menu";
+import { IconButton } from "@/components/renderfarm/button";
+import { Menu, menu } from "@/components/renderfarm/menu";
 
 // once, at the end of the page
 <Menu />

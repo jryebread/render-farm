@@ -1,4 +1,4 @@
-// Applications: only raea's own people make them and put them live, a workspace's people see the live one, and nobody else sees any.
+// Applications: only renderfarm's own people make them and put them live, a workspace's people see the live one, and nobody else sees any.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -14,7 +14,7 @@ put("oak/people/di.md", person("di@oak.example", "role: client\nspaces: [cedar]\
 put("oak/people/bo.md", person("bo@oak.example"));
 put("oak/logo.png", "LOGO");
 put("elm/people/cy.md", person("cy@elm.example", "role: admin\n"));
-let who = "zed@raea.example";
+let who = "zed@renderfarm.example";
 const workos = Bun.serve({
   port: 0,
   async fetch(req) {
@@ -34,8 +34,9 @@ const back = lend({
   WORKOS_API_KEY: "x",
   WORKOS_CLIENT_ID: "y",
   WORKOS_API: `http://localhost:${workos.port}`,
-  RAEA_STAFF: "zed@raea.example",
-  RAEA_MODELS: process.env.RAEA_MODELS ?? join(process.env.HOME, ".cache/raea/models"),
+  RENDERFARM_STAFF: "zed@renderfarm.example",
+  RENDERFARM_MODELS:
+    process.env.RENDERFARM_MODELS ?? join(process.env.HOME, ".cache/renderfarm/models"),
 });
 const { serve } = await import("../../sdk/serve.ts"),
   s = serve(root, { port: 0 });
@@ -56,7 +57,7 @@ const get = (path, cookie = "", o = {}) =>
       );
     return r.headers
       .getSetCookie()
-      .find((c) => c.startsWith("raea="))
+      .find((c) => c.startsWith("renderfarm="))
       .split(";")[0];
   },
   tell = (cookie, body, headers) =>
@@ -64,12 +65,16 @@ const get = (path, cookie = "", o = {}) =>
   page = "<!doctype html><title>SHOTS</title>",
   shots = { of: "oak", id: "shots" };
 const [zed, ann, di, cy, bo] = await Promise.all(
-  ["zed@raea.example", "ann@oak.example", "di@oak.example", "cy@elm.example", "bo@oak.example"].map(
-    signIn,
-  ),
+  [
+    "zed@renderfarm.example",
+    "ann@oak.example",
+    "di@oak.example",
+    "cy@elm.example",
+    "bo@oak.example",
+  ].map(signIn),
 );
 
-test("only raea's own people make one, and nobody sees it until it's live", async () => {
+test("only renderfarm's own people make one, and nobody sees it until it's live", async () => {
   for (const [c, status] of [
     ["", 401],
     [ann, 403],
@@ -193,9 +198,9 @@ test("an agent does all of it with the kit", async () => {
       const p = Bun.spawn([process.execPath, kit, ...a], {
         env: {
           ...process.env,
-          RAEA_APP: s.url.replace(/\/$/, ""),
-          RAEA_HOME: join(desk.root, "home"),
-          RAEA_NO_BROWSER: "1",
+          RENDERFARM_APP: s.url.replace(/\/$/, ""),
+          RENDERFARM_HOME: join(desk.root, "home"),
+          RENDERFARM_NO_BROWSER: "1",
         },
         stderr: "pipe",
       });
@@ -218,10 +223,10 @@ test("an agent does all of it with the kit", async () => {
   assert.match(await part("live", dir, "0"), /is down/);
   assert.match(await part("screen", join(desk.root, "plan")), /goes in the screens folder/);
   assert.ok(!existsSync(join(desk.root, "plan")));
-  // and somebody who isn't raea's own can't, whoever they run
+  // and somebody who isn't renderfarm's own can't, whoever they run
   who = "ann@oak.example";
   clear(join(desk.root, "home"));
-  assert.match(await part("put", dir), /whoever looks after raea/);
+  assert.match(await part("put", dir), /whoever looks after renderfarm/);
   const how = await (await get("agents.md")).text();
   assert.ok(how.includes(`${new URL(s.url).origin}`) && !/\bAPP\b/.test(how));
 });

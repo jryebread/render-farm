@@ -1,4 +1,4 @@
-.raea-button {
+.renderfarm-button {
   position: relative;
   display: inline-flex;
   flex: none;
@@ -71,7 +71,7 @@
   }
 }
 /* a dot or a number on a corner: something's here for you */
-.raea-dot {
+.renderfarm-dot {
   position: absolute;
   top: -2px;
   right: -2px;

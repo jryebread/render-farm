@@ -6,7 +6,7 @@ icon: M4 4h16v9h-6l-2 3-2-3H4zM10 20h4
 ## Use it
 
 ```tsx
-import { Tooltip } from "@/components/raea/tooltip";
+import { Tooltip } from "@/components/renderfarm/tooltip";
 
 // once, at the end of the page
 <Tooltip />

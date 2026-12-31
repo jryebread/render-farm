@@ -29,7 +29,7 @@ export function whom(l: Loaded) {
     own = all.filter((w) => said.includes(bare(w.link)));
   return own.length ? own : after(l) ? all : [];
 }
-/** A site's own small picture, before raea has read it. */
+/** A site's own small picture, before renderfarm has read it. */
 export const Site = (p: { of: string }) => {
   const [none, setNone] = createSignal(false),
     host = () => bare(p.of).split("/")[0];

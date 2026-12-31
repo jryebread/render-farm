@@ -12,7 +12,7 @@ type Own = {
 export type EmptyProps = Own & Omit<JSX.IntrinsicElements["div"], keyof Own>;
 /** Nothing's here: why, and what would change that. */
 export const Empty = (p: EmptyProps) => (
-  <div {...omit(p, "lead", "action", "children")} class={["raea raea-empty", p.class]}>
+  <div {...omit(p, "lead", "action", "children")} class={["renderfarm renderfarm-empty", p.class]}>
     {p.lead}
     <p>{p.children}</p>
     {p.action}

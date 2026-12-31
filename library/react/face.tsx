@@ -19,7 +19,7 @@ export const Face = ({ photo, label, size, className, style, children, ...rest }
     role={label ? "img" : undefined}
     aria-label={label}
     {...rest}
-    className={cx("raea raea-face", className)}
+    className={cx("renderfarm renderfarm-face", className)}
     style={{ "--size": size && `${size}px`, ...style } as CSSProperties}
   >
     {photo ? <img src={photo} alt="" /> : (children ?? <Icon name="user" />)}
@@ -31,7 +31,7 @@ export type FacesProps = OwnFaces & Omit<ComponentProps<"span">, keyof OwnFaces 
 /** A few people, one over the edge of the next. */
 export const Faces = ({ items, most = 3, className, ...rest }: FacesProps) =>
   items.length > 0 && (
-    <span {...rest} className={cx("raea raea-faces", className)}>
+    <span {...rest} className={cx("renderfarm renderfarm-faces", className)}>
       {items.slice(0, most).map((i) => (
         <Face key={i.id} photo={i.photo} />
       ))}

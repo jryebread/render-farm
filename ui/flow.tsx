@@ -81,7 +81,7 @@ export const productOf = (l: { stage: { product?: string } }) =>
 /** Whose turn a step is, as a picture. */
 export const Whose = (p: { step: Step }) => (
   <Show
-    when={!["client", "send", "raea"].includes(p.step.by)}
+    when={!["client", "send", "renderfarm"].includes(p.step.by)}
     fallback={
       <Photo>
         <Icon name={p.step.by === "send" ? "send" : p.step.by === "client" ? "eye" : "start"} />
@@ -96,8 +96,8 @@ export const whose = (s: Step) =>
     ? "whoever it’s for"
     : s.by === "send"
       ? "sent"
-      : s.by === "raea"
-        ? "raea"
+      : s.by === "renderfarm"
+        ? "renderfarm"
         : person(s.by).name;
 
 const KINDS: Record<Question["kind"], [string, IconName]> = {
@@ -349,7 +349,7 @@ export function Engine(p: { fresh?: boolean }) {
       ) : (
         <None>
           Nothing here yet. Say below what you make for people, and what happens on the way, and
-          raea draws it.
+          renderfarm draws it.
         </None>
       )}
       <Show when={at()}>
@@ -497,7 +497,7 @@ const OneOf = (p: { of: Spot }) => (
 /** The line under a part's name: whose turn it is there, or where it goes. */
 const under = ({ step, start }: Spot) => {
   if (start) return says(start);
-  if (!step || step.by === "raea") return;
+  if (!step || step.by === "renderfarm") return;
   return step.by === "send"
     ? step.to.map(sentTo).join(", ") || "Nowhere yet"
     : step.by === "client"
@@ -541,15 +541,15 @@ const Asked = (p: { ideate: boolean }) => (
     <h2>{p.ideate ? "Ideate" : "New project"}</h2>
     <p>
       {p.ideate
-        ? "Talk an idea through, or type it, and the brief is written as you go. It picks which of these it should be. If none fits, raea makes it as its own thing, without these steps."
-        : "Pick what to make and fill in its form. If something’s missing, raea asks whoever sent it, and waits."}
+        ? "Talk an idea through, or type it, and the brief is written as you go. It picks which of these it should be. If none fits, renderfarm makes it as its own thing, without these steps."
+        : "Pick what to make and fill in its form. If something’s missing, renderfarm asks whoever sent it, and waits."}
     </p>
     <Button kind="main" icon="plus" onClick={(e) => startIn(e, ...(p.ideate ? ["~ideate"] : []))}>
       Start one
     </Button>
   </>
 );
-/** A product: its form, what raea is told of it, and the way to start one. */
+/** A product: its form, what renderfarm is told of it, and the way to start one. */
 function Read(p: { of: Product; onStart: (name: string) => void }) {
   return (
     <>
@@ -567,9 +567,9 @@ function Read(p: { of: Product; onStart: (name: string) => void }) {
         </Rows>
       </Section>
       <Starts of={p.of} onAt={p.onStart} />
-      {!!p.of.budget && <p>raea asks before agents use more than ${p.of.budget} on one.</p>}
+      {!!p.of.budget && <p>renderfarm asks before agents use more than ${p.of.budget} on one.</p>}
       <Show when={p.of.text}>
-        <Section title="What raea keeps to">
+        <Section title="What renderfarm keeps to">
           <Words of={p.of.text} />
         </Section>
       </Show>
@@ -584,7 +584,7 @@ function Does(p: { of: Step; on: Loaded[] }) {
         {(src) => <img class="cover" src={src()} alt="" />}
       </Show>
       <h2>{p.of.title}</h2>
-      <Show when={p.of.by !== "raea"}>
+      <Show when={p.of.by !== "renderfarm"}>
         <div class="named across line">
           <Whose step={p.of} />
           {p.of.by === "send"
@@ -716,7 +716,7 @@ function Change(p: {
           {(q, i) => (
             <div class="asks">
               <input
-                class="raea-input"
+                class="renderfarm-input"
                 aria-label="Question"
                 value={q().name}
                 onChange={(e) =>
@@ -770,14 +770,14 @@ function Change(p: {
               />
               {q().kind === "one" ? (
                 <input
-                  class="raea-input"
+                  class="renderfarm-input"
                   aria-label="The choices"
                   value={q().of.join(", ")}
                   onChange={(e) => form(i, { of: typed(e.currentTarget.value) })}
                 />
               ) : (
                 <input
-                  class="raea-input"
+                  class="renderfarm-input"
                   aria-label="A word of help"
                   placeholder="A word of help"
                   value={q().says ?? ""}
@@ -839,7 +839,7 @@ function Change(p: {
                 .steps.filter((s) => !p.of.path.includes(s.name))
                 .map((s) => ({ label: s.title, onPick: () => path([...p.of.path, s.name]) })),
               [
-                fresh("Something raea does", "raea", "start"),
+                fresh("Something renderfarm does", "renderfarm", "start"),
                 fresh("Someone decides", here().person, "user"),
                 fresh("Something is sent", "send", "send"),
               ],
@@ -849,7 +849,7 @@ function Change(p: {
           Add a step
         </Button>
       </Section>
-      <Field label="What raea keeps to">
+      <Field label="What renderfarm keeps to">
         <Input rows={6} value={p.of.text} onChange={(t) => void body(t, p.of.form)} />
       </Field>
       <Button
@@ -889,7 +889,7 @@ function Alter(p: { of: Step }) {
       </Field>
       <Field label="Who does it">
         <select value={p.of.by} onChange={(e) => put("by", e.currentTarget.value)}>
-          <option value="raea">raea</option>
+          <option value="renderfarm">renderfarm</option>
           <For each={here().people}>{(w) => <option value={w.name}>{w.title}</option>}</For>
           <option value="client">Whoever it’s for</option>
           <option value="send">Nobody, it’s sent</option>
@@ -898,7 +898,7 @@ function Alter(p: { of: Step }) {
       <Field label="What a project says while it’s here">
         <Input value={p.of.says} onChange={(t) => put("says", t)} />
       </Field>
-      <Show when={p.of.by !== "raea"}>
+      <Show when={p.of.by !== "renderfarm"}>
         <Field label={p.of.by === "send" ? "Where it goes" : "How they’re told"}>
           <Input
             value={p.of.to.join(", ")}
@@ -907,9 +907,9 @@ function Alter(p: { of: Step }) {
           />
         </Field>
       </Show>
-      <Show when={p.of.by === "raea" && (here().apps || tools().length)}>
+      <Show when={p.of.by === "renderfarm" && (here().apps || tools().length)}>
         <fieldset class="chips">
-          <legend>What raea may use here</legend>
+          <legend>What renderfarm may use here</legend>
           <For each={p.of.apps}>
             {(a) => (
               <Chip
@@ -944,7 +944,7 @@ function Alter(p: { of: Step }) {
             {(w, i) => (
               <div class="asks">
                 <input
-                  class="raea-input"
+                  class="renderfarm-input"
                   aria-label="What has to be so"
                   value={w().when}
                   onChange={(e) =>
@@ -962,7 +962,7 @@ function Alter(p: { of: Step }) {
                   }
                 />
                 <select
-                  class="raea-input"
+                  class="renderfarm-input"
                   aria-label="Where it goes then"
                   value={w().to}
                   onChange={(e) => way(i, { to: e.currentTarget.value })}

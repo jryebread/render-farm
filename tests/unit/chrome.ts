@@ -13,7 +13,7 @@ export const CHROME = [
 const nap = (ms: number) => new Promise((go) => setTimeout(go, ms));
 
 export async function chrome(url: string, flags: string[] = []) {
-  const dir = mkdtempSync(join(tmpdir(), "raea-player-")),
+  const dir = mkdtempSync(join(tmpdir(), "renderfarm-player-")),
     program = spawn(
       CHROME!,
       [

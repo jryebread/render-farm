@@ -36,10 +36,10 @@ const { root, put } = folder("verdict"),
 let s, back;
 beforeAll(() => {
   back = lend({
-    RAEA_OUTSIDE: `http://localhost:${others.port}`,
+    RENDERFARM_OUTSIDE: `http://localhost:${others.port}`,
     COMPOSIO_API_KEY: "test",
     ZERNIO_API_KEY: "test",
-    RAEA_MINUTE: "50",
+    RENDERFARM_MINUTE: "50",
   });
 });
 afterAll(() => {

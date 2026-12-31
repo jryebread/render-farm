@@ -23,7 +23,7 @@ export function Tag(p: TagProps) {
       fallback={
         <span
           {...(rest as JSX.IntrinsicElements["span"])}
-          class={["raea raea-tag", p.class]}
+          class={["renderfarm renderfarm-tag", p.class]}
           data-tone={p.tone}
         >
           {p.children}
@@ -39,7 +39,12 @@ export function Tag(p: TagProps) {
         </span>
       }
     >
-      <button type="button" {...rest} class={["raea raea-tag", p.class]} data-tone={p.tone}>
+      <button
+        type="button"
+        {...rest}
+        class={["renderfarm renderfarm-tag", p.class]}
+        data-tone={p.tone}
+      >
         {p.children}
       </button>
     </Show>

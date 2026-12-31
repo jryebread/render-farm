@@ -1,11 +1,11 @@
-.raea-top {
+.renderfarm-top {
   display: flex;
   flex: none;
   align-items: center;
   gap: 8px;
   height: 64px;
   padding: 0 var(--edge);
-  > .raea-button:first-child {
+  > .renderfarm-button:first-child {
     margin-left: -8px;
   }
   h1 {
@@ -22,7 +22,7 @@
     gap: 12px;
     min-width: 0;
     max-width: 100%;
-    .raea-logo {
+    .renderfarm-logo {
       --size: 28px;
     }
     &:is(button) {
@@ -49,16 +49,16 @@
     .who {
       justify-self: start;
     }
-    &:has(> .raea-button:first-child) {
+    &:has(> .renderfarm-button:first-child) {
       grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
     }
   }
 }
 @media (width < 1400px) {
   /* what has an icon goes by it, so the tabs have room */
-  .raea-top:where([data-tabbed])
+  .renderfarm-top:where([data-tabbed])
     > .does
-    > .raea-button:where([data-kind="solid"]):has(> .raea-icon) {
+    > .renderfarm-button:where([data-kind="solid"]):has(> .renderfarm-icon) {
     justify-content: start;
     width: var(--key-size);
     padding: 0 calc((var(--key-size) - 16px) / 2 - 1px);
@@ -68,14 +68,14 @@
   }
 }
 @media (width < 1024px) {
-  .raea-top[data-tabbed] {
+  .renderfarm-top[data-tabbed] {
     grid-template-columns: minmax(0, 1fr) auto;
-    &:has(> .raea-button:first-child) {
+    &:has(> .renderfarm-button:first-child) {
       grid-template-columns: auto minmax(0, 1fr) auto;
     }
     height: auto;
     padding-block: 12px;
-    .raea-segment {
+    .renderfarm-segment {
       grid-row: 2;
       grid-column: 1 / -1;
     }

@@ -30,7 +30,7 @@ export const Top = (p: TopProps) => {
   return (
     <header
       {...omit(p, "title", "lead", "onBack", "onTitle", "beside", "tabs", "words", "children")}
-      class={["raea raea-top", p.class]}
+      class={["renderfarm renderfarm-top", p.class]}
       data-tabbed={p.tabs ? "" : undefined}
     >
       {p.onBack && (

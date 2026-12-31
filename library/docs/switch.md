@@ -6,8 +6,8 @@ icon: M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7M16 12h.01
 ## Use it
 
 ```tsx
-import { Row } from "@/components/raea/row";
-import { Switch } from "@/components/raea/switch";
+import { Row } from "@/components/renderfarm/row";
+import { Switch } from "@/components/renderfarm/switch";
 
 <Row title="Tell me by email" note="When somebody comments" control>
   <Switch value={mail} onChange={setMail} />

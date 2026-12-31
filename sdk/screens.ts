@@ -1,6 +1,6 @@
 // Applications: screens made for one workspace, which its people find in their sidebar. Each version is one page, with all of its own in it.
-// raea's own people put them there (the door says who that is), and which version is live, if any. A screen is shown walled off: it can't
-// read raea, or be read by it, and has only what ui/screens.tsx hands it.
+// renderfarm's own people put them there (the door says who that is), and which version is live, if any. A screen is shown walled off: it can't
+// read renderfarm, or be read by it, and has only what ui/screens.tsx hands it.
 import {
   existsSync,
   mkdirSync,

@@ -40,7 +40,7 @@ export function Card({
   return (
     <div
       {...rest}
-      className={cx("raea raea-card", className)}
+      className={cx("renderfarm renderfarm-card", className)}
       data-kind={kind}
       data-on={value ? "" : undefined}
     >
@@ -88,5 +88,5 @@ export function Card({
 }
 /** Cards in a grid. `--least` is how narrow one may get. */
 export const Cards = ({ className, ...rest }: ComponentProps<"div">) => (
-  <div {...rest} className={cx("raea raea-cards", className)} />
+  <div {...rest} className={cx("renderfarm renderfarm-cards", className)} />
 );

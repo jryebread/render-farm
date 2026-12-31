@@ -80,7 +80,7 @@ function Newest(p: { l: Loaded; a: Act }) {
         onOpen={open}
       />
       <Show when={p.a.ids.length > 1}>
-        <Button kind="ghost" class="raea-under" onClick={open}>
+        <Button kind="ghost" class="renderfarm-under" onClick={open}>
           {many(p.a.ids.length - 1, "more comment")}
         </Button>
       </Show>

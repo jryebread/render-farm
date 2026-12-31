@@ -30,8 +30,9 @@ const back = lend({
   WORKOS_API_KEY: "x",
   WORKOS_CLIENT_ID: "y",
   WORKOS_API: `http://localhost:${workos.port}`,
-  RAEA_STAFF: "zed@raea.example",
-  RAEA_MODELS: process.env.RAEA_MODELS ?? join(process.env.HOME, ".cache/raea/models"),
+  RENDERFARM_STAFF: "zed@renderfarm.example",
+  RENDERFARM_MODELS:
+    process.env.RENDERFARM_MODELS ?? join(process.env.HOME, ".cache/renderfarm/models"),
 });
 const { serve } = await import("../../sdk/serve.ts"),
   { engineFor } = await import("../../sdk/player/build.ts");
@@ -54,7 +55,7 @@ const get = (path, cookie, o = {}) =>
       to: back.headers.get("location"),
       cookie: back.headers
         .getSetCookie()
-        .find((c) => c.startsWith("raea="))
+        .find((c) => c.startsWith("renderfarm="))
         ?.split(";")[0],
     };
   };
@@ -62,7 +63,7 @@ const get = (path, cookie, o = {}) =>
 test("nobody goes in without signing in, and then only where there's a page for them", async () => {
   assert.equal((await get("@oak/api")).status, 401);
   assert.match((await get("@oak/")).headers.get("location"), /^\/sign-in\?to=/);
-  assert.equal((await get("@oak/api", "raea=e30.x")).status, 401, "a seal somebody made up");
+  assert.equal((await get("@oak/api", "renderfarm=e30.x")).status, 401, "a seal somebody made up");
   // but for the engine itself, which a film's frame asks for as nobody at all
   const { at } = await engineFor(true),
     engine = await get(`${at}start.js`, "", { headers: { origin: "null" } });
@@ -89,7 +90,7 @@ test("nobody goes in without signing in, and then only where there's a page for 
   put("oak/cedar/ad/brief.md", "---\n---\nOne to watch.");
   put(
     "oak/cedar/ad/video.tsx",
-    `import { film } from "raea"; export default film({ width: 96, height: 160, frames: 9, view: () => <div /> });`,
+    `import { film } from "renderfarm"; export default film({ width: 96, height: 160, frames: 9, view: () => <div /> });`,
   );
   const watched = await get("@oak/api/cedar/live?project=ad", bo.cookie),
     lines = watched.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -102,7 +103,7 @@ test("nobody goes in without signing in, and then only where there's a page for 
   assert.equal((await get("@oak/", nobody.cookie)).status, 403);
   // saying who you are doesn't make you them
   const liar = await get("@oak/api", bo.cookie, {
-    headers: { "x-raea-person": "ann", "x-raea-admin": "yes" },
+    headers: { "x-renderfarm-person": "ann", "x-renderfarm-admin": "yes" },
   });
   assert.equal((await liar.json()).person, "bo");
 });
@@ -138,16 +139,16 @@ test("only somebody who runs it says who's in it, and somebody taken out is out"
   const elsewhere = { origin: "https://elsewhere.example" };
   assert.equal(await write(ann, "cedar/x.md", "x", elsewhere), 403);
   const out = await get("sign-out", ann.cookie, { method: "POST" });
-  assert.match(out.headers.get("set-cookie"), /^raea=;.*Max-Age=0/);
+  assert.match(out.headers.get("set-cookie"), /^renderfarm=;.*Max-Age=0/);
 });
 
-test("something big comes in parts, and raea's own people may make a workspace", async () => {
-  const { cookie } = await signIn("zed@raea.example"),
+test("something big comes in parts, and renderfarm's own people may make a workspace", async () => {
+  const { cookie } = await signIn("zed@renderfarm.example"),
     part = (from, text, size = 6) =>
       get("@oak/files/cedar/big.txt", cookie, {
         method: "PUT",
         body: text,
-        headers: { "x-raea-part": `${from}/${size}` },
+        headers: { "x-renderfarm-part": `${from}/${size}` },
       }).then((r) => r.status);
   assert.deepEqual(
     [await part(0, "abc"), await part(4, "x"), await part(3, "def")],

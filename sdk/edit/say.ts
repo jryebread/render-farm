@@ -175,9 +175,9 @@ export const SAY: { [K in keyof Answers]: (d: Answers[K]) => string } = {
           words = r.transcribed
             ? `${r.words} words${r.voices > 1 ? ` by ${r.voices} people` : ""}${guessed.length ? ` (these had times that can't be right, so where they are is a guess: ${guessed.slice(0, 6).join(", ")}${r.fixed.length > 6 ? ` and ${r.fixed.length - 6} more` : ""})` : ""}`
             : r.hears
-              ? `no words (${r.deaf}): raea add it again, or put a transcript at ${r.file.replace(/\.[^.]+$/, ".words.json")}`
+              ? `no words (${r.deaf}): renderfarm add it again, or put a transcript at ${r.file.replace(/\.[^.]+$/, ".words.json")}`
               : "no sound";
-        return `s${r.id}  ${r.file} ${r.how}: ${r.seconds.toFixed(2)} s, ${words}${r.shots ? `, already cut in ${r.shots} places` : ""}${r.blind ? `, but not looked at, so it isn't framed on anyone: ${r.blind}. raea add it again` : r.people ? "" : ", no one seen"}`;
+        return `s${r.id}  ${r.file} ${r.how}: ${r.seconds.toFixed(2)} s, ${words}${r.shots ? `, already cut in ${r.shots} places` : ""}${r.blind ? `, but not looked at, so it isn't framed on anyone: ${r.blind}. renderfarm add it again` : r.people ? "" : ", no one seen"}`;
       })
       .join("\n"),
   find: (d) =>
@@ -242,7 +242,7 @@ export const SAY: { [K in keyof Answers]: (d: Answers[K]) => string } = {
     all.map((e) => `${`${e.id}`.padStart(4)} ${e.stands ? " " : "x"} ${written(e)}`).join("\n") ||
     "no edits yet",
   back: (d) =>
-    `${done(d)}${d.files.length ? `\n    ${d.files.join(", ")} as it was` : ""}\n    raea back ${d.edits[0].id} returns to how it was before this`,
+    `${done(d)}${d.files.length ? `\n    ${d.files.join(", ")} as it was` : ""}\n    renderfarm back ${d.edits[0].id} returns to how it was before this`,
   note: (d) =>
     "notes" in d
       ? notes(d.notes) || "no notes"
@@ -291,7 +291,8 @@ export const SAY: { [K in keyof Answers]: (d: Answers[K]) => string } = {
     ].join("\n"),
   alike: ({ posts }) => posts.join("\n") || "nothing here looks like that",
   ads: (d) =>
-    d.choices.map((a) => `${a.id}  ${a.name}, in ${a.currency}`).join("\n") || "done: raea learn",
+    d.choices.map((a) => `${a.id}  ${a.name}, in ${a.currency}`).join("\n") ||
+    "done: renderfarm learn",
   brief: (d) => {
     const part = (name: string, s: string) => (s ? [`## ${name}\n${s}`] : []),
       lists = Object.entries(d.lists).map(([k, l]) => `${k}: ${l.join(" or ")}`);
@@ -311,7 +312,7 @@ export const SAY: { [K in keyof Answers]: (d: Answers[K]) => string } = {
                 `After this: ${d.way.next}.`,
                 ...(d.way.now.ways.length
                   ? [
-                      `But not always. Go another way, and end there, when:\n${d.way.now.ways.map((w) => `- ${w.when}: raea step ${w.to || "done"} "why"`).join("\n")}`,
+                      `But not always. Go another way, and end there, when:\n${d.way.now.ways.map((w) => `- ${w.when}: renderfarm step ${w.to || "done"} "why"`).join("\n")}`,
                     ]
                   : []),
               ].join("\n\n"),

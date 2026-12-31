@@ -1,4 +1,4 @@
-// raea identity LINK: who a brand, an app or a channel is, found from its link. Its kit (name, logo, colours, type, where
+// renderfarm identity LINK: who a brand, an app or a channel is, found from its link. Its kit (name, logo, colours, type, where
 // it posts) comes from a lookup, and what it says and how that did from its own pages, posts, ads and comments. An agent
 // reads all of it and writes found.md. What a person wrote in identity.md is never written over, and goes over both.
 import {
@@ -505,7 +505,7 @@ export async function look(
       try {
         const l = linked(url);
         if ("on" in l) handles[l.on] ??= l.handle;
-      } catch {} // a place raea doesn't read
+      } catch {} // a place renderfarm doesn't read
     }
     const g = s?.styleguide,
       logo = (kind: string) => is?.logos?.find((l: any) => l.type === kind)?.url;
@@ -780,7 +780,7 @@ const films = (p: Project) =>
   });
 /** Looks at whatever is new of a space's own, so it's found by what's meant as others' posts are. */
 export async function gather(space: string) {
-  if (!has("seen") || !existsSync(join(space, "raea.db"))) return;
+  if (!has("seen") || !existsSync(join(space, "renderfarm.db"))) return;
   const pay = purse(dirname(space), basename(space)),
     dirs = Object.fromEntries(Object.entries(OURS).map(([k, d]) => [k, join(space, d)])),
     made: Parameters<typeof learn>[1] = [],

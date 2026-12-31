@@ -15,7 +15,11 @@ export const Mark = (p: { src: string; onNone?: () => void }) => {
       return seen.get(p.src);
     });
   return (
-    <span class="raea-mark" data-there={is() ? "" : undefined} style={{ background: is()?.on }}>
+    <span
+      class="renderfarm-mark"
+      data-there={is() ? "" : undefined}
+      style={{ background: is()?.on }}
+    >
       <img
         src={p.src}
         alt=""
@@ -47,7 +51,7 @@ export function Logo(p: LogoProps) {
   return (
     <span
       {...omit(p, "src", "name", "size", "children")}
-      class={["raea raea-logo", p.class]}
+      class={["renderfarm renderfarm-logo", p.class]}
       style={{ "--size": p.size && `${p.size}px`, ...p.style }}
     >
       <Show when={p.src !== none() && p.src} fallback={p.children ?? p.name?.[0]?.toUpperCase()}>
@@ -58,4 +62,4 @@ export function Logo(p: LogoProps) {
 }
 
 /** The light a picture throws on what's behind it, in its own colours. */
-export const Glow = (p: { src: string }) => <img class="raea-glow" src={p.src} alt="" />;
+export const Glow = (p: { src: string }) => <img class="renderfarm-glow" src={p.src} alt="" />;

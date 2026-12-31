@@ -1,16 +1,16 @@
-# raea on a server of its own: the door, and behind it a walled raea for each workspace.
+# renderfarm on a server of its own: the door, and behind it a walled renderfarm for each workspace.
 [Unit]
-Description=raea
+Description=renderfarm
 After=network-online.target
 Wants=network-online.target
 
 [Service]
-User=raea
-SupplementaryGroups=video render raea-phone
-EnvironmentFile=/etc/raea/env
-Environment=HOME=/var/lib/raea PATH=/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/local/bin/bun /opt/raea/sdk/cli.mjs serve /var/lib/raea/workspaces --socket /run/raea/raea.sock
-RuntimeDirectory=raea
+User=renderfarm
+SupplementaryGroups=video render renderfarm-phone
+EnvironmentFile=/etc/renderfarm/env
+Environment=HOME=/var/lib/renderfarm PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/local/bin/bun /opt/renderfarm/sdk/cli.mjs serve /var/lib/renderfarm/workspaces --socket /run/renderfarm/renderfarm.sock
+RuntimeDirectory=renderfarm
 RuntimeDirectoryMode=0750
 # whoever is in its group can knock: the tunnel
 UMask=0007
@@ -22,7 +22,7 @@ IPAddressAllow=127.0.0.53
 MemoryMax=80%
 TasksMax=4096
 ProtectSystem=strict
-ReadWritePaths=/var/lib/raea
+ReadWritePaths=/var/lib/renderfarm
 ProtectHome=yes
 PrivateTmp=yes
 NoNewPrivileges=yes

@@ -311,7 +311,7 @@ export function Everything(p: {
       <label class="seek across sunk">
         <Icon name="search" />
         <input
-          class="raea-input"
+          class="renderfarm-input"
           type="search"
           aria-label="Search the posts"
           placeholder="Search by what’s in them, or what they say"

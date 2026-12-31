@@ -1,4 +1,4 @@
-// An Android phone of a workspace's own, on raea's server: raea phone. It's always the same one, so somebody signs it in to
+// An Android phone of a workspace's own, on renderfarm's server: renderfarm phone. It's always the same one, so somebody signs it in to
 // Google Play once, on its screen in Settings, and it stays signed in. It's started when it's needed and shut down properly
 // when it isn't, which is what keeps that. Agents have only the app they were sent to: whatever else is on the screen, the
 // store, a sign-in or a payment, isn't theirs to touch.
@@ -220,8 +220,8 @@ export function keep(name: string, unix: string) {
       if (!app || is !== app)
         throw new Error(
           is === STORE
-            ? "Google Play is in front, which isn't yours to touch: raea phone open the app again"
-            : "the app isn't in front: raea phone open it again. If it asks for an account, a payment or a licence, that's for a person",
+            ? "Google Play is in front, which isn't yours to touch: renderfarm phone open the app again"
+            : "the app isn't in front: renderfarm phone open it again. If it asks for an account, a payment or a licence, that's for a person",
         );
     },
     screen = async (small: boolean) => {
@@ -339,7 +339,7 @@ export function keep(name: string, unix: string) {
     film: async () => {
       await on();
       await mine();
-      if (filming) throw new Error("it's being filmed already: raea phone done OUT.mp4");
+      if (filming) throw new Error("it's being filmed already: renderfarm phone done OUT.mp4");
       rmSync(film, { force: true });
       const p = run(
         `scrcpy --serial=${serial} --force-adb-forward --audio-source=output --audio-codec=aac --video-codec=h264 --video-bit-rate=20M --max-fps=60 --time-limit=${LONGEST} --record=${film} --no-playback --no-window --no-control`.split(
@@ -360,7 +360,7 @@ export function keep(name: string, unix: string) {
       return { filming: `for up to ${LONGEST / 60} minutes` };
     },
     done: async () => {
-      if (!filming) throw new Error("nothing is being filmed: raea phone film");
+      if (!filming) throw new Error("nothing is being filmed: renderfarm phone film");
       const { p, ended } = filming;
       filming = undefined;
       p.kill("SIGINT");
@@ -398,7 +398,7 @@ export function keep(name: string, unix: string) {
     idleTimeout: 0,
     async fetch(req: Request) {
       const what = new URL(req.url).pathname.slice(1),
-        agent = req.headers.get("x-raea-agent") === "yes";
+        agent = req.headers.get("x-renderfarm-agent") === "yes";
       if (!Object.hasOwn(does, what) || (agent && !AGENTS.includes(what)))
         return Response.json({ error: "the phone can't do that" }, { status: 404 });
       try {
@@ -432,16 +432,16 @@ export async function fromAgent(what: string, args: string[], own: (file: string
     try {
       touches = JSON.parse(args[0]);
     } catch {
-      throw new Refused(`touches are a list: raea phone play '[[0, "tap", 540, 960]]'`);
+      throw new Refused(`touches are a list: renderfarm phone play '[[0, "tap", 540, 960]]'`);
     }
     return (await says({ touches })).json();
   }
   if (what === "film") return (await says({})).json();
   if (what !== "see" && what !== "done")
-    throw new Refused("raea phone open, see, play, film or done");
+    throw new Refused("renderfarm phone open, see, play, film or done");
   const [name = what === "see" ? "screen.png" : ""] = args,
     kind = what === "see" ? ".png" : ".mp4";
-  if (!name.endsWith(kind)) throw new Refused(`raea phone ${what} NAME${kind}`);
+  if (!name.endsWith(kind)) throw new Refused(`renderfarm phone ${what} NAME${kind}`);
   const file = own(name);
   await Bun.write(file, await says({}));
   return { file: basename(file) };
@@ -450,7 +450,7 @@ export async function fromAgent(what: string, args: string[], own: (file: string
 export async function phone(what: string, body?: object, agent = false): Promise<Response> {
   const r = await outside(`phone/${what}`, {
     method: body ? "POST" : "GET",
-    headers: agent ? { "x-raea-agent": "yes" } : {},
+    headers: agent ? { "x-renderfarm-agent": "yes" } : {},
     body: body && JSON.stringify(body),
   });
   if (!r.ok) throw new Refused(((await r.json().catch(() => ({}))) as any).error ?? `${r.status}`);

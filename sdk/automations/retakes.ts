@@ -1,5 +1,5 @@
 // The same line said again, nearly word for word: the last whole go stays, in one file or from one take to the next.
-import { automation, remove, type Word } from "raea/automation";
+import { automation, remove, type Word } from "renderfarm/automation";
 const plain = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
 /** How many of the words of one come in the same order in the other. */
 const alike = (a: string[], b: string[]) => {

@@ -30,7 +30,7 @@ export function Search(p: SearchProps) {
     <input
       {...more}
       ref={box}
-      class="raea-input"
+      class="renderfarm-input"
       autocomplete="off"
       aria-label={p.label}
       placeholder={p.placeholder ?? (p.folds ? undefined : p.label)}
@@ -43,7 +43,10 @@ export function Search(p: SearchProps) {
     <Show
       when={p.folds}
       fallback={
-        <label {...(rest as JSX.IntrinsicElements["label"])} class={["raea raea-search", p.class]}>
+        <label
+          {...(rest as JSX.IntrinsicElements["label"])}
+          class={["renderfarm renderfarm-search", p.class]}
+        >
           <Icon name="search" />
           <Box />
         </label>
@@ -51,7 +54,7 @@ export function Search(p: SearchProps) {
     >
       <span
         {...rest}
-        class={["raea raea-search", p.class]}
+        class={["renderfarm renderfarm-search", p.class]}
         data-folds=""
         data-open={open() ? "" : undefined}
       >

@@ -6,7 +6,7 @@ icon: M3 8h18v8H3zM12 8v8
 ## Use it
 
 ```tsx
-import { Segment } from "@/components/raea/segment";
+import { Segment } from "@/components/renderfarm/segment";
 
 <Segment
   label="What to show"

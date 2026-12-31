@@ -1,5 +1,5 @@
 // A client's space with a part of their own in it, on this computer: `bun matrix.test.mjs`, with nobody's account. Several people use
-// it, and raea's own server talks to it as it would to a client's.
+// it, and renderfarm's own server talks to it as it would to a client's.
 import { ConvexClient } from "convex/browser";
 import assert from "node:assert/strict";
 import { cpSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
@@ -15,7 +15,7 @@ symlinkSync(join(import.meta.dir, "node_modules"), join(at, "node_modules"));
 let db;
 try {
   db = await up(at, { quiet: true });
-  const { convex, raea } = db,
+  const { convex, renderfarm } = db,
     person = async (email) => {
       const c = new ConvexClient(db.url);
       if (email) c.setAuth(async () => db.as(email));
@@ -36,14 +36,22 @@ try {
     await person("eve@elsewhere.test"),
   ];
 
-  // raea says what there's to be, and then what it made
+  // renderfarm says what there's to be, and then what it made
   const videos = ["price", "smell"].flatMap((opening) =>
     ["1080x1920", "1080x1080"].map((size) => ({ opening, size })),
   );
-  assert.deepEqual(await raea("plan", { project, title: "Autumn" }, "wrong"), { status: 401 });
-  await raea("plan", { project, title: "Autumn", videos });
+  assert.deepEqual(await renderfarm("plan", { project, title: "Autumn" }, "wrong"), {
+    status: 401,
+  });
+  await renderfarm("plan", { project, title: "Autumn", videos });
   const make = (f, from) =>
-      raea("made", { project, who: "raea", for: f, from, file: `https://files.test/${from}.mp4` }),
+      renderfarm("made", {
+        project,
+        who: "renderfarm",
+        for: f,
+        from,
+        file: `https://files.test/${from}.mp4`,
+      }),
     seen = [],
     waits = [];
   ben.onUpdate("ads:matrix", { project }, (m) => {
@@ -80,10 +88,12 @@ try {
     /no video/,
   );
 
-  // raea reads it, answers, and makes them again
-  const [heard] = (await raea("since", { project, n: ns.at(-1) })).filter((e) => e.op === "note");
+  // renderfarm reads it, answers, and makes them again
+  const [heard] = (await renderfarm("since", { project, n: ns.at(-1) })).filter(
+    (e) => e.op === "note",
+  );
   assert.deepEqual(heard.for, { opening: "price" });
-  await raea("answer", { project, who: "raea", on: heard.n, text: "Twice the size" });
+  await renderfarm("answer", { project, who: "renderfarm", on: heard.n, text: "Twice the size" });
   assert.equal(on(await ana.query("ads:matrix", { project }), videos[0]).standing, "changing");
   const again = await make(videos[0], "r4");
   assert.equal(on(await ana.query("ads:matrix", { project }), videos[0]).standing, "review");
@@ -106,9 +116,9 @@ try {
   await ana.mutation("ads:approve", { project, on: again });
   await sees;
   await ana.mutation("slots:book", book);
-  await raea("made", {
+  await renderfarm("made", {
     project,
-    who: "raea",
+    who: "renderfarm",
     for: videos[0],
     from: "r5",
     file: "https://files.test/r5.mp4",

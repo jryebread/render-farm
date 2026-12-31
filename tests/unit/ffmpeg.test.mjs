@@ -1,4 +1,4 @@
-// What must stay true: raea knows what every kind of file it takes is: how long, how large as it's seen, how fast, in what
+// What must stay true: renderfarm knows what every kind of file it takes is: how long, how large as it's seen, how fast, in what
 // colours, and whether there's sound in it.
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { ffmpeg, probe, samples } from "../../sdk/ffmpeg.ts";
 import { clear } from "./clear.mjs";
 
-const dir = mkdtempSync(join(tmpdir(), "raea-test-")),
+const dir = mkdtempSync(join(tmpdir(), "renderfarm-test-")),
   at = (n) => join(dir, n),
   picture = "-f lavfi -i testsrc2=s=320x180:r=30:d=2",
   sound = "-f lavfi -i sine=440:r=48000:d=2",

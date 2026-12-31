@@ -20,7 +20,7 @@ export const Face = (p: FaceProps) => (
     role={p.label ? "img" : undefined}
     aria-label={p.label}
     {...omit(p, "photo", "label", "size", "children")}
-    class={["raea raea-face", p.class]}
+    class={["renderfarm renderfarm-face", p.class]}
     style={{ "--size": p.size && `${p.size}px`, ...p.style }}
   >
     <Show when={p.photo} fallback={p.children ?? <Icon name="user" />}>
@@ -34,7 +34,7 @@ export type FacesProps = OwnFaces & Omit<JSX.IntrinsicElements["span"], keyof Ow
 /** A few people, one over the edge of the next. */
 export const Faces = (p: FacesProps) => (
   <Show when={p.items.length}>
-    <span {...omit(p, "items", "most")} class={["raea raea-faces", p.class]}>
+    <span {...omit(p, "items", "most")} class={["renderfarm renderfarm-faces", p.class]}>
       <For each={p.items.slice(0, p.most ?? 3)} keyed={(i) => i.id}>
         {(i) => <Face photo={i().photo} />}
       </For>

@@ -1,5 +1,5 @@
-// raea serve: a workspace over HTTP, the same in the cloud and on a computer of your own. A workspace is a folder of
-// spaces, and what's asked of a space is a raea command, so there's nothing here that the command line doesn't have. A
+// renderfarm serve: a workspace over HTTP, the same in the cloud and on a computer of your own. A workspace is a folder of
+// spaces, and what's asked of a space is a renderfarm command, so there's nothing here that the command line doesn't have. A
 // folder of workspaces has a door (door.ts), which says who's asking.
 import { programmed } from "./api.ts";
 import { KEYS, kept, type Program } from "./keys.ts";
@@ -59,7 +59,7 @@ import { news, tell as write } from "./send.ts";
 import { signedIn, signIn, signInCode, signOut, stopSignIns } from "./signin.ts";
 import { atOnce } from "./turns.ts";
 
-/** What takes long enough to wait for: it's a job, done by a raea of its own, one after another. */
+/** What takes long enough to wait for: it's a job, done by a renderfarm of its own, one after another. */
 const HEAVY = ["add", "render"];
 /** An agent doing a project's work is a job too. It mostly thinks, so several fit, but only one to a project. */
 const WORK = "work",
@@ -136,7 +136,7 @@ function workspace(root: string, socket = false) {
   db.exec(
     `CREATE TABLE IF NOT EXISTS job (id INTEGER PRIMARY KEY, space TEXT NOT NULL, project TEXT NOT NULL, who TEXT NOT NULL, args TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'waiting', said TEXT NOT NULL DEFAULT '', tries INTEGER NOT NULL DEFAULT 0) STRICT;
      CREATE TABLE IF NOT EXISTS told (key TEXT PRIMARY KEY) STRICT;
-     UPDATE job SET state = 'failed', said = 'raea stopped twice while it was doing this' WHERE state = 'running' AND tries > 1;
+     UPDATE job SET state = 'failed', said = 'renderfarm stopped twice while it was doing this' WHERE state = 'running' AND tries > 1;
      UPDATE job SET state = 'waiting' WHERE state = 'running';`,
   );
   const running = new Map<number, ChildProcess>(),
@@ -166,13 +166,13 @@ function workspace(root: string, socket = false) {
   };
   /** What's asked for by a command, or by nobody, by its place in the workspace. */
   const hidden = (at: string) =>
-    /^(raea|jobs)\.db/i.test(basename(at)) || at.split(sep).some((f) => f.startsWith("."));
+    /^(renderfarm|jobs)\.db/i.test(basename(at)) || at.split(sep).some((f) => f.startsWith("."));
   const spaceAt = (name: string) => {
     if (!spacesIn(root).includes(name)) throw new Refused(`there's no space ${name}`);
     return inside(name);
   };
   const projectAt = (space: string, project: string) =>
-    open(join(root, space, "raea.db"), inside(space, project));
+    open(join(root, space, "renderfarm.db"), inside(space, project));
   /** What's read of a project, which isn't left open whatever comes of it. */
   function read<T>(space: string, project: string, reads: (p: Project) => T): T {
     const p = projectAt(space, project);
@@ -224,7 +224,7 @@ function workspace(root: string, socket = false) {
       }
       const child = spawn(process.execPath, [CLI, ...j.args], {
         cwd,
-        env: { ...process.env, RAEA_AGENT: j.who, RAEA_PERSON: undefined },
+        env: { ...process.env, RENDERFARM_AGENT: j.who, RENDERFARM_PERSON: undefined },
         stdio: ["ignore", "pipe", "pipe"],
         // with whatever it starts, so all of it can be stopped; on Windows that would open a window
         detached: process.platform !== "win32",
@@ -292,7 +292,7 @@ function workspace(root: string, socket = false) {
     if (postings(join(root, space), at).length) return;
     if (at?.by === "send") return void begins(space, project, SEND, [SEND]);
     if (at?.by === "client" && !is)
-      return void command("share", [], { person: "raea" }, inside(space, project));
+      return void command("share", [], { person: "renderfarm" }, inside(space, project));
   }
   function begins(space: string, project: string, who: string, line: string[]) {
     // a new space has no log until it's opened, and what's made with none is never heard of again
@@ -344,11 +344,11 @@ function workspace(root: string, socket = false) {
       // what's to be done where it is may only be to send it
       const sends =
         name === WORK &&
-        existsSync(join(root, space, "raea.db")) &&
+        existsSync(join(root, space, "renderfarm.db")) &&
         read(space, project, (p) => now(stage(p))?.by === "send");
       return begins(space, project, person, sends ? [SEND] : line);
     }
-    // a scene is code, which runs in a raea of its own
+    // a scene is code, which runs in a renderfarm of its own
     if (name === "check" && args.length) {
       const child = Bun.spawn([process.execPath, CLI, "--json", ...line], {
           cwd: from,
@@ -361,14 +361,14 @@ function workspace(root: string, socket = false) {
         ]);
       return found ? JSON.parse(found) : [{ level: "broken", what: plain(wrong) }];
     }
-    if (!existsSync(join(root, space, "raea.db"))) open(start(from), from).close();
+    if (!existsSync(join(root, space, "renderfarm.db"))) open(start(from), from).close();
     const done = await command(name as any, args, { ...options, person }, from);
-    // what raea was waiting for, or was handed: it goes on with it
+    // what renderfarm was waiting for, or was handed: it goes on with it
     if (["step", "answer"].includes(name)) {
       const at = read(space, project, stage),
         mine =
           name === "step"
-            ? now(at)?.by === "raea"
+            ? now(at)?.by === "renderfarm"
             : at.asks.some((a) => `${a.id}` === `${args[0]}`) && at.asks.every((a) => a.answer);
       if (mine) await ask(space, WORK, { project }, person);
       else if (name === "step") settle(space, project);
@@ -394,7 +394,7 @@ function workspace(root: string, socket = false) {
         names.push(...got);
         links.push(link);
       } catch (e: any) {
-        // raea reads this, and asks for it if it's needed
+        // renderfarm reads this, and asks for it if it's needed
         not.push(`${link} couldn't be had: ${e.message}`);
       }
     if (strict && not.length) throw new Refused(not[0]);
@@ -524,7 +524,7 @@ function workspace(root: string, socket = false) {
     speaks: has("voice"),
     /** whether other apps can be connected, and which are */
     apps: has("apps") ? connected : undefined,
-    /** what raea has of its own for a step to use, with nothing to connect */
+    /** what renderfarm has of its own for a step to use, with nothing to connect */
     own: [
       ...((await makers()).length ? [{ id: "generate", name: "Generation" }] : []),
       ...(has("phone") ? [{ id: "phone", name: "Phone" }] : []),
@@ -532,7 +532,7 @@ function workspace(root: string, socket = false) {
     generated: spent(root, "what").generate ?? 0,
     /** the same, on accounts of the workspace's own */
     yours: spent(root, "what").yours ?? 0,
-    /** whether raea can write to somebody by itself */
+    /** whether renderfarm can write to somebody by itself */
     mails: has("mail"),
     jobs: jobs(),
   });
@@ -628,7 +628,7 @@ function workspace(root: string, socket = false) {
     if (name === "opencode")
       return new Response(Bun.file(new URL("../ui/opencode.svg", import.meta.url)));
     const r = /^\w+$/.test(name)
-      ? await fetch(`${process.env.RAEA_LOGOS ?? "https://logos.composio.dev/api"}/${name}`, {
+      ? await fetch(`${process.env.RENDERFARM_LOGOS ?? "https://logos.composio.dev/api"}/${name}`, {
           signal: AbortSignal.timeout(20e3),
         }).catch(() => undefined)
       : undefined;
@@ -666,7 +666,7 @@ function workspace(root: string, socket = false) {
       }
       looking = false;
     },
-    +(process.env.RAEA_MINUTE ?? 60e3),
+    +(process.env.RENDERFARM_MINUTE ?? 60e3),
   );
   // whoever something waits for is told, once it has waited a little
   const telling = setInterval(async () => {
@@ -701,7 +701,7 @@ function workspace(root: string, socket = false) {
       all = had
         ? [had]
         : spacesIn(root)
-            .filter((space) => existsSync(join(root, space, "raea.db")))
+            .filter((space) => existsSync(join(root, space, "renderfarm.db")))
             .flatMap((space) =>
               projectsIn(join(root, space)).projects.map((x): [string, string] => [space, x.name]),
             ),
@@ -732,7 +732,7 @@ function workspace(root: string, socket = false) {
       const { id } = await command("made", ["report.md"], {}, to),
         p = projectAt(space, basename(to));
       // it's to be read, and there's nothing in it for anybody to approve
-      await p.edit({ by: "agent", who: "raea" }, () => [{ op: "approve", on: id }]);
+      await p.edit({ by: "agent", who: "renderfarm" }, () => [{ op: "approve", on: id }]);
       p.close();
       saw.run(key);
       tell({ changed: space });
@@ -912,7 +912,7 @@ function workspace(root: string, socket = false) {
     if (req.method === "GET" && PAGE.includes(what)) return page(what);
     const who = guestOf(title),
       sent = spacesIn(root)
-        .filter((space) => spaces.includes(space) && existsSync(join(root, space, "raea.db")))
+        .filter((space) => spaces.includes(space) && existsSync(join(root, space, "renderfarm.db")))
         .flatMap((space) =>
           projectsIn(join(root, space))
             .projects.filter((x) => !x.archived && read(space, x.name, (p) => shared(p.log())))
@@ -948,7 +948,7 @@ function workspace(root: string, socket = false) {
     if (way) return asking(req, way, what, rest);
     const to = linked(token);
     if (!to) return nothing("This link has ended. Ask whoever sent it for a new one.");
-    const who = guestOf(decodeURIComponent(req.headers.get("x-raea-guest") ?? ""));
+    const who = guestOf(decodeURIComponent(req.headers.get("x-renderfarm-guest") ?? ""));
     return viewed(req, url, to, who, [what, ...rest]);
   }
   /** One project as they see it, whether they came by a link or signed in. */
@@ -1095,11 +1095,11 @@ function workspace(root: string, socket = false) {
   ): Promise<Response> {
     try {
       if (what === "for") return await guest(req, url, [space, ...rest]);
-      // a client's own program, which only the door can say it is. On a computer of your own it's raea generate
+      // a client's own program, which only the door can say it is. On a computer of your own it's renderfarm generate
       if (what === "v1" && socket) {
-        const name = req.headers.get("x-raea-program");
+        const name = req.headers.get("x-renderfarm-program");
         if (!name) return json({ error: "it needs a key" }, 401);
-        const most = +(req.headers.get("x-raea-most") ?? 0) || Number.POSITIVE_INFINITY;
+        const most = +(req.headers.get("x-renderfarm-most") ?? 0) || Number.POSITIVE_INFINITY;
         return await program(req, url, [space, ...rest], { name, most } as Program);
       }
       if (socket && !who.person) return json({ error: "sign in first" }, 401);
@@ -1121,7 +1121,7 @@ function workspace(root: string, socket = false) {
           const body = await allowed(who, at, req);
           mkdirSync(dirname(at), { recursive: true });
           // a big one comes in parts, one after another, and is what it is when the last is here
-          const [from, size] = (req.headers.get("x-raea-part") ?? "").split("/").map(Number),
+          const [from, size] = (req.headers.get("x-renderfarm-part") ?? "").split("/").map(Number),
             part = join(dirname(at), `.${basename(at)}.part`);
           if (!size) await Bun.write(at, body as Request);
           else {
@@ -1188,7 +1188,7 @@ function workspace(root: string, socket = false) {
       }
       if (req.method !== "POST") return json({ error: "a command is a POST" }, 405);
       if (space === "stop") return json(stop(+rest[0]));
-      // for the agents outside raea, on somebody's own computer
+      // for the agents outside renderfarm, on somebody's own computer
       if (space === "show" && !socket) {
         const { at } = await req.json();
         inside(`${at}`);
@@ -1197,7 +1197,12 @@ function workspace(root: string, socket = false) {
       }
       if (space === "apps")
         return json(
-          await other(rest[0], await req.json(), who, process.env.RAEA_AT ?? `${url.origin}/`),
+          await other(
+            rest[0],
+            await req.json(),
+            who,
+            process.env.RENDERFARM_AT ?? `${url.origin}/`,
+          ),
         );
       if (space === "signin") {
         runs(who, "sign it in");
@@ -1215,7 +1220,7 @@ function workspace(root: string, socket = false) {
       if (e instanceof Refused || e instanceof SyntaxError || e instanceof URIError)
         return json({ error: e.message }, 400);
       console.error(e);
-      return json({ error: "raea went wrong: its own log says how" }, 500);
+      return json({ error: "renderfarm went wrong: its own log says how" }, 500);
     }
   }
   next();
@@ -1243,7 +1248,7 @@ export function serve(
 ) {
   root = real(root);
   // the folder is one workspace, unless there are workspaces in it
-  if (workspacesIn(root).length || process.env.RAEA_URL)
+  if (workspacesIn(root).length || process.env.RENDERFARM_URL)
     return door(root, { port, person, socket });
   const w = workspace(root, !!socket),
     server = listen({ port, socket }, async (req) => {
@@ -1252,9 +1257,9 @@ export function serve(
       // only the door has the socket, and it says who's there
       if (socket)
         return w.answer(req, url, path, {
-          person: decodeURIComponent(req.headers.get("x-raea-person") ?? ""),
-          admin: req.headers.get("x-raea-admin") === "yes",
-          email: req.headers.get("x-raea-email") ?? undefined,
+          person: decodeURIComponent(req.headers.get("x-renderfarm-person") ?? ""),
+          admin: req.headers.get("x-renderfarm-admin") === "yes",
+          email: req.headers.get("x-renderfarm-email") ?? undefined,
         });
       return (
         (await served(url.pathname)) ??

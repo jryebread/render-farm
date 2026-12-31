@@ -27,7 +27,7 @@ export type CommentProps = Own & Omit<JSX.IntrinsicElements["div"], keyof Own>;
 export const Comment = (p: CommentProps) => (
   <div
     {...omit(p, "who", "text", "still", "tags", "done", "active", "onOpen", "children")}
-    class={["raea raea-comment", p.class]}
+    class={["renderfarm renderfarm-comment", p.class]}
     data-still={p.still ? "" : undefined}
     data-done={p.done ? "" : undefined}
     data-active={p.active ? "" : undefined}
@@ -68,7 +68,7 @@ export type AnswerProps = OwnAnswer & Omit<JSX.IntrinsicElements["div"], keyof O
 export const Answer = (p: AnswerProps) => (
   <div
     {...omit(p, "who", "lead", "still", "words", "children")}
-    class={["raea raea-answer", p.class]}
+    class={["renderfarm renderfarm-answer", p.class]}
   >
     {p.lead ?? <Face photo={p.who.photo} />}
     <p>
@@ -78,10 +78,10 @@ export const Answer = (p: AnswerProps) => (
   </div>
 );
 
-/** Comments, an `<li>` each. What belongs to one is under it in its `<li>`, with the class `raea-under`: somebody's reply, the
+/** Comments, an `<li>` each. What belongs to one is under it in its `<li>`, with the class `renderfarm-under`: somebody's reply, the
  *  line to write one, or a button. */
 export const Comments = (p: JSX.IntrinsicElements["ol"]) => (
-  <ol {...omit(p, "children")} class={["raea raea-comments", p.class]}>
+  <ol {...omit(p, "children")} class={["renderfarm renderfarm-comments", p.class]}>
     {p.children}
   </ol>
 );

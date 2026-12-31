@@ -6,7 +6,7 @@ icon: M3 5h7v14H3zM13.5 7H17v10h-3.5M20.5 9v6
 ## Use it
 
 ```tsx
-import { Stories, Story } from "@/components/raea/stories";
+import { Stories, Story } from "@/components/renderfarm/stories";
 
 <Stories aria-label="Projects">
   <Story

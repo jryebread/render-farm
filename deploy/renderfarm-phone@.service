@@ -1,17 +1,17 @@
-# An Android phone for one workspace, kept from one time to the next: raea-phone@NAME. deploy/phone.sh makes it.
+# An Android phone for one workspace, kept from one time to the next: renderfarm-phone@NAME. deploy/phone.sh makes it.
 [Unit]
-Description=raea's phone for %i
+Description=renderfarm's phone for %i
 After=network-online.target
 
 [Service]
-User=raea-phone
+User=renderfarm-phone
 SupplementaryGroups=kvm video render
-Environment=HOME=/var/lib/raea-phone ANDROID_HOME=/opt/android
-ExecStart=/usr/local/bin/bun /opt/raea/sdk/cli.mjs phone keep %i /run/raea-phone/%i.sock
-RuntimeDirectory=raea-phone
+Environment=HOME=/var/lib/renderfarm-phone ANDROID_HOME=/opt/android
+ExecStart=/usr/local/bin/bun /opt/renderfarm/sdk/cli.mjs phone keep %i /run/renderfarm-phone/%i.sock
+RuntimeDirectory=renderfarm-phone
 RuntimeDirectoryMode=0750
 RuntimeDirectoryPreserve=yes
-StateDirectory=raea-phone
+StateDirectory=renderfarm-phone
 StateDirectoryMode=0700
 UMask=0007
 Restart=always

@@ -19,7 +19,7 @@ export const Meter = (p: MeterProps) => (
     role={p.label ? "img" : undefined}
     aria-label={p.label}
     {...omit(p, "parts", "full", "label")}
-    class={["raea raea-meter", p.class]}
+    class={["renderfarm renderfarm-meter", p.class]}
   >
     <For each={p.parts.filter((x) => x.value)}>
       {(x) => (
@@ -72,7 +72,10 @@ export const Bars = <T extends Bar>(p: BarsProps<T>) => {
     </>
   );
   return (
-    <div {...omit(p, "items", "full", "onOpen", "children")} class={["raea raea-bars", p.class]}>
+    <div
+      {...omit(p, "items", "full", "onOpen", "children")}
+      class={["renderfarm renderfarm-bars", p.class]}
+    >
       <For each={p.items}>
         {(x) =>
           p.onOpen ? (

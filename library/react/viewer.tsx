@@ -63,7 +63,7 @@ export function Viewer<T extends { id: string }>({
       wide
       {...rest}
       words={words}
-      className={cx("raea-viewer", className)}
+      className={cx("renderfarm-viewer", className)}
       data-aside={aside ? "" : undefined}
     >
       <div className="media">

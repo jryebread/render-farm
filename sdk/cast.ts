@@ -1,12 +1,12 @@
 // Who and what a prompt goes by: --with @mara brings the pictures and the voice in identities/mara, as many as the model
-// takes, and says which is which. What it's told of them is in skills/raea/cast.md.
+// takes, and says which is which. What it's told of them is in skills/renderfarm/cast.md.
 import { existsSync, readFileSync } from "node:fs";
 import { type Identity, identity, type KIND, kindOf, Refused } from "./edit/project.ts";
 import type { Asked, One, Role } from "./makers.ts";
 import { basename, extname, join, real, sep } from "./path.ts";
 
 const SAYS = Object.fromEntries(
-  readFileSync(new URL("../skills/raea/cast.md", import.meta.url), "utf8")
+  readFileSync(new URL("../skills/renderfarm/cast.md", import.meta.url), "utf8")
     .split("\n")
     .flatMap((l) => {
       const [, k, says] = /^(\w+): (.+)$/.exec(l) ?? [];

@@ -6,7 +6,7 @@ icon: M4 19h16M7 14h.01M10 15h.01M12.5 11h.01M15 14h.01M18 6h.01M12 4v2.5
 ## Use it
 
 ```tsx
-import { Dots } from "@/components/raea/dots";
+import { Dots } from "@/components/renderfarm/dots";
 
 <Dots
   rows={[

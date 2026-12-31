@@ -233,7 +233,7 @@ export function Player<Id extends string | number>(p: PlayerProps<Id>) {
       onPart?.([start, Math.max(start, end)]);
     };
   return (
-    <div {...rest} className={cx("raea raea-player", className)}>
+    <div {...rest} className={cx("renderfarm renderfarm-player", className)}>
       <div className="picture" style={wide}>
         <div>
           <video

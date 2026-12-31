@@ -24,7 +24,7 @@ export function Rail({ title, count, words, children, className, ...rest }: Rail
         behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       });
   return (
-    <section aria-label={title} {...rest} className={cx("raea raea-rail", className)}>
+    <section aria-label={title} {...rest} className={cx("renderfarm renderfarm-rail", className)}>
       {(title || count > 4) && (
         <header>
           <h3>{title}</h3>

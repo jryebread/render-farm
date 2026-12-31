@@ -442,7 +442,10 @@ export function Report(p: {
       <div class="tells stack">
         <div class="words">
           <h2>Your picks</h2>
-          <p>raea looks for more like what you star, and won’t suggest what isn’t for you again.</p>
+          <p>
+            renderfarm looks for more like what you star, and won’t suggest what isn’t for you
+            again.
+          </p>
         </div>
       </div>
       <ul class="chosen">

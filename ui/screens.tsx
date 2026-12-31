@@ -1,4 +1,4 @@
-// Applications: screens made for one workspace, shown here walled off from the rest of the page. And the Admin page, where raea's own
+// Applications: screens made for one workspace, shown here walled off from the rest of the page. And the Admin page, where renderfarm's own
 // people say which version of each is live, and hand their agent what it needs to make one.
 import {
   createEffect,
@@ -66,7 +66,7 @@ function Frame(p: { src: string; title: string; told?: Told; small?: boolean }) 
       // it's nobody's page, so there's no address to say it's for: only this frame is told
       frame?.contentWindow?.postMessage(
         {
-          raea: {
+          renderfarm: {
             workspace: is.name,
             person: is.person,
             dark: getComputedStyle(document.documentElement).colorScheme.includes("light dark")
@@ -87,12 +87,12 @@ function Frame(p: { src: string; title: string; told?: Told; small?: boolean }) 
       ),
     said = (e: MessageEvent) => {
       if (!frame || e.source !== frame.contentWindow) return;
-      if (e.data?.raea === "ready") {
+      if (e.data?.renderfarm === "ready") {
         setReady(true);
         say(p.told);
       }
       // only to somewhere there is
-      if (e.data?.raea === "open" && !p.small) {
+      if (e.data?.renderfarm === "open" && !p.small) {
         const space = here().spaces.find((s) => s.name === e.data.space),
           project = space?.projects.find((x) => x.name === e.data.project);
         if (space) go(space.name, ...(project ? [project.name] : []));
@@ -126,7 +126,7 @@ function Frame(p: { src: string; title: string; told?: Told; small?: boolean }) 
 }
 /** What's pasted to an agent: how to begin, and what it's for. */
 const words = (what: string) =>
-  `Read ${here().screens.from}/agents.md and do what it says, to connect this computer to Render Anything. ${what}`;
+  `Read ${here().screens.from}/agents.md and do what it says, to connect this computer to Render Farm. ${what}`;
 const copy = (what: string) =>
   void act(navigator.clipboard.writeText(words(what)), "Copied. Paste it into Claude or Codex");
 const change = (of: string, id: string, title: string) =>

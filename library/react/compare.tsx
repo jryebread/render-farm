@@ -35,7 +35,7 @@ export function Compare({
   return (
     <div
       {...rest}
-      className={cx("raea raea-compare", className)}
+      className={cx("renderfarm renderfarm-compare", className)}
       style={{ "--at": `${value}%`, ...style } as CSSProperties}
     >
       <img src={before} alt={was} />

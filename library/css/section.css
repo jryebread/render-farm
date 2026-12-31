@@ -1,4 +1,4 @@
-.raea-section {
+.renderfarm-section {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -11,7 +11,7 @@
     letter-spacing: -0.01em;
     text-wrap: balance;
   }
-  > :is(.raea-button, .raea-segment) {
+  > :is(.renderfarm-button, .renderfarm-segment) {
     align-self: start;
   }
 }

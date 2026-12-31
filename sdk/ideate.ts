@@ -1,6 +1,6 @@
 // Ideate: an idea talked through until it's a brief. The page holds the talk and the brief, and sends both with each thing
 // that's said, so nothing is kept here, and what somebody changed by hand is what's read. A quick model answers in a
-// sentence or two and writes the brief with a few tools, and skills/raea/ideate.md is all it's told. When it's out loud
+// sentence or two and writes the brief with a few tools, and skills/renderfarm/ideate.md is all it's told. When it's out loud
 // the page talks to Cartesia itself, by a pass that's good for a minute: Ink says when somebody has finished, Sonic speaks.
 import { readFileSync, statSync } from "node:fs";
 import { join } from "./path.ts";
@@ -60,7 +60,7 @@ type At = { root: string; space: string; who: string; connected: Pick<App, "id" 
 
 const told = () => {
   const [words, rest] = readFileSync(
-      new URL("../skills/raea/ideate.md", import.meta.url),
+      new URL("../skills/renderfarm/ideate.md", import.meta.url),
       "utf8",
     ).split("# Tools\n```json\n"),
     [tools, answers] = rest.split("\n```\n"),

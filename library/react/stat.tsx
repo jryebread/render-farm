@@ -24,7 +24,7 @@ export const Stat = ({ says, label, icon, tone, onOpen, className, ...rest }: St
     disabled={!onOpen}
     onClick={() => onOpen?.()}
     {...rest}
-    className={cx("raea raea-stat", className)}
+    className={cx("renderfarm renderfarm-stat", className)}
     data-tone={tone}
   >
     {icon && <Icon name={icon} />}
@@ -33,5 +33,5 @@ export const Stat = ({ says, label, icon, tone, onOpen, className, ...rest }: St
 );
 /** Numbers that are the point: a card each, across the whole line. */
 export const Stats = ({ className, ...rest }: ComponentProps<"div">) => (
-  <div {...rest} className={cx("raea raea-stats", className)} />
+  <div {...rest} className={cx("renderfarm renderfarm-stats", className)} />
 );

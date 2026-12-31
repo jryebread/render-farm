@@ -52,7 +52,7 @@ static ComPtr<IBuffer> buffer(size_t size, BufferUsage use, const void *from = n
 API int rays_begin(const char *code, const char *by) {
   DeviceDesc d;
   d.deviceType = !strcmp(by, "metal") ? DeviceType::Metal : DeviceType::Vulkan;
-  d.debugCallback = &says, d.enableValidation = getenv("RAEA_RAYS_CHECK") != nullptr;
+  d.debugCallback = &says, d.enableValidation = getenv("RENDERFARM_RAYS_CHECK") != nullptr;
   slang::PreprocessorMacroDesc with{"CHIP", "1"};
   d.slang.preprocessorMacros = &with, d.slang.preprocessorMacroCount = 1;
   // a computer may have several: a card before what's built in, and the processor playing at one only where it's asked for

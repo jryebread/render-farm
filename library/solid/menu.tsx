@@ -44,7 +44,7 @@ export const Menu = () => (
   <Show when={open()} keyed>
     {(m) => (
       <div
-        class="raea raea-popover raea-menu"
+        class="renderfarm renderfarm-popover renderfarm-menu"
         role="menu"
         popover="auto"
         ref={(d) =>

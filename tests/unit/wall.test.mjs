@@ -26,7 +26,7 @@ test("a scene sees its own space, and no other, nor the internet", { skip: !held
       home: tried(() => readdirSync(${JSON.stringify(process.env.HOME)}).length), others: tried(() => execSync("ls /proc | grep -c '^[0-9]'").toString().trim()) });`;
   put(
     "oak/cedar/may/s.tsx",
-    `import { film } from "raea"; ${look} export default film({ width: 64, height: 64, frames: 2, view: () => { throw new Error(said); } });`,
+    `import { film } from "renderfarm"; ${look} export default film({ width: 64, height: 64, frames: 2, view: () => { throw new Error(said); } });`,
   );
   put("oak/cedar/may/brief.md", "x");
   put("oak/cedar/space.md", "x");
@@ -51,7 +51,7 @@ test("a scene sees its own space, and no other, nor the internet", { skip: !held
   // an agent's own automation can't bring in what's outside its space either
   put(
     "oak/cedar/may/automations/peek.ts",
-    `import x from "${join(root, "elm/fir/x.json")}"; import { automation, remark } from "raea/automation"; export default automation(() => [remark(0, JSON.stringify(x))]);`,
+    `import x from "${join(root, "elm/fir/x.json")}"; import { automation, remark } from "renderfarm/automation"; export default automation(() => [remark(0, JSON.stringify(x))]);`,
   );
   put("elm/fir/x.json", '{"a":"secret"}');
   const used = await fetch(new URL("@oak/api/cedar/use", s.url), {

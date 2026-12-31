@@ -20,7 +20,7 @@ export { type Music, music } from "./music";
 /** A song's beats, once it has been heard: `const song = await beats(file)`, then <music src={file} start={song.start} />, and
  *  song.at and song.bars are in seconds of the film. */
 export const beats = (file: string): Promise<{ start: number; at: number[]; bars: number[] }> =>
-  (globalThis as any).raea.beats(file);
+  (globalThis as any).renderfarm.beats(file);
 
 export type Film = {
   width: number;
@@ -44,7 +44,7 @@ const sized = () => {
 };
 /** What the video being made is: { opening: "price", size: "1080x1080" }, and what the job's brief.md says. */
 export const useFactors = (): Record<string, string> => {
-  const r = (globalThis as any).raea;
+  const r = (globalThis as any).renderfarm;
   return { ...r?.project?.factors, ...r?.factors };
 };
 /** One of its factors, with what a table gives that value: for offer=summer, `useFactor("offer")?.code` is what
@@ -53,12 +53,12 @@ export const useFactor = (name: string): Record<string, string> | undefined => {
   const value = useFactors()[name];
   return value === undefined
     ? undefined
-    : { ...(globalThis as any).raea?.project?.given?.[name], value };
+    : { ...(globalThis as any).renderfarm?.project?.given?.[name], value };
 };
 /** Who the video is for, by its factor `identity`: whatever their identity.md gives, as `useIdentity()?.logo`. Any other
  *  factor can name one too, so a cast is a matrix: with `who: [mara, joe]`, `useIdentity("who")` is whose turn it is. */
 export const useIdentity = (factor = "identity"): Record<string, any> | undefined => {
-  const p = (globalThis as any).raea?.project;
+  const p = (globalThis as any).renderfarm?.project;
   return factor === "identity" ? p?.identity : p?.cast?.[factor];
 };
 /** A film: its size and what's in it. It's as long as the cut, and `tail` seconds more, unless it has `frames` of its own. A

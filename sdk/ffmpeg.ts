@@ -1,4 +1,4 @@
-// The door: everything raea reads or writes as a file of video, sound or pictures goes through FFmpeg, from here.
+// The door: everything renderfarm reads or writes as a file of video, sound or pictures goes through FFmpeg, from here.
 import {
   type ChildProcess,
   execFile,
@@ -11,10 +11,10 @@ import { promisify } from "node:util";
 import { RATE } from "./edit/cut.ts";
 
 /** The part of the graphics chip that reads and writes video: on a Mac Apple's own, on Linux an Intel's or AMD's.
- *  RAEA_VIDEO_DEVICE= goes without it. */
-export const APPLE = process.platform === "darwin" && process.env.RAEA_VIDEO_DEVICE !== "";
+ *  RENDERFARM_VIDEO_DEVICE= goes without it. */
+export const APPLE = process.platform === "darwin" && process.env.RENDERFARM_VIDEO_DEVICE !== "";
 export const DEVICE =
-  process.env.RAEA_VIDEO_DEVICE ??
+  process.env.RENDERFARM_VIDEO_DEVICE ??
   ["/dev/dri/renderD128"].find((d) => {
     try {
       accessSync(d, constants.R_OK | constants.W_OK);
@@ -47,7 +47,7 @@ let writes: string[] | undefined;
  *  on the list says nothing of the chip, so each is tried on a few frames. A Mac's chip writes only so many videos at once
  *  for all its programs, and FFmpeg asks for it twice for each: one told it may do with software (`-allow_sw`) gets the chip
  *  the first time and not the second, and writes a video nothing can read. So it's the chip alone for whoever `waits` for
- *  it, as raea's own writer does (frames.cpp), and software for the others. */
+ *  it, as renderfarm's own writer does (frames.cpp), and software for the others. */
 export function encoder(waits = false): string[] {
   if (APPLE)
     return ["-c:v", "h264_videotoolbox", waits ? "-allow_sw" : "-require_sw", waits ? "0" : "1"];

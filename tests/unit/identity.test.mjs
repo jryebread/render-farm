@@ -226,11 +226,11 @@ test("a space's own videos are pictured for sorting, and a report beside them is
   put("birch/ideas/brief.md", "Anything.");
   put("birch/ideas/report.md", "# What to try");
   await ffmpeg([..."-f lavfi -i testsrc=s=90x160:d=1".split(" "), join(dir, "a.mp4")]);
-  const p = open(join(space, "raea.db"), dir);
+  const p = open(join(space, "renderfarm.db"), dir);
   for (const file of ["report.md", "a.mp4"]) {
     const { size, mtimeMs } = statSync(join(dir, file)),
       made = { head: 0, for: { kind: file }, length: 1, pictures: [], parts: [], files: {} };
-    p.edit({ by: "agent", who: "raea" }, () => [
+    p.edit({ by: "agent", who: "renderfarm" }, () => [
       { op: "render", file, stamp: `${size} ${mtimeMs}`, ...made },
     ]);
   }

@@ -8,49 +8,49 @@ import { allowed } from "../../sdk/agent.ts";
 
 const run = (command, held) => allowed({ rawInput: { command } }, "/p", held);
 
-test("an agent may run raea, and nothing hidden behind it", () => {
+test("an agent may run renderfarm, and nothing hidden behind it", () => {
   for (const c of [
-    "raea brief",
-    "raea keep 1-2 && raea cut | head -20",
-    `raea answer 3 'made it; bigger & "x" > y'`,
-    `raea answer 3 "a (b); c"`,
-    "raea cut 2>&1 | tail -5",
-    ["/bin/zsh", "-lc", "raea brief"],
-    ["powershell.exe", "-NoProfile", "-Command", "raea brief"],
-    "/bin/zsh -lc 'raea check scene.tsx'",
-    "/bin/bash -lc 'raea render s.tsx o.mp4 2>&1 | tail -5'",
-    `/bin/bash -lc "raea answer 3 'it is made'"`,
-    String.raw`"C:\\Program Files\\PowerShell\\7\\pwsh.exe" -Command 'raea brief'`,
+    "renderfarm brief",
+    "renderfarm keep 1-2 && renderfarm cut | head -20",
+    `renderfarm answer 3 'made it; bigger & "x" > y'`,
+    `renderfarm answer 3 "a (b); c"`,
+    "renderfarm cut 2>&1 | tail -5",
+    ["/bin/zsh", "-lc", "renderfarm brief"],
+    ["powershell.exe", "-NoProfile", "-Command", "renderfarm brief"],
+    "/bin/zsh -lc 'renderfarm check scene.tsx'",
+    "/bin/bash -lc 'renderfarm render s.tsx o.mp4 2>&1 | tail -5'",
+    `/bin/bash -lc "renderfarm answer 3 'it is made'"`,
+    String.raw`"C:\\Program Files\\PowerShell\\7\\pwsh.exe" -Command 'renderfarm brief'`,
   ])
     assert.ok(run(c), `${c}`);
   for (const c of [
     "rm -rf x",
-    "raea cut; rm x",
-    "raea cut\nrm x",
-    "raea x > /etc/y",
-    "raea x $(rm y)",
-    "raea x `rm y`",
-    "raea x & rm y",
-    "raea cut | sh",
-    "raea x | grep a /etc/passwd",
-    "raea-x",
+    "renderfarm cut; rm x",
+    "renderfarm cut\nrm x",
+    "renderfarm x > /etc/y",
+    "renderfarm x $(rm y)",
+    "renderfarm x `rm y`",
+    "renderfarm x & rm y",
+    "renderfarm cut | sh",
+    "renderfarm x | grep a /etc/passwd",
+    "renderfarm-x",
     // PowerShell runs what's in brackets
-    "raea x (rm y)",
-    ["powershell.exe", "-Command", "raea x; rm y"],
-    `raea "$(rm x)"`,
-    `raea "it's" ; rm x ; raea "it's"`,
-    `raea "'$(rm x)'"`,
-    `raea "'"; rm x; raea "'"`,
-    `raea "a\\"; rm x"`,
+    "renderfarm x (rm y)",
+    ["powershell.exe", "-Command", "renderfarm x; rm y"],
+    `renderfarm "$(rm x)"`,
+    `renderfarm "it's" ; rm x ; renderfarm "it's"`,
+    `renderfarm "'$(rm x)'"`,
+    `renderfarm "'"; rm x; renderfarm "'"`,
+    `renderfarm "a\\"; rm x"`,
     "/bin/zsh -lc 'rm x'",
-    "/bin/zsh -lc 'raea cut; rm x'",
-    "/bin/zsh -lc 'raea cut' ; rm x",
-    "/bin/zsh -lc 'raea cut' 'x'; rm 'x'",
-    `/bin/zsh -lc "raea $(rm x)"`,
-    `/bin/zsh -lc "raea cut\\"; rm x"`,
-    "/tmp/zsh -lc 'raea cut'",
-    String.raw`"C:\\Program Files\\PowerShell\\7\\pwsh.exe" -Command 'raea cut; rm x'`,
-    String.raw`"C:\\Users\\x\\pwsh.exe" -Command 'raea cut'`,
+    "/bin/zsh -lc 'renderfarm cut; rm x'",
+    "/bin/zsh -lc 'renderfarm cut' ; rm x",
+    "/bin/zsh -lc 'renderfarm cut' 'x'; rm 'x'",
+    `/bin/zsh -lc "renderfarm $(rm x)"`,
+    `/bin/zsh -lc "renderfarm cut\\"; rm x"`,
+    "/tmp/zsh -lc 'renderfarm cut'",
+    String.raw`"C:\\Program Files\\PowerShell\\7\\pwsh.exe" -Command 'renderfarm cut; rm x'`,
+    String.raw`"C:\\Users\\x\\pwsh.exe" -Command 'renderfarm cut'`,
   ])
     assert.ok(!run(c), `${c}`);
 });
@@ -61,7 +61,7 @@ test("one whose shell isn't held may look at files in its space, by the plainest
     "cat brief.md",
     "ls -la",
     "sed -n '1,200p' scene.tsx | head -n 20",
-    "cat ../space.md && raea cut",
+    "cat ../space.md && renderfarm cut",
     `grep -rn "a; b" . | wc -l`,
     "rg -n beats scene.tsx",
     "Get-Content -Raw 'the brief.md'",
@@ -90,14 +90,14 @@ test("one whose shell isn't held may look at files in its space, by the plainest
     assert.ok(!looks(c), c);
 });
 
-test("one whose shell is held may run anything in it, and only raea render outside it", () => {
+test("one whose shell is held may run anything in it, and only renderfarm render outside it", () => {
   assert.ok(run("ffmpeg -i a.mp4 b.wav; ls", true));
-  assert.ok(run("raea render s.tsx o.mp4 --all 2>&1 | tail -3", true));
+  assert.ok(run("renderfarm render s.tsx o.mp4 --all 2>&1 | tail -3", true));
   for (const c of [
-    "raea render s.tsx o.mp4; rm x",
-    "raea check s.tsx; rm x",
-    `raea ren"der" s.tsx o.mp4; rm x`,
-    "raea ren\\der s.tsx; rm x",
+    "renderfarm render s.tsx o.mp4; rm x",
+    "renderfarm check s.tsx; rm x",
+    `renderfarm ren"der" s.tsx o.mp4; rm x`,
+    "renderfarm ren\\der s.tsx; rm x",
   ])
     assert.ok(!run(c, true), c);
 });
@@ -110,7 +110,7 @@ test("files are the project's own", () => {
 });
 
 test("it may look at its whole space, and write only in its own folder", () => {
-  const top = mkdtempSync(join(tmpdir(), "raea-looks-")),
+  const top = mkdtempSync(join(tmpdir(), "renderfarm-looks-")),
     space = join(top, "oak"),
     dir = join(space, "may");
   mkdirSync(join(space, "research"), { recursive: true });

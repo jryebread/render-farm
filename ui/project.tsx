@@ -362,20 +362,20 @@ export function Project(p: {
     others = () => {
       const { step: at } = place(),
         { path } = loaded().stage;
-      if (!at || at.by === "raea") return [];
+      if (!at || at.by === "renderfarm") return [];
       return at.ways.flatMap(({ when, to: said }) => {
         const to = aim(here().steps, path, at, said);
         return to ? [{ when, to, title: way().find((s) => s.name === to)?.title }] : [];
       });
     },
-    /** Has raea see to what was said: at a person's step, it goes back to whoever made it. */
+    /** Has renderfarm see to what was said: at a person's step, it goes back to whoever made it. */
     work = () => {
       const { step: at } = place(),
         back =
           at &&
           // what couldn't be sent is sent again, unless somebody has asked for a change
           !(at.by === "send" && !waiting().length) &&
-          at.by !== "raea" &&
+          at.by !== "renderfarm" &&
           maker(here().steps, loaded().stage.path, { ...at, by: "" });
       return back ? step(back.name) : act(change(p.space.name, "work", { project: p.name }));
     };
@@ -383,12 +383,12 @@ export function Project(p: {
   const Send = () => (
     <Share space={p.space} project={p.name} title={card().title} is={loaded().stage.shared} />
   );
-  /** What a person can do with it now: hand it on, or have raea see to what was said. */
+  /** What a person can do with it now: hand it on, or have renderfarm see to what was said. */
   const Next = () => {
     const n = () => waiting().length,
       failed = () => job()?.state === "failed",
       sends = () => place().step?.by === "send",
-      /** whether there's something for raea to do, or it has to be said first */
+      /** whether there's something for renderfarm to do, or it has to be said first */
       ready = () => !!n() || failed() || !anyMade();
     return (
       <>
@@ -407,7 +407,9 @@ export function Project(p: {
           </Button>
         ) : n() ||
           failed() ||
-          (!place().done && !place().asked && (place().step?.by ?? "raea") === "raea") ? (
+          (!place().done &&
+            !place().asked &&
+            (place().step?.by ?? "renderfarm") === "renderfarm") ? (
           <>
             {failed() && sends() && (
               <Button icon="check" onClick={() => void step()}>
@@ -560,7 +562,7 @@ export function Project(p: {
   onKeys((e) => {
     const t = e.target as Element;
     if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
-    if (document.querySelector("dialog[open], .raea-menu:popover-open")) return;
+    if (document.querySelector("dialog[open], .renderfarm-menu:popover-open")) return;
     if (t.closest("input, textarea, select, [popover]")) return;
     const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (is() === "report" && (by || (e.key === " " && !t.closest("button"))))
@@ -1143,7 +1145,7 @@ export function Project(p: {
                     {!guest() && <Answered n={n()} />}
                     <For each={notes().filter((x) => x.re === n().id)} keyed={(x) => x.id}>
                       {(x) => (
-                        <div class="raea-under">
+                        <div class="renderfarm-under">
                           <Comment
                             who={x().who}
                             text={x().text}
@@ -1158,7 +1160,7 @@ export function Project(p: {
                       <Button
                         kind="ghost"
                         icon="undo"
-                        class="raea-under"
+                        class="renderfarm-under"
                         onClick={() => setReply({ to: n().id, back: true })}
                       >
                         Send back
@@ -1166,7 +1168,7 @@ export function Project(p: {
                     </Show>
                     <Show when={reply()?.to === n().id}>
                       <Say
-                        class="raea-under"
+                        class="renderfarm-under"
                         label={reply()!.fix ? "Your comment" : "Reply"}
                         placeholder={reply()!.back ? "What’s still not right?" : undefined}
                         start={reply()!.fix}

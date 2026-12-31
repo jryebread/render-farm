@@ -40,7 +40,7 @@ export function Divider({
     // biome-ignore lint/a11y: a separator that moves is one to focus on
     <div
       {...rest}
-      className={cx("raea raea-divider", className)}
+      className={cx("renderfarm renderfarm-divider", className)}
       role="separator"
       aria-orientation="vertical"
       aria-label={label}

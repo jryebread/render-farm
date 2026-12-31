@@ -56,7 +56,7 @@ export async function look(scene: any): Promise<Look> {
     shaded = [...world.effects, ...[...world.clips].filter((c) => c.props.shader)],
     shades = await Promise.all(shaded.map((s) => told(s, frame, fps)));
   const written: any[] = scene.userData.kids ?? [],
-    media: string[] = (globalThis as any).raea?.media ?? [];
+    media: string[] = (globalThis as any).renderfarm?.media ?? [];
   const pages = [...world.surfaces].map((s) => {
     sharp(s);
     // what's wholly see-through is there and not seen
@@ -99,9 +99,9 @@ const frameAt = ({ times }: Info, seconds: number) => {
   }
   return a;
 };
-/** What everything in a film rests on: raea itself, and its size. */
+/** What everything in a film rests on: renderfarm itself, and its size. */
 const base = ({ width, height, fps = 30, fonts = [] }: Film) =>
-  hash((globalThis as any).raea?.made ?? "", width, height, fps, fonts.map(stamp));
+  hash((globalThis as any).renderfarm?.made ?? "", width, height, fps, fonts.map(stamp));
 /** The name of a film's sound, by what's heard when. Music is code, so it's as the code is. */
 export const soundName = (film: Film, heard: Heard[]) =>
   `${hash(
@@ -109,7 +109,7 @@ export const soundName = (film: Film, heard: Heard[]) =>
     film.frames,
     film.lufs ?? "",
     heard.map(({ props: { src, start, loop, stretch }, from, volume, kind }) => [
-      typeof src === "string" ? stamp(src) : (globalThis as any).raea?.code,
+      typeof src === "string" ? stamp(src) : (globalThis as any).renderfarm?.code,
       [start, loop, stretch, from, volume, kind],
     ]),
   )}.m4a`;
@@ -123,7 +123,7 @@ export function pieces(
   straight: boolean,
 ): Piece[] {
   const { fps = 30 } = film,
-    { code, project } = (globalThis as any).raea ?? {},
+    { code, project } = (globalThis as any).renderfarm ?? {},
     all = hash(base(film), depth, straight),
     whole = hash(code ?? "", project?.cut ?? "", project?.factors ?? "", film.frames);
   const names = looks.map((l) =>
@@ -212,8 +212,8 @@ export function shelf(dir: string) {
     /** Whether a piece is this render's to make. Of those started together for a film's videos, one makes what several have,
      *  and says so while it does; one that hasn't for a while has stopped. */
     mine(name: string) {
-      if (!process.env.RAEA_TOGETHER) return true;
-      const by = `${at(name)}.${process.env.RAEA_TOGETHER}`;
+      if (!process.env.RENDERFARM_TOGETHER) return true;
+      const by = `${at(name)}.${process.env.RENDERFARM_TOGETHER}`;
       try {
         writeFileSync(by, "", { flag: "wx" });
       } catch {

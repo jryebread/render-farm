@@ -15,7 +15,7 @@ export const Icon = (p: IconProps) => (
     viewBox="0 0 24 24"
     aria-hidden="true"
     {...omit(p, "name", "path")}
-    class={["raea-icon", p.class]}
+    class={["renderfarm-icon", p.class]}
   >
     <path d={p.path ?? ICONS[p.name!]} />
   </svg>

@@ -1,4 +1,4 @@
-// A report, as it's written and as it's shown: Markdown, and a few pieces raea draws itself, each a tag on a line of its own.
+// A report, as it's written and as it's shown: Markdown, and a few pieces renderfarm draws itself, each a tag on a line of its own.
 // They're read here and never run, since whoever wrote them has just read what strangers post. What a piece says of a post
 // comes from what was looked up, so a number in it can't be made up.
 import { type Factors, fits } from "./cut.ts";

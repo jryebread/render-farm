@@ -34,7 +34,7 @@ export async function tried(film: Film) {
       },
     ];
   await prepare(film, []);
-  const project = (globalThis as any).raea?.project,
+  const project = (globalThis as any).renderfarm?.project,
     has: string[] = project?.has ?? [],
     { frame, found, written } = layout(project?.files, has.length > 0, film.frames - 1);
   try {
@@ -42,7 +42,12 @@ export async function tried(film: Film) {
   } catch (e: any) {
     return e instanceof Lost
       ? e.message.split("\n").map((what) => ({ level: "broken", what }))
-      : [{ level: "broken", what: `the scene stopped: ${(globalThis as any).raea.placed(e)}` }];
+      : [
+          {
+            level: "broken",
+            what: `the scene stopped: ${(globalThis as any).renderfarm.placed(e)}`,
+          },
+        ];
   }
   const { fps = 30 } = film;
   return [

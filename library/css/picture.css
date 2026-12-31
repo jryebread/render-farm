@@ -1,4 +1,4 @@
-.raea-picture {
+.renderfarm-picture {
   --size: 64px;
   position: relative;
   display: grid;
@@ -25,7 +25,7 @@
   &:where([data-round]) {
     border-radius: var(--round);
   }
-  > .raea-icon {
+  > .renderfarm-icon {
     width: 20px;
     height: 20px;
   }

@@ -46,7 +46,7 @@ export function Say(p: SayProps) {
   return (
     <form
       {...omit(p, ...OWN)}
-      class={["raea raea-say", p.class]}
+      class={["renderfarm renderfarm-say", p.class]}
       onSubmit={async (e) => {
         call(p.onSubmit, e);
         e.preventDefault();
@@ -56,7 +56,7 @@ export function Say(p: SayProps) {
     >
       {p.lead}
       <input
-        class="raea-input"
+        class="renderfarm-input"
         name="text"
         autocomplete="off"
         aria-label={p.label}

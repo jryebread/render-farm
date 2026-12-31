@@ -1,4 +1,4 @@
-// A key to one client's repo, for an hour. Only raea's door asks for one, once it knows who somebody is and that they build for that client.
+// A key to one client's repo, for an hour. Only renderfarm's door asks for one, once it knows who somebody is and that they build for that client.
 type Repo = Disposable & {
   info(): Promise<{ remote: string }>;
   createToken(scope: "read" | "write", seconds: number): Promise<{ plaintext: string }>;
@@ -21,7 +21,7 @@ async function same(a: string, b: string) {
 export default {
   async fetch(req: Request, env: Env) {
     if (!env.KEY || !(await same(req.headers.get("authorization") ?? "", `Bearer ${env.KEY}`)))
-      return Response.json({ error: "this is only for raea" }, { status: 401 });
+      return Response.json({ error: "this is only for renderfarm" }, { status: 401 });
     const { of, make } = (await req.json().catch(() => ({}))) as { of?: string; make?: boolean };
     if (!/^[a-z][a-z0-9]*$/.test(of ?? ""))
       return Response.json({ error: "whose code?" }, { status: 400 });

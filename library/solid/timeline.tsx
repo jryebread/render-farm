@@ -33,7 +33,7 @@ export function Timeline<T extends { id: string; day: string }>(p: TimelineProps
       role="feed"
       {...omit(p, "items", "label", "most", "children", "words")}
       aria-label={p.label}
-      class={["raea raea-timeline", p.class]}
+      class={["renderfarm renderfarm-timeline", p.class]}
     >
       <Show when={!p.items.length}>
         <h2>{p.label}</h2>

@@ -38,7 +38,7 @@ const Pick = (p: {
   none?: boolean;
   onChange: (to: string) => void;
 }) => (
-  <select class="raea-input" onChange={(e) => p.onChange(e.currentTarget.value)}>
+  <select class="renderfarm-input" onChange={(e) => p.onChange(e.currentTarget.value)}>
     {p.none && (
       <option value="" selected={!p.value}>
         none
@@ -131,18 +131,18 @@ function Brand() {
     written = () =>
       `:root {\n${Object.entries(is())
         // as the parts that are handed out have them
-        .map(([k, v]) => `  ${k.replace("--", "--raea-")}: ${v};`)
+        .map(([k, v]) => `  ${k.replace("--", "--renderfarm-")}: ${v};`)
         .join("\n")}\n}`;
   createEffect(is, (all) => {
     for (const [k, v] of Object.entries(all)) root.style.setProperty(k, v);
   });
   return (
     <>
-      <div class="tries raea" role="group" aria-label="Your brand">
-        <Try name="--raea-main, light">
+      <div class="tries renderfarm" role="group" aria-label="Your brand">
+        <Try name="--renderfarm-main, light">
           <input type="color" value={light()} onInput={(e) => setLight(e.currentTarget.value)} />
         </Try>
-        <Try name="--raea-main, dark">
+        <Try name="--renderfarm-main, dark">
           <input type="color" value={dark()} onInput={(e) => setDark(e.currentTarget.value)} />
         </Try>
         <Try name="Corners">
@@ -154,7 +154,7 @@ function Brand() {
             onInput={(e) => setRound(+e.currentTarget.value)}
           />
         </Try>
-        <Try name="--raea-face">
+        <Try name="--renderfarm-face">
           <Pick
             of={Object.keys(FACES)}
             value={face()}
@@ -165,7 +165,7 @@ function Brand() {
       <div class="both">
         <For each={["light", "dark"]}>
           {(look) => (
-            <div class="demo raea" style={{ "color-scheme": look }}>
+            <div class="demo renderfarm" style={{ "color-scheme": look }}>
               <Together />
             </div>
           )}

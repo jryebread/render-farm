@@ -6,8 +6,8 @@ icon: M7 4h10v16H7zM3.5 9v6M20.5 9v6
 ## Use it
 
 ```tsx
-import { Button } from "@/components/raea/button";
-import { Viewer } from "@/components/raea/viewer";
+import { Button } from "@/components/renderfarm/button";
+import { Viewer } from "@/components/renderfarm/viewer";
 
 {open && (
   <Viewer

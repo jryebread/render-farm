@@ -1,7 +1,7 @@
-import { open, raea } from "./raea.ts";
+import { open, renderfarm } from "./renderfarm.ts";
 
 const app = document.querySelector("#app")!;
-raea((is) => {
+renderfarm((is) => {
   // somebody may be asked in to see this and have no projects of their own
   if (!is.spaces.length) return app.replaceChildren("Nothing is here yet.");
   app.replaceChildren(

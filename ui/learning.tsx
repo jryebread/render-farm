@@ -551,7 +551,7 @@ export function Learning(p: { space: Space }) {
               says={
                 looking(p.space)
                   ? undefined
-                  : "Name a competitor, or anyone whose videos you admire. raea reads what they run and sorts it by what it has in common."
+                  : "Name a competitor, or anyone whose videos you admire. renderfarm reads what they run and sorts it by what it has in common."
               }
             >
               <Watched watch={all().watch} space={p.space} />

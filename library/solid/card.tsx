@@ -30,7 +30,7 @@ export const Card = (p: CardProps) => {
   return (
     <div
       {...omit(p, "title", "note", "kind", "onOpen", "value", "onChange", "words", "children")}
-      class={["raea raea-card", p.class]}
+      class={["renderfarm renderfarm-card", p.class]}
       data-kind={p.kind ?? "flat"}
       data-on={p.value ? "" : undefined}
     >
@@ -76,7 +76,7 @@ export const Card = (p: CardProps) => {
 };
 /** Cards in a grid. `--least` is how narrow one may get. */
 export const Cards = (p: JSX.IntrinsicElements["div"]) => (
-  <div {...omit(p, "children")} class={["raea raea-cards", p.class]}>
+  <div {...omit(p, "children")} class={["renderfarm renderfarm-cards", p.class]}>
     {p.children}
   </div>
 );

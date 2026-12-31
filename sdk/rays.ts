@@ -1,4 +1,4 @@
-// A film whose 3D is drawn by following its light: `rays: true`. rays/rays.slang does it. raea asks what the chip can do: its
+// A film whose 3D is drawn by following its light: `rays: true`. rays/rays.slang does it. renderfarm asks what the chip can do: its
 // own ray tracing finds what the light meets, and where it has none WebGPU does. Then it's made
 // clean, and it's laid in the film's own scene, so pages, footage and effects go over it as ever.
 import * as THREE from "three/webgpu";

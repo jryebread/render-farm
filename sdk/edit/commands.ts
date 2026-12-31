@@ -1,4 +1,4 @@
-// The commands that work on a space: raea add, find, keep, remove and the rest. Each gives back data, which is the same for
+// The commands that work on a space: renderfarm add, find, keep, remove and the rest. Each gives back data, which is the same for
 // the command line, an agent and the page; say.ts puts it in words. Every time in it is in samples, 48,000 a second.
 import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -77,10 +77,12 @@ export function moment(t: string) {
 export const newToken = () => randomBytes(18).toString("base64url");
 /** Where a link leads: this workspace's own address, where it has one. */
 export const linkOf = (token: string) =>
-  /^https:/.test(token) ? token : `${process.env.RAEA_AT ?? "http://localhost:4100/"}for/${token}/`;
+  /^https:/.test(token)
+    ? token
+    : `${process.env.RENDERFARM_AT ?? "http://localhost:4100/"}for/${token}/`;
 /** What lets whoever it's for see all that's made so far. Nobody can open a link to somebody's own computer. */
 export function shows(p: Project) {
-  if (!process.env.RAEA_AT)
+  if (!process.env.RENDERFARM_AT)
     throw new Refused("others can't open a link to this computer: send the file itself");
   return { op: "share" as const, token: shared(p.log())?.token ?? newToken() };
 }
@@ -226,7 +228,7 @@ function pick(s: string | undefined, cut: Cut) {
   const k = cut.picks.find((q) => `p${q.id}` === s);
   if (!k)
     throw new Refused(
-      `${s ? `"${s}" isn't a pick in the cut` : "which pick?"}: raea cut lists them, as p7`,
+      `${s ? `"${s}" isn't a pick in the cut` : "which pick?"}: renderfarm cut lists them, as p7`,
     );
   if (k.gone) throw new Refused(`${s} isn't in the cut any more`);
   return k;
@@ -398,7 +400,7 @@ const LIST: {
           hits = [...p.spoken().values()].flatMap((s) =>
             s.words.filter((w) => plain(w.text) === plain(was)),
           );
-        if (!to.length) throw new Refused("to what? raea fix Jon John");
+        if (!to.length) throw new Refused("to what? renderfarm fix Jon John");
         if (!hits.length) throw new Refused(`nobody says "${was}"`);
         return edit(() =>
           hits.map((w) => ({
@@ -410,11 +412,12 @@ const LIST: {
       }
       const text = args.slice(1).join(" "),
         [r, more] = p.ranges(args[0]);
-      if (!r.words || more) throw new Refused("which word? raea fix 212, or 212-214 in one source");
+      if (!r.words || more)
+        throw new Refused("which word? renderfarm fix 212, or 212-214 in one source");
       const { words } = p.spoken().get(r.source)!,
         [a, b] = r.words,
         mine = words.slice(a, b + 1);
-      if (!text && !v.at) throw new Refused("to what? raea fix 212 Text, or --at 1.5-1.9");
+      if (!text && !v.at) throw new Refused("to what? renderfarm fix 212 Text, or --at 1.5-1.9");
       if (text && a !== b) throw new Refused("one word's text at a time");
       const times = v.at?.split(",").map((t: string) => {
         const m = t.trim().match(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/);
@@ -559,7 +562,8 @@ const LIST: {
     1,
     ({ args, v, edit }) => {
       const late = +(v.late ?? -v.early);
-      if (!Number.isFinite(late)) throw new Refused("by how long? raea picture p7 --early 0.3");
+      if (!Number.isFinite(late))
+        throw new Refused("by how long? renderfarm picture p7 --early 0.3");
       return edit((cut) => [
         { op: "picture", pick: pick(args[0], cut).id, late: Math.round(late * RATE) },
       ]);
@@ -709,7 +713,7 @@ const LIST: {
     0,
     async ({ p, args, v, by, text, one }) => {
       if (!args.length) return { notes: notes(p, text, one()) };
-      if (args.length < 2) throw new Refused("raea note 0:14 TEXT");
+      if (args.length < 2) throw new Refused("renderfarm note 0:14 TEXT");
       const ink = v.ink?.split(";").map((l: string) =>
           l
             .trim()
@@ -744,7 +748,9 @@ const LIST: {
         like = v.like ? number(v.like) : undefined;
       if (!asked && !entry(p.log(), "note", id)) throw new Refused(`there's no note ${id}`);
       if (like && !examples(p, text).some((e) => e.id === like))
-        throw new Refused(`${like} isn't an earlier note with an answer: raea brief shows them`);
+        throw new Refused(
+          `${like} isn't an earlier note with an answer: renderfarm brief shows them`,
+        );
       if (asked?.accounts) follow(p.space, links(said));
       return edit(() => [{ op: "answer", note: id, text: said, like }]);
     },
@@ -755,7 +761,9 @@ const LIST: {
     async ({ p, args, one }) => {
       const file = join(p.dir, args[0]);
       if (!PIECES.test(file))
-        throw new Refused("a picture, .md or .html is handed in; a video is rendered: raea render");
+        throw new Refused(
+          "a picture, .md or .html is handed in; a video is rendered: renderfarm render",
+        );
       if (!existsSync(file)) throw new Refused(`there's no ${args[0]} here`);
       const wrong = file.endsWith(".md") ? amiss(readFileSync(file, "utf8"), learned(p.space)) : [];
       if (wrong.length) throw new Refused(`${args[0]} can't be shown yet:\n${wrong.join("\n")}`);
@@ -831,13 +839,13 @@ const LIST: {
     },
   ],
   step: [
-    "step [NAME] [WHY]                      a person hands it on to the next step, or to the one that's named; raea, only where its part says",
+    "step [NAME] [WHY]                      a person hands it on to the next step, or to the one that's named; renderfarm, only where its part says",
     0,
     ({ p, args, by, edit }) => {
       const to = onward(p, by.by === "person" ? "person" : "agent", by.who, args[0]),
         why = args.slice(1).join(" ").trim();
       if (by.by !== "person" && !why)
-        throw new Refused(`say why, for whoever has it next: raea step ${args[0]} "..."`);
+        throw new Refused(`say why, for whoever has it next: renderfarm step ${args[0]} "..."`);
       return edit(() => [{ op: "step", to, why: why || undefined }]);
     },
   ],
@@ -850,7 +858,7 @@ const LIST: {
       // it's read in a list, between other things
       if (text.length > 140 || (text.match(/\?/g)?.length ?? 0) > 1)
         throw new Refused(
-          `one question to a raea ask, in 140 letters (that's ${text.length}): what's behind it goes in --why, and the next one in a raea ask of its own`,
+          `one question to a renderfarm ask, in 140 letters (that's ${text.length}): what's behind it goes in --why, and the next one in a renderfarm ask of its own`,
         );
       if (v.accounts && picks && !picks.every((x) => links(x).length))
         throw new Refused("with --accounts, each --pick is a link: https://oak.example");
@@ -958,7 +966,7 @@ const LIST: {
       if (!args.length) throw new Refused("alike needs a post's id, or a few words");
       const root = dirname(p.space),
         own = Object.hasOwn(OURS, v.on ?? "") && OURS[v.on as keyof typeof OURS];
-      if (process.env.RAEA_APPS && !v.asked)
+      if (process.env.RENDERFARM_APPS && !v.asked)
         return (await import("../relay.ts")).likened(args, v.on) as Promise<{ posts: string[] }>;
       if (v.on && !own) throw new Refused(`--on is ${Object.keys(OURS).join(" or ")}`);
       return {
@@ -1024,16 +1032,16 @@ export async function command<K extends keyof Answers>(
 ): Promise<Answers[K]> {
   const here = find(from);
   if (!here && !["add", "brief", "made"].includes(name))
-    throw new Refused("there's no space here yet: raea add FILE starts one");
+    throw new Refused("there's no space here yet: renderfarm add FILE starts one");
   const [usage, needs, run] = LIST[name];
-  if (args.length < needs) throw new Refused(`raea ${usage.replace(/ {2,}.*/, "")}`);
+  if (args.length < needs) throw new Refused(`renderfarm ${usage.replace(/ {2,}.*/, "")}`);
   const p = open(here ?? start(from), from),
     text = talk(p),
-    whose = v.person ?? process.env.RAEA_PERSON;
+    whose = v.person ?? process.env.RENDERFARM_PERSON;
   try {
     const by: By = {
       by: whose ? "person" : "agent",
-      who: whose ?? process.env.RAEA_AGENT ?? "agent",
+      who: whose ?? process.env.RENDERFARM_AGENT ?? "agent",
       why: v.why,
       ...(v.note !== undefined && { note: number(v.note) }),
     };

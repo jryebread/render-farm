@@ -25,7 +25,7 @@ export function Compare(p: CompareProps) {
   return (
     <div
       {...omit(p, "before", "after", "value", "onChange", "words", "style")}
-      class={["raea raea-compare", p.class]}
+      class={["renderfarm renderfarm-compare", p.class]}
       style={{ "--at": `${p.value}%`, ...(p.style as JSX.CSSProperties) }}
     >
       <img src={p.before} alt={before()} />

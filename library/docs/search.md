@@ -6,7 +6,7 @@ icon: M20 20l-4.5-4.5M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0
 ## Use it
 
 ```tsx
-import { Search } from "@/components/raea/search";
+import { Search } from "@/components/renderfarm/search";
 
 <Search label="Search the projects" value={text} onChange={setText} folds />
 ```

@@ -1,7 +1,7 @@
-"""How well agents work with raea's skill, and how to make the skill better. README.md says how it's used.
+"""How well agents work with renderfarm's skill, and how to make the skill better. README.md says how it's used.
 
 A concept is a made-up job: its kind, size, length and number are drawn by lot, and a model writes the brief a client would
-send. An agent gets that brief, raea and one version of the skill. What it hands in is measured, then judged beside what
+send. An agent gets that brief, renderfarm and one version of the skill. What it hands in is measured, then judged beside what
 another version of the skill led to, by a model of each maker, neither of them told which is which.
 """
 import hashlib, json, os, random, re, shutil, signal, subprocess, sys, tempfile, threading, time
@@ -11,9 +11,9 @@ import dspy
 from dspy.lm15 import Message, Response, Usage
 
 REPO = Path(__file__).resolve().parents[2]
-TOP = Path(os.environ.get("RAEA_BENCH", Path.home().parent / "Shared/raea-bench" if sys.platform == "darwin" else "/tmp/raea-bench"))
-# what an agent is told: the skill, and what `raea help NAME` shows
-PARTS = {"SKILL.md": REPO / "skills/raea/SKILL.md", **{f.name: f for f in sorted((REPO / "sdk/help").glob("*.tsx"))}}
+TOP = Path(os.environ.get("RENDERFARM_BENCH", Path.home().parent / "Shared/renderfarm-bench" if sys.platform == "darwin" else "/tmp/renderfarm-bench"))
+# what an agent is told: the skill, and what `renderfarm help NAME` shows
+PARTS = {"SKILL.md": REPO / "skills/renderfarm/SKILL.md", **{f.name: f for f in sorted((REPO / "sdk/help").glob("*.tsx"))}}
 MODELS = {"claude": "claude-sonnet-5-6", "codex": "gpt-6.2-sol"}
 JUDGES = {"claude": "claude-opus-5-6", "codex": "gpt-6.3-astra"}
 MOST = 15 * 60  # seconds an agent has, and twice as many for the two highest reaches
@@ -229,7 +229,7 @@ class Client(dspy.Signature):
 
 def concept(seed, kind=None, reach=None):
     """One job, always the same for the same seed once its brief is written."""
-    r = random.Random(f"raea {seed}")
+    r = random.Random(f"renderfarm {seed}")
     kind = kind or r.choice(list(KINDS))
     reach = 0 if kind in FIXED else reach or r.choice(list(REACH))
     file = TOP / "concepts" / f"{seed}-{kind}{reach or ''}.json"
@@ -273,8 +273,8 @@ ASK = """{brief}
 
 {technical}
 
-Make it with raea, which is installed here. You're on your own: nobody will answer a question. Work in this folder, and leave what's finished in `out/`, and nothing else there.{more}"""
-# raea draws with the graphics chip, which no sandbox has: what's asked here is done outside it, and answered in files
+Make it with renderfarm, which is installed here. You're on your own: nobody will answer a question. Work in this folder, and leave what's finished in `out/`, and nothing else there.{more}"""
+# renderfarm draws with the graphics chip, which no sandbox has: what's asked here is done outside it, and answered in files
 WRAPPER = """#!/bin/sh
 d=$(mktemp -d "{calls}/XXXXXXXX") || exit 1
 pwd > "$d/cwd"
@@ -289,7 +289,7 @@ NOT = {"work", "serve", "generate", "phone", "skill", "mcp", "research", "identi
 
 
 def answering(at, parts, calls, over):
-    """Does what's asked of raea, beside the agent, until the agent's done."""
+    """Does what's asked of renderfarm, beside the agent, until the agent's done."""
 
     def one(d):
         args = (d / "args").read_text().split("\0")[:-1]
@@ -299,14 +299,14 @@ def answering(at, parts, calls, over):
         elif not cwd.is_relative_to(at.resolve()):
             code, out, err = 1, "", "only in the project's folder"
         elif args and args[0] in NOT:
-            code, out, err = 1, "", f"raea {args[0]} can't be used in this job"
+            code, out, err = 1, "", f"renderfarm {args[0]} can't be used in this job"
         else:
             if args[:1] == ["play"]:
                 args.append("--hidden")
             env = {k: v for k, v in os.environ.items() if k in ("PATH", "TMPDIR", "LANG", "HOME")}
-            # what an installed raea has beside it: its FFmpeg, and a Mac's own video and ray tracing
+            # what an installed renderfarm has beside it: its FFmpeg, and a Mac's own video and ray tracing
             env["PATH"] = f"{Path(parts.get('engine', REPO)) / 'bin'}:{env['PATH']}"
-            env |= {"RAEA_HOME": str(TOP / "home/.raea"), "SDL_AUDIODRIVER": "dummy", "RAEA_AGENT": "agent"}
+            env |= {"RENDERFARM_HOME": str(TOP / "home/.renderfarm"), "SDL_AUDIODRIVER": "dummy", "RENDERFARM_AGENT": "agent"}
             p = subprocess.Popen(["bun", Path(parts.get("engine", REPO)) / "sdk/cli.mjs", *args], cwd=cwd, env=env, text=True, errors="replace",
                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
             try:
@@ -334,7 +334,7 @@ def short(s):
 
 
 def key(parts):
-    """A name for a version of the skill with the raea it's used with. `engine` is another checkout of it, which nobody is
+    """A name for a version of the skill with the renderfarm it's used with. `engine` is another checkout of it, which nobody is
     changing while agents work."""
     at = parts.get("engine", REPO)
     its = subprocess.run(["git", "-C", at, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
@@ -351,9 +351,9 @@ def work(c, parts, name, again=0, tries=2):
     (at.parent / "parts.json").write_text(json.dumps(parts, indent=1))
     if parts["SKILL.md"]:
         for of in (".claude", ".agents"):
-            (at / of / "skills/raea").mkdir(parents=True)
-            (at / of / "skills/raea/SKILL.md").write_text(parts["SKILL.md"])
-    (at / ".bin/raea").write_text(WRAPPER.format(calls=at / ".calls")), (at / ".bin/raea").chmod(0o755)
+            (at / of / "skills/renderfarm").mkdir(parents=True)
+            (at / of / "skills/renderfarm/SKILL.md").write_text(parts["SKILL.md"])
+    (at / ".bin/renderfarm").write_text(WRAPPER.format(calls=at / ".calls")), (at / ".bin/renderfarm").chmod(0o755)
     if clip := c["must"].get("footage"):
         for f in (clip, clip.replace(".mp4", ".words.json")):
             os.link(TOP / "footage" / f, at / f)
@@ -543,8 +543,8 @@ def score(parts, r, v):
 # ---- one version beside another -----------------------------------------------------------------------------------------
 
 def version(of):
-    """`now` is this checkout, `none` its raea with no skill, NAME.json one that improve.py wrote, and anything else the folder
-    of another checkout, with its own skill and its own raea."""
+    """`now` is this checkout, `none` its renderfarm with no skill, NAME.json one that improve.py wrote, and anything else the folder
+    of another checkout, with its own skill and its own renderfarm."""
     if of.endswith(".json"):
         return json.loads(Path(of).read_text())
     at = REPO if of in ("now", "none") else Path(of).resolve()

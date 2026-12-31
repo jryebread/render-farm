@@ -236,7 +236,7 @@ const Limit = (p: { name: string; says: string; is?: number; key: string }) => (
     <span class="money across">
       $
       <input
-        class="raea-input"
+        class="renderfarm-input"
         inputmode="numeric"
         placeholder="No limit"
         readonly={!here().admin}
@@ -343,9 +343,9 @@ function Spending() {
         </Section>
         <Show when={here().own.some((x) => x.id === "generate")}>
           <p class="line">
-            Pictures, film, voices and music that models make are paid for by raea and added up
-            here, for the invoice, unless they’re made on an account of your own. One can’t cost
-            more than $5, and raea asks before a project goes past $15.
+            Pictures, film, voices and music that models make are paid for by renderfarm and added
+            up here, for the invoice, unless they’re made on an account of your own. One can’t cost
+            more than $5, and renderfarm asks before a project goes past $15.
           </p>
         </Show>
       </div>

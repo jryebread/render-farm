@@ -43,7 +43,7 @@ type Place = {
 const FOLDER = "application/vnd.google-apps.folder",
   MEDIA =
     /\.(mp4|mov|m4v|webm|mkv|mxf|avi|mts|wav|mp3|m4a|aac|ogg|flac|aiff?|png|jpe?g|webp|gif|heic|svg|pdf|srt|cube|zip)$/i,
-  /** what raea can hear or watch */
+  /** what renderfarm can hear or watch */
   FILM = /\.(mp4|mov|m4v|webm|mkv|mxf|avi|mts|wav|mp3|m4a|aac|ogg|flac|aiff?)$/i;
 const run = (app: string, tool: string, args: object) => ask(`run/${tool}`, { app, args }),
   range = (url: string) => (from: number, to: number) =>
@@ -263,7 +263,7 @@ const placeOf = (link: string) => {
     if (m) return { p, m };
   }
 };
-/** Whether what a link leads to is somewhere raea can have files from. */
+/** Whether what a link leads to is somewhere renderfarm can have files from. */
 export const reaches = (link: string) => !!placeOf(link);
 /** Whether something is a link to files in an app, and not a file here. */
 export const isLink = (s: string) => /^https:\/\//.test(s);
@@ -282,7 +282,7 @@ export async function look(link: string): Promise<Linked> {
   const at = placeOf(link);
   if (!at)
     throw new Refused(
-      "that isn't a link raea can open: a folder or a file in Google Drive, Dropbox (from your own files there) or Frame.io",
+      "that isn't a link renderfarm can open: a folder or a file in Google Drive, Dropbox (from your own files there) or Frame.io",
     );
   try {
     const { name, files } = await at.p.find(at.m);
@@ -294,7 +294,7 @@ export async function look(link: string): Promise<Linked> {
 /** Puts a file somebody can get at by its address into a linked folder, in folders of its own there. */
 export async function put(link: string, url: string, name: string, folders: string[]) {
   const at = placeOf(link);
-  if (!at) throw new Refused(`${link} isn't a folder raea can put things in`);
+  if (!at) throw new Refused(`${link} isn't a folder renderfarm can put things in`);
   try {
     await at.p.put(at.m, url, name, folders);
   } catch (e) {
@@ -395,7 +395,7 @@ export async function again(space: string, link: string): Promise<boolean> {
   renameSync(`${to}.new`, to);
   return fresh;
 }
-/** Brings what's behind a link into a space, and gives back what raea has yet to hear or watch. One that's here stays as
+/** Brings what's behind a link into a space, and gives back what renderfarm has yet to hear or watch. One that's here stays as
  *  it is. */
 export async function bring(
   space: string,

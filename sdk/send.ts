@@ -74,7 +74,7 @@ export async function send(dir: string, say: (what: string) => void) {
       at = now(s),
       root = dirname(p.space);
     if (at?.by !== "send") throw new Refused("it isn't at a step that sends something");
-    const by = { by: "agent" as const, who: "raea" },
+    const by = { by: "agent" as const, who: "renderfarm" },
       its = page(join(p.space, "space.md")),
       { title, factors: brief } = page(join(p.dir, "brief.md")),
       after = s.steps.slice(s.steps.indexOf(at) + 1).some((x) => x.by === "client"),
@@ -144,9 +144,11 @@ export async function send(dir: string, say: (what: string) => void) {
             throw new Refused(`ClickUp didn't take "${whom}": ${e.message}`);
           });
         };
-      throw new Refused(`raea can't send to "${to}" yet: send it yourself, then mark it as sent`);
+      throw new Refused(
+        `renderfarm can't send to "${to}" yet: send it yourself, then mark it as sent`,
+      );
     });
-    if (!/^https:/.test(process.env.RAEA_AT ?? ""))
+    if (!/^https:/.test(process.env.RENDERFARM_AT ?? ""))
       throw new Refused(
         "others can't open a link to this computer: send the files yourself, then mark it as sent",
       );
@@ -205,10 +207,10 @@ export function news(
   failed: { space: string; project: string; id: number; when: string; says: string }[] = [],
 ): News[] {
   const out: News[] = [],
-    at = process.env.RAEA_AT ?? "";
+    at = process.env.RENDERFARM_AT ?? "";
   for (const name of spacesIn(root)) {
     const { projects, title: whose } = projectsIn(join(root, name)),
-      file = join(root, name, "raea.db");
+      file = join(root, name, "renderfarm.db");
     if (!existsSync(file)) continue;
     for (const x of projects) {
       if (x.archived) continue;
@@ -241,9 +243,9 @@ export function news(
                 link: `${at}#/${encodeURIComponent(name)}/${encodeURIComponent(x.name)}`,
               },
             });
-        // what raea did for somebody goes by their name too, and that's just what they're waiting to hear of
+        // what renderfarm did for somebody goes by their name too, and that's just what they're waiting to hear of
         const own = step?.by === "person" && step.who === here?.by;
-        if (here && step && !["raea", "client", "send"].includes(here.by) && !own)
+        if (here && step && !["renderfarm", "client", "send"].includes(here.by) && !own)
           add(
             `step ${step.id}`,
             here.by,

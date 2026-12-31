@@ -6,7 +6,7 @@
     "lib": ["es2024", "dom"],
     "types": ["bun", "@webgpu/types"],
     "jsx": "preserve",
-    "jsxImportSource": "raea",
+    "jsxImportSource": "renderfarm",
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
@@ -14,9 +14,9 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "paths": {
-      "raea": ["./sdk/index.tsx"],
-      "raea/automation": ["./sdk/automation.d.ts"],
-      "raea/jsx-runtime": ["./sdk/jsx.d.ts"]
+      "renderfarm": ["./sdk/index.tsx"],
+      "renderfarm/automation": ["./sdk/automation.d.ts"],
+      "renderfarm/jsx-runtime": ["./sdk/jsx.d.ts"]
     }
   },
   "include": ["sdk", "zoo", "tests"]

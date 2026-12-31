@@ -1,11 +1,11 @@
 /* pictures in a grid, with a name under each */
-.raea-cards {
+.renderfarm-cards {
   --least: 208px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--least), 1fr));
   gap: 24px 16px;
 }
-.raea-card {
+.renderfarm-card {
   position: relative;
   min-width: 0;
   > :where(button:first-child) {
@@ -21,7 +21,7 @@
       small {
         margin-left: auto;
       }
-      .raea-logo {
+      .renderfarm-logo {
         --size: 18px;
       }
     }
@@ -49,7 +49,7 @@
       border-radius: var(--round);
       background: rgb(0 0 0 / 0.3);
     }
-    .raea-icon {
+    .renderfarm-icon {
       width: 12px;
       stroke-width: 3;
       opacity: 0;
@@ -59,18 +59,18 @@
         background: var(--ink);
         color: var(--page);
       }
-      .raea-icon {
+      .renderfarm-icon {
         opacity: 1;
       }
     }
   }
   &:hover > .tick,
   > .tick:focus-visible,
-  .raea-cards:has([aria-checked="true"]) & > .tick {
+  .renderfarm-cards:has([aria-checked="true"]) & > .tick {
     opacity: 1;
   }
 }
-:where(.raea-card) .art {
+:where(.renderfarm-card) .art {
   position: relative;
   display: flex;
   align-items: center;
@@ -83,12 +83,12 @@
   box-shadow: var(--sink);
   color: var(--soft);
   transition: background-color var(--quick);
-  .raea-logo {
+  .renderfarm-logo {
     --size: 64px;
   }
 }
 /* a tall picture: a video, or a page of words */
-.raea-card:where([data-kind="tall"]) {
+.renderfarm-card:where([data-kind="tall"]) {
   > button > small {
     display: block;
   }
@@ -115,7 +115,7 @@
       content: "";
     }
     /* words from its top */
-    &:not(:has(img, video, .raea-icon)) {
+    &:not(:has(img, video, .renderfarm-icon)) {
       display: block;
       padding: 16px;
     }
@@ -147,7 +147,7 @@
   }
 }
 /* a card that opens, and comes up to meet the pointer */
-.raea-card:where([data-kind="raised"]) > :where(button:first-child) {
+.renderfarm-card:where([data-kind="raised"]) > :where(button:first-child) {
   display: grid;
   gap: 2px;
   height: 100%;
@@ -171,7 +171,7 @@
     margin: 0;
     padding: 0 8px;
     font: var(--head);
-    > .raea-icon:last-child {
+    > .renderfarm-icon:last-child {
       margin-left: auto;
       color: var(--soft);
       transition: translate var(--slow);
@@ -183,17 +183,17 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  &:hover > b > .raea-icon:last-child {
+  &:hover > b > .renderfarm-icon:last-child {
     translate: 4px 0;
   }
 }
 @media (width < 768px) {
-  .raea-cards {
+  .renderfarm-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (pointer: coarse) {
-  .raea-card > .tick {
+  .renderfarm-card > .tick {
     opacity: 1;
   }
 }

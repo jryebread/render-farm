@@ -46,7 +46,7 @@ const letOn = (log: Edit[], asks: RegExp) =>
   ).length;
 /** The same for what's generated, which is money and not tokens. */
 export const letMake = (p: Project) => letOn(p.log(), /^It has generated \$/);
-/** What a project may use before raea asks whether to go on. Every answer to that is as much again. */
+/** What a project may use before renderfarm asks whether to go on. Every answer to that is as much again. */
 export function budget(p: Project): number | undefined {
   const log = p.log(),
     own = job(p).factors.budget,

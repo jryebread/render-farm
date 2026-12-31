@@ -80,8 +80,8 @@ export const NewIdentity = (p: { onClose: () => void; onMade?: (name: string) =>
       )}
       <p>
         {brand()
-          ? "Their website, app store page, TikTok, Instagram or YouTube. raea finds the rest."
-          : "Somebody or something that’s to look the same in every picture and film raea makes."}
+          ? "Their website, app store page, TikTok, Instagram or YouTube. renderfarm finds the rest."
+          : "Somebody or something that’s to look the same in every picture and film renderfarm makes."}
       </p>
       {brand() ? (
         <Input
@@ -314,7 +314,7 @@ export const NewSpace = (p: { onClose: () => void }) => {
             ref={(f) => queueMicrotask(() => f.focus())}
             onInput={(e) => setWhere(e.currentTarget.value)}
           />
-          <small>With a link, raea finds their logo, colours and what they do.</small>
+          <small>With a link, renderfarm finds their logo, colours and what they do.</small>
         </Show>
       </fieldset>
       <Field label="Name">
@@ -343,7 +343,7 @@ const looking = (i: Identity) =>
   here().jobs.find((j) => j.space === "identities" && j.project === i.name);
 const again = (i: Identity) => act(ask("identities", "identity", { project: i.name }));
 
-/** What raea is doing to find out who this is, or why it couldn't. */
+/** What renderfarm is doing to find out who this is, or why it couldn't. */
 export const Looking = (p: { identity: Identity }) => (
   <Show when={looking(p.identity)}>
     {(j) => (

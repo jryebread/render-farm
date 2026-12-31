@@ -1,4 +1,4 @@
-// Every app raea can be connected to, as somewhere to look around: what's connected first, then what's used most. An app is
+// Every app renderfarm can be connected to, as somewhere to look around: what's connected first, then what's used most. An app is
 // connected once, by whoever runs the workspace, and then any step or start here can use it.
 import { createMemo, createSignal, For, Loading, Show } from "solid-js";
 import type { App } from "../sdk/market.ts";

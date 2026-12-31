@@ -6,7 +6,7 @@ icon: M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 4M15.5 9h.01
 ## Use it
 
 ```tsx
-import { Picture } from "@/components/raea/picture";
+import { Picture } from "@/components/renderfarm/picture";
 
 <Picture label="Your photo" round src={me.photo} onChange={upload} />
 <Picture label="Logo" src={brand.logo} name="logo" size={96} />

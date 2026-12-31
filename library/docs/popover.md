@@ -6,8 +6,8 @@ icon: M4 4h9v4H4zM7 11h13v9H7z
 ## Use it
 
 ```tsx
-import { Button } from "@/components/raea/button";
-import { Popover } from "@/components/raea/popover";
+import { Button } from "@/components/renderfarm/button";
+import { Popover } from "@/components/renderfarm/popover";
 
 <Popover button={(id) => <Button icon="share" popoverTarget={id}>Share</Button>}>
   <p>Anyone with the link can comment.</p>

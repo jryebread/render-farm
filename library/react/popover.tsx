@@ -15,7 +15,12 @@ export function Popover({ button, className, ...rest }: PopoverProps) {
   return (
     <>
       {button(id)}
-      <div popover="auto" {...rest} id={id} className={cx("raea raea-popover", className)} />
+      <div
+        popover="auto"
+        {...rest}
+        id={id}
+        className={cx("renderfarm renderfarm-popover", className)}
+      />
     </>
   );
 }

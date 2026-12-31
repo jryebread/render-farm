@@ -36,7 +36,7 @@ export function Toast() {
       <div
         // each is one of its own, so it's over whatever was opened since the last
         key={n}
-        className="raea raea-toast"
+        className="renderfarm renderfarm-toast"
         data-tone={t.tone}
         role={t.tone ? "alert" : "status"}
         popover="manual"

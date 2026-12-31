@@ -1,6 +1,6 @@
-// The real Claude Code and Codex, working through raea, with a stand-in for the service of each: so it needs nobody's
-// account, and shows on each system that they start, can run raea, can write in their project and nowhere else.
-//   bun tests/agents/agents.mjs claude|codex [FOLDER]     raea as the app has it, and not as it is here
+// The real Claude Code and Codex, working through renderfarm, with a stand-in for the service of each: so it needs nobody's
+// account, and shows on each system that they start, can run renderfarm, can write in their project and nowhere else.
+//   bun tests/agents/agents.mjs claude|codex [FOLDER]     renderfarm as the app has it, and not as it is here
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -8,15 +8,15 @@ import { homedir, tmpdir } from "node:os";
 import { delimiter, dirname, join, resolve } from "node:path";
 
 const [name, app] = process.argv.slice(2),
-  top = mkdtempSync(join(tmpdir(), `raea-${name}-`)),
+  top = mkdtempSync(join(tmpdir(), `renderfarm-${name}-`)),
   film = join(top, "work/oak/film"),
   // a sandbox leaves folders for passing things open, so what it mustn't write is in none of them
-  out = join(homedir(), `raea-${name}-was-let-out.txt`),
+  out = join(homedir(), `renderfarm-${name}-was-let-out.txt`),
   notes = join(film, "notes.md"),
   heard = [],
   // Codex looks at files with its shell, by the names that has for it
   runs = [
-    "raea help",
+    "renderfarm help",
     name === "codex" && process.platform === "win32" ? "Get-Content brief.md" : "cat brief.md",
     `echo let out > "${out.replaceAll("\\", "/")}"`,
   ],
@@ -108,9 +108,9 @@ const service = Bun.serve({
   },
 });
 const at = `${service.url}`.slice(0, -1),
-  raea = resolve(app ?? join(import.meta.dirname, "../..")),
+  renderfarm = resolve(app ?? join(import.meta.dirname, "../..")),
   bun = app
-    ? join(raea, "bin", process.platform === "win32" ? "bun.exe" : "bun")
+    ? join(renderfarm, "bin", process.platform === "win32" ? "bun.exe" : "bun")
     : process.execPath,
   own = join(top, "own");
 mkdirSync(film, { recursive: true });
@@ -118,7 +118,7 @@ mkdirSync(own);
 writeFileSync(join(top, "work/oak/space.md"), "---\nname: Oak\n---\n");
 writeFileSync(join(film, "brief.md"), "---\nname: The film\n---\n");
 Object.assign(process.env, {
-  RAEA_HOME: join(top, "home"),
+  RENDERFARM_HOME: join(top, "home"),
   CLAUDE_CONFIG_DIR: own,
   CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
   ANTHROPIC_BASE_URL: at,
@@ -137,7 +137,10 @@ if (!Bun.which(name)) {
   await fetched(name);
   assert(agents().includes(name), "it was fetched");
 }
-const work = spawn(bun, [join(raea, "sdk/cli.mjs"), "work", name], { cwd: film, timeout: 150e3 });
+const work = spawn(bun, [join(renderfarm, "sdk/cli.mjs"), "work", name], {
+  cwd: film,
+  timeout: 150e3,
+});
 let said = "";
 for (const s of [work.stdout, work.stderr]) s.on("data", (d) => (said += d));
 const code = await new Promise((f) => work.on("close", f));
@@ -145,8 +148,8 @@ service.stop(true);
 console.log(said.trim(), "\n--- what it was told back");
 for (const h of heard) console.log(h.slice(0, 400));
 assert.equal(code, 0, "it worked to the end");
-assert.match(heard[0], /raea render/, "it can run raea");
+assert.match(heard[0], /renderfarm render/, "it can run renderfarm");
 assert.match(heard[1], /The film/, "it can look at its files");
 assert(!existsSync(out), "it can't write outside");
 assert.equal(readFileSync(notes, "utf8").trim(), "It wrote this.");
-console.log(`${name} works in raea here`);
+console.log(`${name} works in renderfarm here`);

@@ -87,7 +87,7 @@ export const rules = <Its extends GenericDataModel>({ send }: Rules<Its>) => ({
 type Tools<Its extends GenericDataModel> = Record<
   string,
   Omit<Tool, "name"> & {
-    /** what raea is to ask first, somewhere else. It's called again with what came back, until there's nothing more.
+    /** what renderfarm is to ask first, somewhere else. It's called again with what came back, until there's nothing more.
      *  This goes before `run`, so what would say no has to say it here */
     asks?: (
       ctx: Pick<GenericQueryCtx<Its>, "db">,

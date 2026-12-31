@@ -18,7 +18,7 @@ export const Marks = (p: MarksProps) => (
     preserveAspectRatio="none"
     aria-hidden="true"
     {...omit(p, "ink")}
-    class={["raea raea-marks", p.class]}
+    class={["renderfarm renderfarm-marks", p.class]}
   >
     <For each={["edge", "line"]}>{(c) => <path class={c} d={path(p.ink)} />}</For>
   </svg>
@@ -68,7 +68,7 @@ export function Markup(p: MarkupProps) {
   return (
     <div
       {...omit(p, "ratio", "lead", "placeholder", "onSend", "words")}
-      class={["raea raea-markup", p.class]}
+      class={["renderfarm renderfarm-markup", p.class]}
     >
       <div
         class="draw"

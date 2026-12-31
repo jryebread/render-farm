@@ -45,10 +45,10 @@ beforeAll(async () => {
   put("workspace.md", "---\nname: Oak\nlimit: 40\n---\n");
   put("cedar/may/face.png", "x");
   back = lend({
-    RAEA_OUTSIDE: `${made.url}`.replace(/\/$/, ""),
+    RENDERFARM_OUTSIDE: `${made.url}`.replace(/\/$/, ""),
     MADE_API_KEY: "test",
-    RAEA_PHONES: "",
-    RAEA_PHONE_AT: root,
+    RENDERFARM_PHONES: "",
+    RENDERFARM_PHONE_AT: root,
   });
   ({ generate } = await import("../../sdk/generate.ts"));
 });
@@ -142,12 +142,12 @@ test("a workspace reaches the models, and nothing of the account behind them", a
 test("a step's own tools are asked for like an app, and only the ones it names", async () => {
   const { relay, use } = await import("../../sdk/relay.ts"),
     { box, end } = relay(dir, ["generate"], "change");
-  process.env.RAEA_APPS = box;
+  process.env.RENDERFARM_APPS = box;
   try {
     expect(await use(["generate", JSON.stringify({ model: "image" })])).toContain('"paint"');
     await expect(use(["phone", "see"])).rejects.toThrow("isn't one of this step's apps");
   } finally {
-    delete process.env.RAEA_APPS;
+    delete process.env.RENDERFARM_APPS;
     end();
   }
 });
@@ -159,17 +159,19 @@ test("the phone answers only the workspaces it's for, and a film is the project'
     phone = Bun.serve({
       unix: join(root, "mine.sock"),
       fetch(req) {
-        heard.push([new URL(req.url).pathname, req.headers.get("x-raea-agent")]);
+        heard.push([new URL(req.url).pathname, req.headers.get("x-renderfarm-agent")]);
         return new Response("film");
       },
     });
-  process.env.RAEA_PHONES = "mine";
+  process.env.RENDERFARM_PHONES = "mine";
   expect((await gate("oak")(new Request("http://door/phone/see"))).status).toBe(503);
   await fromAgent("done", ["take-1.mp4"], (f) => own(dir, f));
   expect(readFileSync(join(dir, "take-1.mp4"), "utf8")).toBe("film");
   expect(heard).toEqual([["/done", "yes"]]);
   await expect(fromAgent("done", ["../take.mp4"], (f) => own(dir, f))).rejects.toThrow("isn't in");
-  await expect(fromAgent("type", ["x"], (f) => own(dir, f))).rejects.toThrow("raea phone open");
+  await expect(fromAgent("type", ["x"], (f) => own(dir, f))).rejects.toThrow(
+    "renderfarm phone open",
+  );
   phone.stop(true);
   expect(existsSync(join(root, "take.mp4"))).toBe(false);
 });

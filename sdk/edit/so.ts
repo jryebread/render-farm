@@ -1,5 +1,5 @@
 // What a job says has to be so: the lines under "## Has to be so" in its brief.md, and in the step it's at. Those that say a
-// size, a length, a rate or words in quotes are looked for in the scene by raea check. The others are for whoever made it to
+// size, a length, a rate or words in quotes are looked for in the scene by renderfarm check. The others are for whoever made it to
 // see, so it says them again.
 import type { Finding } from "./project.ts";
 

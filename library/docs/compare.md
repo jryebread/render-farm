@@ -6,7 +6,7 @@ icon: M4 5h16v14H4zM12 3v18M7 10l-1.5 2L7 14M17 10l1.5 2-1.5 2
 ## Use it
 
 ```tsx
-import { Compare } from "@/components/raea/compare";
+import { Compare } from "@/components/renderfarm/compare";
 
 <Compare
   before="/v1.jpg"

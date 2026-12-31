@@ -23,7 +23,7 @@ export function Dropzone({
   return (
     <div
       {...rest}
-      className={cx("raea raea-dropzone", className)}
+      className={cx("renderfarm renderfarm-dropzone", className)}
       data-over={over ? "" : undefined}
       onDragOver={(e) => {
         onDragOver?.(e);
@@ -70,7 +70,10 @@ export const FileButton = ({
 }: FileButtonProps) => (
   <label
     {...rest}
-    className={cx(kind === "chip" ? "raea raea-chip" : "raea raea-button", className)}
+    className={cx(
+      kind === "chip" ? "renderfarm renderfarm-chip" : "renderfarm renderfarm-button",
+      className,
+    )}
     data-kind={kind}
   >
     {icon && <Icon name={icon} />}

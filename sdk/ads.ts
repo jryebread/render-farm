@@ -16,7 +16,7 @@ export type Ad = { id: string; on: string; name: string; counts: Counts };
 export type Account = { id: string; name: string; currency?: string };
 /** A place something is about to be posted, before a person says so. */
 export type Posting = { app: string; to?: string; wrong?: string };
-/** A post on one of its social accounts, and what raea called it when it posted it. */
+/** A post on one of its social accounts, and what renderfarm called it when it posted it. */
 export type Posted = Post & { account: string; sent?: string };
 type Kept = {
   /** the ones it was last asked to read */
@@ -92,7 +92,7 @@ function counts(rows: any[]): Ad[] {
     };
   });
 }
-/** An account's posts, as those raea finds anywhere else are kept. */
+/** An account's posts, as those renderfarm finds anywhere else are kept. */
 const postsOf = (app: string, account: string, rows: any[]): Posted[] =>
   rows.flatMap((r) => {
     const m = r.metrics ?? {},
@@ -267,7 +267,7 @@ export const postings = (space: string, step?: { by: string; to: string[] }): Po
 export function ran(
   space: string,
   made: Map<string, Factors>,
-  /** which video each post is that raea made itself */
+  /** which video each post is that renderfarm made itself */
   sent: Map<string, string> = new Map(),
   /** when the first of them was made: no post from before that can be one */
   since = Number.POSITIVE_INFINITY,

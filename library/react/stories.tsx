@@ -11,7 +11,7 @@ import "../css/stories.css";
 
 /** Tall cards in a row, to go along. */
 export const Stories = ({ className, ...rest }: ComponentProps<"section">) => (
-  <section {...rest} className={cx("raea raea-stories", className)} />
+  <section {...rest} className={cx("renderfarm renderfarm-stories", className)} />
 );
 
 /* done first, so green grows from the left */
@@ -68,7 +68,7 @@ export function Story({
       type="button"
       onClick={() => onOpen?.()}
       {...rest}
-      className={cx("raea raea-story", className)}
+      className={cx("renderfarm renderfarm-story", className)}
       data-starting={busy && !still ? "" : undefined}
       data-reads={reads ? "" : undefined}
       data-unread={unread ? "" : undefined}
@@ -135,7 +135,7 @@ export const StoryButton = ({
       type="button"
       onClick={() => onOpen?.()}
       {...rest}
-      className={cx("raea raea-story", className)}
+      className={cx("renderfarm renderfarm-story", className)}
       data-kind={icon ? "new" : "pile"}
     >
       {icon ? (

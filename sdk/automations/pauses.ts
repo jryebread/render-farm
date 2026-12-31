@@ -1,5 +1,5 @@
 // Long pauses, brought down to a breath. What's heard in one stays: only the quiet goes.
-import { automation, remove } from "raea/automation";
+import { automation, remove } from "renderfarm/automation";
 export default automation(({ gaps }, { longest = 0.3, leave = 0.15 }) =>
   gaps
     .flatMap((g) => g.quiet)

@@ -124,7 +124,7 @@ export function MatrixFrame({
   return (
     <div
       {...rest}
-      className={cx("raea raea-matrix", className)}
+      className={cx("renderfarm renderfarm-matrix", className)}
       style={{
         gridTemplateColumns: `${lined(of.deep, `${of.deep > 1 ? room[0] : 148}px, auto`)} ${lined(of.columns.length, `${room[1]}px, 1fr`)}`,
         gridTemplateRows: `auto ${lined(of.rows, `${room[2]}px, 112px`)}`,
@@ -248,7 +248,7 @@ export function MatrixFilter({
   return (
     <Popover
       {...rest}
-      className={cx("raea-filter", className)}
+      className={cx("renderfarm-filter", className)}
       button={(id) => (
         <IconButton icon="filter" label={words?.filter ?? "Filter"} kind="solid" popoverTarget={id}>
           {less && <Dot />}

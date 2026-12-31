@@ -1,5 +1,5 @@
 // A scene that's drawn, with no footage: shapes, words, somebody who acts, places, sound. It's type-checked, so it's always right.
-import { easeInOut, easeOut, film, mix, music, Part, ramp, spring, useFrame } from "raea";
+import { easeInOut, easeOut, film, mix, music, Part, ramp, spring, useFrame } from "renderfarm";
 import { createMemo, For } from "solid-js";
 
 const FPS = 30;
@@ -88,8 +88,8 @@ const tune = music(6, (T) => {
 });
 
 // A film with no footage says how long it is. Fonts are files: import face from "./Inter.woff2", and fonts: [face] beside width; without
-// one, words are in raea's own. Pictures too: import dog from "./dog.png", and <img src={dog} />. <effect shader={…} />, a TSL shader on
-// the whole picture, is in `raea help cut`. width, height and fps can come from useFactors(), for many versions of one scene.
+// one, words are in renderfarm's own. Pictures too: import dog from "./dog.png", and <img src={dog} />. <effect shader={…} />, a TSL shader on
+// the whole picture, is in `renderfarm help cut`. width, height and fps can come from useFactors(), for many versions of one scene.
 export default film({
   width: 1080,
   height: 1080,

@@ -1,5 +1,5 @@
-// A chip's own ray tracing (deploy/engine/rays/rays.cpp), where that's beside raea's other libraries and the chip has it: by
-// Metal on a Mac, and by Vulkan on any other. The Slang here is made into what it runs as raea starts.
+// A chip's own ray tracing (deploy/engine/rays/rays.cpp), where that's beside renderfarm's other libraries and the chip has it: by
+// Metal on a Mac, and by Vulkan on any other. The Slang here is made into what it runs as renderfarm starts.
 import { dlopen, type Pointer, ptr, suffix, toArrayBuffer } from "bun:ffi";
 import { existsSync } from "node:fs";
 import { delimiter, join } from "node:path";
@@ -29,12 +29,12 @@ let c: Chip | string | undefined;
 /** The chip, or why it can't be asked. */
 export const chip = (): Chip | string => (c ??= begin());
 function begin(): Chip | string {
-  if (process.env.RAEA_RAYS === "any") return "RAEA_RAYS is any";
+  if (process.env.RENDERFARM_RAYS === "any") return "RENDERFARM_RAYS is any";
   const at = (process.env.PATH ?? "")
     .split(delimiter)
     .map((d) => join(d, `rays.${suffix}`))
     .find(existsSync);
-  if (!at) return `there's no rays.${suffix} beside raea`;
+  if (!at) return `there's no rays.${suffix} beside renderfarm`;
   let lib: ReturnType<typeof dlopen<typeof shapes>>["symbols"];
   try {
     lib = dlopen(at, shapes).symbols;
@@ -43,7 +43,7 @@ function begin(): Chip | string {
   }
   // software: Mesa's on Linux, slow and there to try the way on a computer without a chip that can
   const by =
-      process.env.RAEA_RAYS === "software"
+      process.env.RENDERFARM_RAYS === "software"
         ? "software"
         : process.platform === "darwin"
           ? "metal"

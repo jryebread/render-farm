@@ -1,4 +1,4 @@
-// The page `raea page` shows: one film, a button and where it is.
+// The page `renderfarm page` shows: one film, a button and where it is.
 import { mount, type Site, unpack } from "./player";
 
 const by = <T extends HTMLElement>(id: string) => document.getElementById(id) as T,
@@ -57,4 +57,4 @@ if (["127.0.0.1", "localhost"].includes(location.hostname)) {
   changes.onerror = () => changes.readyState === EventSource.CLOSED && changes.close();
 }
 await take();
-Object.assign(window, { raea: { player, site, heard } });
+Object.assign(window, { renderfarm: { player, site, heard } });

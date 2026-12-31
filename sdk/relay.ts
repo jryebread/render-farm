@@ -1,5 +1,5 @@
-// How an agent uses a connected app, or one of raea's own: generating, and the phone. It has no way out, so it leaves what
-// it wants in a folder beside its work, and raea, which started it, does it and leaves the answer there: only for the
+// How an agent uses a connected app, or one of renderfarm's own: generating, and the phone. It has no way out, so it leaves what
+// it wants in a folder beside its work, and renderfarm, which started it, does it and leaves the answer there: only for the
 // apps its step names, and never anything that takes something away.
 import { randomUUID } from "node:crypto";
 import {
@@ -32,33 +32,33 @@ const EVERY = 100,
 
 /** Does one of an app's things, or says what it can do that's like some words. */
 async function does([id, what, args]: string[], may?: May) {
-  if (!what) throw new Refused('what should it do? raea app notion "find a page"');
+  if (!what) throw new Refused('what should it do? renderfarm app notion "find a page"');
   if (!/^[A-Z0-9]+(_[A-Z0-9]+)+$/.test(what)) return app("tools", { app: id, like: what });
   let given: object;
   try {
     given = JSON.parse(args || "{}");
   } catch {
-    throw new Refused(`what it's given is JSON: raea app ${id} ${what} '{"name": "May"}'`);
+    throw new Refused(`what it's given is JSON: renderfarm app ${id} ${what} '{"name": "May"}'`);
   }
   return app(`run/${what}`, { app: id, args: given, ...(may && { may }) });
 }
-/** What raea has of its own for a step to use, and each has a page that says how. `made` is how often somebody has let it
+/** What renderfarm has of its own for a step to use, and each has a page that says how. `made` is how often somebody has let it
  *  go on generating. */
 export const OWN: Record<string, (dir: string, args: string[], made?: number) => Promise<unknown>> =
   {
     generate: (dir, [w], made) => generate(dir, JSON.parse(w), made),
     phone: (dir, [what, ...args]) => fromAgent(what, args, (f) => own(dir, f)),
-    own: async (dir, args) => (await import("./own.ts")).fromAgent(args, "raea", dir),
+    own: async (dir, args) => (await import("./own.ts")).fromAgent(args, "renderfarm", dir),
   };
 const ALIKE = "~alike";
-/** The same as `raea alike`, asked by an agent of the raea that started it. */
+/** The same as `renderfarm alike`, asked by an agent of the renderfarm that started it. */
 export const likened = (args: string[], on?: string) => asks([ALIKE, on ?? "", ...args]);
 /** Answers an agent that works in a folder, until it's told to stop. */
 export function relay(
   dir: string,
   apps: string[],
   may: May,
-  /** what one of raea's own does for it */
+  /** what one of renderfarm's own does for it */
   mine: (id: string, args: string[]) => Promise<unknown> = (id, args) => OWN[id](dir, args),
 ) {
   const box = join(dir, ".apps"),
@@ -101,7 +101,7 @@ export function relay(
 }
 /** Asks by a file, and has what's in the one that answers it. */
 async function asks(args: string[]) {
-  const box = process.env.RAEA_APPS;
+  const box = process.env.RENDERFARM_APPS;
   if (!box || !existsSync(box)) throw new Refused("there are no apps to use here");
   const file = join(box, randomUUID());
   put(`${file}.ask`, args);
@@ -111,10 +111,10 @@ async function asks(args: string[]) {
   if (said.error) throw new Refused(said.error);
   return said.is;
 }
-/** raea app, wherever it's run: by an agent, or by somebody on a computer of their own. */
+/** renderfarm app, wherever it's run: by an agent, or by somebody on a computer of their own. */
 export async function use(args: string[], dir = process.cwd()): Promise<string> {
   let is: unknown;
-  if (process.env.RAEA_APPS) is = await asks(args);
+  if (process.env.RENDERFARM_APPS) is = await asks(args);
   else if (Object.hasOwn(OWN, args[0] ?? "")) is = await OWN[args[0]](dir, args.slice(1));
   else
     is = args[0]

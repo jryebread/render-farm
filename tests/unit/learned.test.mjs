@@ -143,7 +143,7 @@ test("what research found waits for a person, who adds it all, picks, or leaves 
       waits: ["tiktok-1", "tiktok-2", "tiktok-3", "tiktok-4"],
       new: ["opening=price", "opening=joke, told", "opening=dog", "voice=news", "source=TikTok"],
     });
-    await expect(learn(["add", "all"], { agent: "raea" })).rejects.toThrow("only a person");
+    await expect(learn(["add", "all"], { agent: "renderfarm" })).rejects.toThrow("only a person");
     await expect(learn(["add", "tiktok-9"])).rejects.toThrow("isn't waiting");
     // a value that's left out isn't brought back by a post that has it, and the post stays
     const ids = (l) => l.map((r) => r.id);
@@ -287,8 +287,8 @@ test("a report is new to each person until they've read it, version by version",
   try {
     put("space.md", "");
     put("week/brief.md", "---\nname: Week\n---\n");
-    const p = open(join(root, "raea.db"), week),
-      made = await p.edit({ by: "agent", who: "raea" }, () => [
+    const p = open(join(root, "renderfarm.db"), week),
+      made = await p.edit({ by: "agent", who: "renderfarm" }, () => [
         { op: "render", file: "report.md", for: {} },
       ]),
       [{ id }] = p.log().filter((e) => e.op === "render"),

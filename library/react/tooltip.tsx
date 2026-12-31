@@ -12,5 +12,5 @@ import "../css/tooltip.css";
 export function Tooltip() {
   const tip = useRef<HTMLSpanElement>(null);
   useEffect(() => tips(() => tip.current!), []);
-  return <span ref={tip} className="raea raea-tooltip" popover="manual" />;
+  return <span ref={tip} className="renderfarm renderfarm-tooltip" popover="manual" />;
 }

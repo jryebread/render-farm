@@ -1,4 +1,4 @@
-.raea-marks {
+.renderfarm-marks {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -19,7 +19,7 @@
     stroke-width: 3.5px;
   }
 }
-.raea-markup {
+.renderfarm-markup {
   position: absolute;
   inset: 0;
   .draw {
@@ -46,7 +46,7 @@
     background: var(--main);
     color: var(--on-main);
   }
-  .raea-say {
+  .renderfarm-say {
     position: absolute;
     right: 12px;
     left: 12px;

@@ -1,5 +1,5 @@
 // What a workspace has of its own: pages in Settings and tools for agents that nobody else has. They're in a part made for it
-// (clouds/), which is a component in raea's Convex database. The door asks it, since the key is there.
+// (clouds/), which is a component in renderfarm's Convex database. The door asks it, since the key is there.
 import { createHmac } from "node:crypto";
 import { existsSync } from "node:fs";
 import type { Ask, By, Going, Had, Its, Page, Tool } from "../clouds/part/rows.ts";
@@ -14,7 +14,7 @@ const AGENTS = ["read", "use"],
   WRITES = ["set", "use"],
   DOES = ["read", "before", ...WRITES];
 
-/** Where a part may have raea ask. What makes things costs money, and what connects and posts is for people and steps. */
+/** Where a part may have renderfarm ask. What makes things costs money, and what connects and posts is for people and steps. */
 const MAY = /^(apps\/(accounts|tools|run\/[A-Z0-9_]+)|monid\/[\w/-]+|mail\/emails)$/,
   /** as often as a tool may go on asking, before it's going round in circles */
   ROUNDS = 5,
@@ -26,7 +26,7 @@ type Gate = (req: Request) => Promise<Response>;
 export function part(of: string, at: string, gate: Gate) {
   let day = "",
     asked = 0;
-  const key = createHmac("sha256", process.env.RAEA_DATA_KEY!).update(of).digest("hex");
+  const key = createHmac("sha256", process.env.RENDERFARM_DATA_KEY!).update(of).digest("hex");
   const convex = async (what: string, body: object) => {
     const r = await fetch(`${at}/api/${WRITES.includes(what) ? "mutation" : "query"}`, {
         method: "POST",
@@ -78,7 +78,10 @@ export function part(of: string, at: string, gate: Gate) {
     } catch (e: any) {
       if (e instanceof Refused) return Response.json({ error: e.message }, { status: 400 });
       console.error(`${of}'s own part, ${what}: ${e.message}`);
-      return Response.json({ error: "that went wrong: raea's own log says how" }, { status: 502 });
+      return Response.json(
+        { error: "that went wrong: renderfarm's own log says how" },
+        { status: 502 },
+      );
     }
   };
 }
@@ -86,7 +89,7 @@ export function part(of: string, at: string, gate: Gate) {
 async function ask<T>(what: string, body: object = {}, agent = false): Promise<T> {
   const r = await outside(`own/${what}`, {
       method: "POST",
-      headers: agent ? { "x-raea-agent": "yes" } : {},
+      headers: agent ? { "x-renderfarm-agent": "yes" } : {},
       body: JSON.stringify(body),
     }),
     is = (await r.json()) as any;
@@ -117,13 +120,13 @@ export async function before(going: Going) {
   if (why) throw new Refused(why);
 }
 
-/** raea own: what there is, or one of them done with what it takes. */
+/** renderfarm own: what there is, or one of them done with what it takes. */
 export async function fromAgent([name, ...given]: string[], who: string, dir = ".") {
   if (!name)
     return (await own(true)).tools
       .map((t) =>
         [
-          `raea own ${[t.name, ...Object.keys(t.takes).map((k) => (k.endsWith("?") ? `[${k.slice(0, -1)}=…]` : `${k}=…`))].join(" ")}`,
+          `renderfarm own ${[t.name, ...Object.keys(t.takes).map((k) => (k.endsWith("?") ? `[${k.slice(0, -1)}=…]` : `${k}=…`))].join(" ")}`,
           `  ${t.says}`,
           ...Object.entries(t.takes).map(([k, says]) => `  ${k.replace(/\?$/, "")}: ${says}`),
         ].join("\n"),

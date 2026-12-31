@@ -11,18 +11,18 @@ cd "$(dirname "$0")/../.."
 mkdir -p "$to" && to=$(cd "$to" && pwd)
 from=$(mktemp -d)
 trap 'rm -rf "${from:?}"' EXIT
-gh run download "$run" -R "${RAEA_REPO:-shinyobjectz/raea}" -D "$from" -n windows-x86_64 -n linux-x86_64
-cp "$(find "$from" -name '*.zip')" "$to/raea-$version-windows-x86_64.zip"
-cp "$(find "$from" -name '*.tar.gz')" "$to/raea-$version-linux-x86_64.tar.gz"
+gh run download "$run" -R "${RENDERFARM_REPO:-jryebread/render-farm}" -D "$from" -n windows-x86_64 -n linux-x86_64
+cp "$(find "$from" -name '*.zip')" "$to/renderfarm-$version-windows-x86_64.zip"
+cp "$(find "$from" -name '*.tar.gz')" "$to/renderfarm-$version-linux-x86_64.tar.gz"
 [ -x deploy/out/ffmpeg/ffmpeg ] || deploy/engine/ffmpeg.sh deploy/out/ffmpeg
 bun deploy/engine/pack.mjs deploy/out/ffmpeg
 # GitHub's Macs can't try these: a video drawn on where it lies looks as it does the other way, and so does light
 # followed by the chip's own ray tracing. By this Mac's Bun: the signed one opens only what's signed with it
-PATH=$PWD/deploy/out/raea/share/raea/bin:$PATH "$(command -v bun)" test --timeout 120000 tests/unit/place.test.mjs tests/unit/rays.test.mjs
-ditto -c -k --keepParent deploy/out/raea "$from/mac.zip"
+PATH=$PWD/deploy/out/renderfarm/share/renderfarm/bin:$PATH "$(command -v bun)" test --timeout 120000 tests/unit/place.test.mjs tests/unit/rays.test.mjs
+ditto -c -k --keepParent deploy/out/renderfarm "$from/mac.zip"
 xcrun notarytool submit "$from/mac.zip" --wait --key "$APPLE_API_KEY_PATH" --key-id "$APPLE_API_KEY" --issuer "$APPLE_API_ISSUER" | tee "$from/said"
 grep -q "status: Accepted" "$from/said"
-cp deploy/out/raea.tar.gz "$to/raea-$version-macos-arm64.tar.gz"
+cp deploy/out/renderfarm.tar.gz "$to/renderfarm-$version-macos-arm64.tar.gz"
 cd "$to"
-for f in "raea-$version"-*.zip "raea-$version"-*.tar.gz; do shasum -a 256 "$f" >"$f.sha256"; done
+for f in "renderfarm-$version"-*.zip "renderfarm-$version"-*.tar.gz; do shasum -a 256 "$f" >"$f.sha256"; done
 ls -l

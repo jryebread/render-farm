@@ -20,7 +20,7 @@ export const Meter = ({ parts, full, label, className, ...rest }: MeterProps) =>
     role={label ? "img" : undefined}
     aria-label={label}
     {...rest}
-    className={cx("raea raea-meter", className)}
+    className={cx("renderfarm renderfarm-meter", className)}
   >
     {parts
       .filter((x) => x.value)
@@ -68,7 +68,7 @@ export const Bars = <T extends Bar>({
   className,
   ...rest
 }: BarsProps<T>) => (
-  <div {...rest} className={cx("raea raea-bars", className)}>
+  <div {...rest} className={cx("renderfarm renderfarm-bars", className)}>
     {items.map((x) => {
       const inside = (
         <>

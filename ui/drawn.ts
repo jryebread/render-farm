@@ -1,4 +1,4 @@
-// A film the page draws itself, with raea's own engine: a change is on the screen as soon as its code is here. It's asked and
+// A film the page draws itself, with renderfarm's own engine: a change is on the screen as soon as its code is here. It's asked and
 // told what a video element is, so the player needn't know which of the two it has.
 import type { Screen } from "../library/solid/player.tsx";
 import { mount, type Site } from "../sdk/player/player.ts";

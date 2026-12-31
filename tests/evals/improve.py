@@ -1,6 +1,6 @@
-"""Makes raea's skill better: GEPA picks what to change and what to keep, by how agents did with it on bench.py's jobs.
+"""Makes renderfarm's skill better: GEPA picks what to change and what to keep, by how agents did with it on bench.py's jobs.
 
-  python improve.py RUN --hours 2 --from ../raea-to-try     a run: its folder says what it tried, and best.json is what won
+  python improve.py RUN --hours 2 --from ../renderfarm-to-try     a run: its folder says what it tried, and best.json is what won
 """
 import argparse, json, random, threading, time
 from concurrent.futures import ThreadPoolExecutor
@@ -13,14 +13,14 @@ import bench
 
 
 class Improve(dspy.Signature):
-    """You look after what an agent reads before it uses raea, a program that makes films, games, pictures and edits of
+    """You look after what an agent reads before it uses renderfarm, a program that makes films, games, pictures and edits of
     footage from code. You're shown one of its texts, and how agents that read it did on a few jobs. Find what the text led
     them to do, or failed to tell them, that cost them most, and make a few small changes to it.
 
     - Only what would help with any job: never a job's subject, look, words or kind. An example shows how, and mustn't suggest
       a style or a subject that agents would copy.
-    - True things only. What raea can do is in the texts and in what its commands said back. Never make up a command.
-    - Agents already know design, Solid, Three.js and CSS. Tell them what's particular to raea, what they get wrong, and the
+    - True things only. What renderfarm can do is in the texts and in what its commands said back. Never make up a command.
+    - Agents already know design, Solid, Three.js and CSS. Tell them what's particular to renderfarm, what they get wrong, and the
       order of work that gives the best result. Say what to do and why in a few plain words.
     - Every word is read each time, for every job. Take out what earned nothing, join what's said twice, put first what's
       needed first. A change that makes it shorter with nothing lost is as good as one that adds.
@@ -39,7 +39,7 @@ class Improve(dspy.Signature):
 
 def told(c, r, v):
     """How a job went, for whoever changes the skill."""
-    did = "\n".join(f"  {x['at']}s raea {x['line'][:150]}" + (f"  FAILED: {x['said'][-260:].strip()}" if x["code"] else "") for x in r["calls"][:45])
+    did = "\n".join(f"  {x['at']}s renderfarm {x['line'][:150]}" + (f"  FAILED: {x['said'][-260:].strip()}" if x["code"] else "") for x in r["calls"][:45])
     said = "\n".join(f"  {s['a']['wrong']} ({', '.join(f'{m} {s['a'][m]}' for m in bench.MARKS)}; the other's better because: {s['why']})"
                      if s["better"] == "b" else f"  {s['a']['wrong']} ({', '.join(f'{m} {s['a'][m]}' for m in bench.MARKS)})" for s in v["said"])
     miss = [k for k, ok in {**r["must"], **r["way"]}.items() if not ok]

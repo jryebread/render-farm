@@ -1,12 +1,12 @@
 #!/usr/bin/env bun
 // A client's own part, from nothing to ready:
-//   part get NAME [DIR]       a client's code, for somebody who builds it. It asks you to sign in to raea in your browser, the first time
+//   part get NAME [DIR]       a client's code, for somebody who builds it. It asks you to sign in to renderfarm in your browser, the first time
 //   part who                  every workspace, and the applications each has
 //   part screen DIR           begins an application: DIR is WORKSPACE/screens/NAME
 //   part put DIR [WORDS]      a new version of it, to look at. WORDS say what's new
 //   part live DIR N           everybody in its workspace has version N. 0 takes it down
 //   part new DIR              makes one, or adds what's missing to a workspace that's there. Nothing in it is changed
-//   part dev DIR [PORT]       raea itself, on this computer, with the part in it. What you save is there at once
+//   part dev DIR [PORT]       renderfarm itself, on this computer, with the part in it. What you save is there at once
 //   part check DIR [--data BACKUP.zip]   whether it can go live: with the live data too, when it's given a backup of it
 import {
   cpSync,
@@ -29,10 +29,14 @@ const linked = (at) => {
   if (!existsSync(join(at, "node_modules")))
     symlinkSync(join(here, "node_modules"), join(at, "node_modules"));
 };
-/** Whether raea can ask this of it, as its server does. */
+/** Whether renderfarm can ask this of it, as its server does. */
 const asks = (db, of) => {
-  Object.assign(process.env, { RAEA_DATA: db.url, RAEA_DATA_KEY: db.key, RAEA_WORKSPACE: of });
-  delete process.env.RAEA_DOOR;
+  Object.assign(process.env, {
+    RENDERFARM_DATA: db.url,
+    RENDERFARM_DATA_KEY: db.key,
+    RENDERFARM_WORKSPACE: of,
+  });
+  delete process.env.RENDERFARM_DOOR;
 };
 
 export function make(dir) {
@@ -104,7 +108,8 @@ export async function check(dir, data) {
       { settings, tools } = await own(),
       twice = (all) => all.find((x, i) => all.indexOf(x) !== i);
     for (const p of settings) {
-      if (!Object.hasOwn(ICONS, p.icon)) bad.push(`settings, ${p.at}: raea has no icon ${p.icon}`);
+      if (!Object.hasOwn(ICONS, p.icon))
+        bad.push(`settings, ${p.at}: renderfarm has no icon ${p.icon}`);
       const same = twice(p.rows.map((r) => r.name));
       if (same) bad.push(`settings, ${p.at}: two rows are called ${same}`);
       for (const r of p.rows)

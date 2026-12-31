@@ -6,8 +6,8 @@ icon: M4 7h16v10H4zM8 12h5M17 14v-4M15.5 11.5L17 10l1.5 1.5
 ## Use it
 
 ```tsx
-import { Face } from "@/components/raea/face";
-import { Say } from "@/components/raea/say";
+import { Face } from "@/components/renderfarm/face";
+import { Say } from "@/components/renderfarm/say";
 
 <Say
   label="Reply"

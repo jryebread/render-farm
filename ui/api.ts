@@ -1,4 +1,4 @@
-// What the page asks of raea serve: the same commands anyone types, and the files. What it shows is read again whenever a
+// What the page asks of renderfarm serve: the same commands anyone types, and the files. What it shows is read again whenever a
 // space changes, whoever changed it.
 import type { Page as OwnPage } from "../clouds/part/rows.ts";
 import { createMemo, createSignal, untrack } from "solid-js";
@@ -75,7 +75,7 @@ export type Workspace = Flow & {
   /** who does the work, of the agents there are */
   agent: string;
   agents: string[];
-  /** the ones raea could fetch for them */
+  /** the ones renderfarm could fetch for them */
   fetched: string[];
   /** the ones signed in, and as whom */
   accounts: Record<string, string>;
@@ -97,12 +97,12 @@ export type Workspace = Flow & {
   speaks: boolean;
   /** the apps that are connected, where any can be */
   apps?: { id: string; name: string; logo: string; who?: string }[];
-  /** what raea has of its own for a step to use, and what generating came to this month */
+  /** what renderfarm has of its own for a step to use, and what generating came to this month */
   own: { id: string; name: string }[];
   generated: number;
   /** the same, on accounts of the workspace's own */
   yours: number;
-  /** whether raea can write to somebody by itself */
+  /** whether renderfarm can write to somebody by itself */
   mails: boolean;
   spaces: Space[];
   identities: Identity[];
@@ -172,7 +172,7 @@ export const hold = (w: () => Workspace) => {
 };
 /** What somebody with a link said they're called, kept by their own browser. */
 export const [called, call] = createSignal(localStorage.getItem("called") ?? "");
-/** Everything a step can use: raea's own, and what's connected. */
+/** Everything a step can use: renderfarm's own, and what's connected. */
 export const tools = () => [...here().own, ...(here().apps ?? [])];
 /** The phone's: how it stands, or something done on it. */
 export const phone = (what: string, body?: object) =>
@@ -215,7 +215,7 @@ export const ask = <K extends keyof All>(
 ): Promise<All[K]> =>
   post(`${encodeURIComponent(space)}/${command}`, body, {
     signal,
-    headers: { "x-raea-guest": encodeURIComponent(called()) },
+    headers: { "x-renderfarm-guest": encodeURIComponent(called()) },
   }).then(answer);
 /** Something that's only read is asked for again when no answer comes. One can get lost while the server starts over, and the
  *  whole page would wait for it. */
@@ -310,7 +310,7 @@ export async function write(body: string | Blob, ...parts: string[]) {
   if (typeof body === "string" || body.size <= PART) is = await put(body);
   else
     for (let at = 0; at < body.size; at += PART)
-      is = await put(body.slice(at, at + PART), { "x-raea-part": `${at}/${body.size}` });
+      is = await put(body.slice(at, at + PART), { "x-renderfarm-part": `${at}/${body.size}` });
   bump(parts[0]);
   return is!;
 }
@@ -390,7 +390,7 @@ export const [unsigned, setUnsigned] = createSignal<{ signin: string; wrong: str
 events.onmessage = (e) => {
   const is = JSON.parse(e.data);
   if (is.signin) setUnsigned(is);
-  // an agent outside raea has something for them to see
+  // an agent outside renderfarm has something for them to see
   else if (is.show) location.hash = `#/${is.show.split("/").map(encodeURIComponent).join("/")}`;
   else bump(is.changed);
 };

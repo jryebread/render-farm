@@ -30,8 +30,8 @@ const SEAMS: Record<string, string> = {
 };
 /** The names a film's code has for the engine, and what each is. */
 const NAMES: Record<string, string> = {
-  raea: `export * from ${JSON.stringify(join(sdk, "index.tsx"))}`,
-  "raea/scene": `export * from ${JSON.stringify(join(sdk, "scene.ts"))}`,
+  renderfarm: `export * from ${JSON.stringify(join(sdk, "index.tsx"))}`,
+  "renderfarm/scene": `export * from ${JSON.stringify(join(sdk, "scene.ts"))}`,
   "solid-js": `export * from "solid-js"`,
   "three/webgpu": `export * from "three/webgpu"`,
   "three/tsl": `export * from "three/tsl"`,
@@ -176,7 +176,7 @@ if (import.meta.main)
 /** The engine a film needs, made once, and the folder it's in: another engine has another name, so any copy of it is good. */
 export const engineFor = (flat: boolean) =>
   engines.get(flat) ?? engines.set(flat, made(flat)).get(flat)!;
-/** One of the engine's files, for anybody: a film's frame is nobody to the server, and there's nothing in it but raea. */
+/** One of the engine's files, for anybody: a film's frame is nobody to the server, and there's nothing in it but renderfarm. */
 export async function served(path: string) {
   const [, folder, kind, name] = /^\/?(engine\/(flat|whole)-\w+\/)([\w.-]+)$/.exec(path) ?? [];
   if (!folder) return;
@@ -261,7 +261,7 @@ export async function bundle(
           b.onResolve({ filter: /^three\/addons\// }, (a) => ({
             path: three(a.path.replace("three/addons", "../examples/jsm")),
           }));
-          // a scene is anywhere, and has raea's packages as if it were here
+          // a scene is anywhere, and has renderfarm's packages as if it were here
           b.onResolve({ filter: /^[@\w][^:]*$/ }, (a) => {
             if (NAMES[a.path] || a.importer.includes("node_modules")) return;
             try {
@@ -285,7 +285,7 @@ export async function bundle(
           });
         },
       },
-      jsx("raea/scene"),
+      jsx("renderfarm/scene"),
     ],
   });
   const code = new TextDecoder().decode(own),

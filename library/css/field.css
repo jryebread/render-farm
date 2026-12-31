@@ -6,9 +6,9 @@ input:is(
   [type="email"],
   [type="password"],
   [type="url"]
-):where(.raea-input, .raea-field *),
-select:where(.raea-input, .raea-field *),
-textarea:where(.raea-input, .raea-field *) {
+):where(.renderfarm-input, .renderfarm-field *),
+select:where(.renderfarm-input, .renderfarm-field *),
+textarea:where(.renderfarm-input, .renderfarm-field *) {
   width: 100%;
   min-width: 0;
   min-height: var(--key-size);
@@ -29,10 +29,10 @@ textarea:where(.raea-input, .raea-field *) {
     box-shadow: var(--sink), var(--halo);
   }
 }
-:where(.raea-input, .raea-field *)::placeholder {
+:where(.renderfarm-input, .renderfarm-field *)::placeholder {
   color: var(--soft);
 }
-select:where(.raea-input, .raea-field *) {
+select:where(.renderfarm-input, .renderfarm-field *) {
   appearance: none;
   padding-right: 32px;
   background:
@@ -40,7 +40,7 @@ select:where(.raea-input, .raea-field *) {
     url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="gray" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg>')
     right 12px center / 16px no-repeat;
 }
-.raea-field {
+.renderfarm-field {
   display: flex;
   flex-direction: column;
   gap: 8px;

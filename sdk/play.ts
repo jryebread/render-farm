@@ -37,7 +37,7 @@ export async function play(
   const window = blind
       ? undefined
       : sdl.video.createWindow({
-          title: "raea",
+          title: "renderfarm",
           width: Math.round(film.width * fits),
           height: Math.round(film.height * fits),
           resizable: true,

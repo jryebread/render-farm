@@ -38,7 +38,7 @@ export function Search({
     },
     box: ComponentProps<"input"> = {
       ref: line,
-      className: "raea-input",
+      className: "renderfarm-input",
       autoComplete: "off",
       "aria-label": label,
       placeholder: placeholder ?? (folds ? undefined : label),
@@ -47,7 +47,10 @@ export function Search({
     };
   if (!folds)
     return (
-      <label {...(rest as ComponentProps<"label">)} className={cx("raea raea-search", className)}>
+      <label
+        {...(rest as ComponentProps<"label">)}
+        className={cx("renderfarm renderfarm-search", className)}
+      >
         <Icon name="search" />
         <input {...box} />
       </label>
@@ -55,7 +58,7 @@ export function Search({
   return (
     <span
       {...rest}
-      className={cx("raea raea-search", className)}
+      className={cx("renderfarm renderfarm-search", className)}
       data-folds=""
       data-open={open ? "" : undefined}
     >

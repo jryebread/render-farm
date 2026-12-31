@@ -6,7 +6,7 @@ icon: M12 3l2.6 6.1 6.4.5-4.9 4.2 1.5 6.4L12 16.8l-5.6 3.4 1.5-6.4L3 9.6l6.4-.5z
 ## Use it
 
 ```tsx
-import { Icon } from "@/components/raea/icon";
+import { Icon } from "@/components/renderfarm/icon";
 
 <Icon name="clapper" />
 <Icon path="M4 12h16M12 4v16" />

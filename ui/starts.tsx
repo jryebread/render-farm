@@ -170,7 +170,7 @@ export function One(p: { of: Start & { wrong?: string }; onBack: () => void }) {
   const at = () => ["workflow", "starts", `${p.of.name}.md`],
     put = (name: string, value?: string) => void putIn(at(), name, value),
     kind = () => kindOf(p.of),
-    // an agent tries it in the app once, and writes down how: from then on raea looks by itself
+    // an agent tries it in the app once, and writes down how: from then on renderfarm looks by itself
     learnt = async (look: string) => {
       await set("look", look, ...at());
       await ask("workflow", "workflow", {
@@ -185,7 +185,7 @@ export function One(p: { of: Start & { wrong?: string }; onBack: () => void }) {
       none?: string,
     ) => (
       <select
-        class="raea-input"
+        class="renderfarm-input"
         value={value ?? ""}
         onChange={(e) => put(name, e.currentTarget.value)}
       >
@@ -263,7 +263,9 @@ export function One(p: { of: Start & { wrong?: string }; onBack: () => void }) {
             placeholder="Rows in the Briefs table marked Ready"
             value={p.of.look}
             required
-            onChange={(t) => void act(learnt(t.trim()), "raea is working out how to look for it")}
+            onChange={(t) =>
+              void act(learnt(t.trim()), "renderfarm is working out how to look for it")
+            }
           />
         </Field>
         <Show when={finding()}>
@@ -280,8 +282,12 @@ export function One(p: { of: Start & { wrong?: string }; onBack: () => void }) {
           {pick("space", p.of.space, there(here().spaces), p.of.space ? undefined : "Choose")}
         </Field>
       </div>
-      <Field label="Who raea asks">{pick("by", p.of.by, there(here().people), "Nobody")}</Field>
-      <Field label={kind() === "every" ? "What to make each time" : "What raea’s told each time"}>
+      <Field label="Who renderfarm asks">
+        {pick("by", p.of.by, there(here().people), "Nobody")}
+      </Field>
+      <Field
+        label={kind() === "every" ? "What to make each time" : "What renderfarm’s told each time"}
+      >
         <Input rows={5} value={p.of.text} onChange={(t) => void act(say(t, ...at()))} />
       </Field>
       <Button

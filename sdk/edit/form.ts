@@ -13,7 +13,7 @@ export type Question = {
 /** What's asked where a workspace hasn't said what it makes. */
 export const ANYTHING: Question[] = [
   {
-    name: "What should raea make?",
+    name: "What should renderfarm make?",
     kind: "long",
     of: [],
     needed: true,

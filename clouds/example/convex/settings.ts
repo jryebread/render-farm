@@ -1,5 +1,5 @@
 // The Android phone apps are filmed on: how it's to be, and what's waiting for it.
-import { settings } from "@raea/clouds/part";
+import { settings } from "@renderfarm/clouds/part";
 import type { DataModel } from "./_generated/dataModel.js";
 import type { QueryCtx } from "./_generated/server.js";
 

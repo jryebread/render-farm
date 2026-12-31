@@ -6,8 +6,8 @@ icon: M3 6h6v12H3zM11 6h6v12h-6zM20 6v12
 ## Use it
 
 ```tsx react
-import { Card } from "@/components/raea/card";
-import { Rail } from "@/components/raea/rail";
+import { Card } from "@/components/renderfarm/card";
+import { Rail } from "@/components/renderfarm/rail";
 
 <Rail title="More like this" count={cuts.length} style={{ "--wide": "200px" } as React.CSSProperties}>
   {cuts.map((c) => <Card key={c.id} title={c.name} kind="tall"><img src={c.still} alt="" /></Card>)}
@@ -16,8 +16,8 @@ import { Rail } from "@/components/raea/rail";
 
 ```tsx solid
 import { For } from "solid-js";
-import { Card } from "@/components/raea/card";
-import { Rail } from "@/components/raea/rail";
+import { Card } from "@/components/renderfarm/card";
+import { Rail } from "@/components/renderfarm/rail";
 
 <Rail title="More like this" count={cuts.length} style={{ "--wide": "200px" }}>
   <For each={cuts}>

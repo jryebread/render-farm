@@ -6,10 +6,10 @@ icon: M3 4h18v5H3zM6 6.5h.01M3 13h18M3 18h12
 ## Use it
 
 ```tsx
-import { Button } from "@/components/raea/button";
-import { Logo } from "@/components/raea/logo";
-import { Segment } from "@/components/raea/segment";
-import { Top } from "@/components/raea/top";
+import { Button } from "@/components/renderfarm/button";
+import { Logo } from "@/components/renderfarm/logo";
+import { Segment } from "@/components/renderfarm/segment";
+import { Top } from "@/components/renderfarm/top";
 
 <Top
   title="January campaign"

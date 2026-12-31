@@ -1,5 +1,5 @@
-// What pack.mjs packed that no film asks for: raea serve's page, its picture of a video, and running a model.
-//   BUN deploy/engine/try.mjs FOLDER VIDEO     raea as it's packed, by its own Bun
+// What pack.mjs packed that no film asks for: renderfarm serve's page, its picture of a video, and running a model.
+//   BUN deploy/engine/try.mjs FOLDER VIDEO     renderfarm as it's packed, by its own Bun
 import { join } from "node:path";
 
 const [from, video] = process.argv.slice(2),

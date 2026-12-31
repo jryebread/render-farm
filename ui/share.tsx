@@ -169,7 +169,7 @@ export function Posting(p: {
           Pick an account
         </Button>
       </Show>
-      <label class="raea raea-field">
+      <label class="renderfarm renderfarm-field">
         Written under {p.is.files.length === 1 ? "it" : "each"}
         <textarea
           rows="4"

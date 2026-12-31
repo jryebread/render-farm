@@ -1,6 +1,6 @@
-// raea as somebody installs it: raea itself, the packages it runs on without what nobody runs, Bun, and the FFmpeg in
-// the folder that's given, from ffmpeg.sh. It goes in deploy/out/raea, as the installers at raea.io unpack it: bin/raea
-// and share/raea. Then it's tried, and put in deploy/out/raea.tar.gz, or raea.zip on Windows.
+// renderfarm as somebody installs it: renderfarm itself, the packages it runs on without what nobody runs, Bun, and the FFmpeg in
+// the folder that's given, from ffmpeg.sh. It goes in deploy/out/renderfarm, as a local pack unpacks it: bin/renderfarm
+// and share/renderfarm. Then it's tried, and put in deploy/out/renderfarm.tar.gz, or renderfarm.zip on Windows.
 //
 //   bun deploy/engine/pack.mjs FFMPEG_FOLDER [render]     render: only what makes a film into a video, for a server
 import {
@@ -19,8 +19,8 @@ const [ffmpeg, only] = process.argv.slice(2),
   { platform, execPath, env } = process,
   here = import.meta.dir,
   repo = resolve(here, "../.."),
-  out = join(repo, "deploy/out/raea"),
-  to = join(out, "share/raea"),
+  out = join(repo, "deploy/out/renderfarm"),
+  to = join(out, "share/renderfarm"),
   packages = join(to, "node_modules"),
   system = `${platform}-${process.arch}`,
   exe = platform === "win32" ? ".exe" : "";
@@ -106,13 +106,21 @@ for (const f of filesOf(packages)) {
 }
 
 if (platform === "win32") {
-  const raea = join(out, "bin/raea.exe");
-  run(["rustc", "-O", "-C", "target-feature=+crt-static", join(here, "raea.rs"), "-o", raea]);
-  cpSync(raea, join(to, "sdk/bin/raea.exe"));
-} else cpSync(join(here, "raea.sh"), join(out, "bin/raea"));
+  const renderfarm = join(out, "bin/renderfarm.exe");
+  run([
+    "rustc",
+    "-O",
+    "-C",
+    "target-feature=+crt-static",
+    join(here, "renderfarm.rs"),
+    "-o",
+    renderfarm,
+  ]);
+  cpSync(renderfarm, join(to, "sdk/bin/renderfarm.exe"));
+} else cpSync(join(here, "renderfarm.sh"), join(out, "bin/renderfarm"));
 writeFileSync(
   join(out, "README.txt"),
-  "raea, the Render Anything Engine. Start with: raea help\nhttps://github.com/shinyobjectz/raea\n",
+  "renderfarm, the Render Farm. Start with: renderfarm help\nhttps://github.com/jryebread/render-farm\n",
 );
 // a Linux has a package for it
 const headers = join(resolve(ffmpeg), "include");
@@ -137,16 +145,16 @@ if (env.APPLE_SIGNING_IDENTITY)
     }
 
 // what it can't do without is missed here, and not by whoever installs it
-const tried = mkdtempSync(join(tmpdir(), "raea-tried-"));
+const tried = mkdtempSync(join(tmpdir(), "renderfarm-tried-"));
 cpSync(join(here, "try.tsx"), join(tried, "try.tsx"));
 cpSync(join(here, "../../tests/unit/films/light.tsx"), join(tried, "light.tsx"));
-run([join(out, `bin/raea${exe}`), "render", "try.tsx", "try.mp4"], { cwd: tried });
-run([join(out, `bin/raea${exe}`), "render", "light.tsx", "light.png", "--at", "0:00"], {
+run([join(out, `bin/renderfarm${exe}`), "render", "try.tsx", "try.mp4"], { cwd: tried });
+run([join(out, `bin/renderfarm${exe}`), "render", "light.tsx", "light.png", "--at", "0:00"], {
   cwd: tried,
   env: { ...env, RAYS: "4" },
 });
 if (!only) {
-  run([join(out, `bin/raea${exe}`), "page", "try.tsx", "page"], { cwd: tried });
+  run([join(out, `bin/renderfarm${exe}`), "page", "try.tsx", "page"], { cwd: tried });
   run([join(to, `bin/bun${exe}`), join(here, "try.mjs"), to, join(tried, "try.mp4")], {
     env: { ...env, PATH: `${join(to, "bin")}${delimiter}${env.PATH}` },
   });
@@ -156,10 +164,10 @@ rmSync(tried, { recursive: true });
 const archive = `${out}${exe ? ".zip" : ".tar.gz"}`,
   cwd = resolve(out, "..");
 rmSync(archive, { force: true });
-if (exe) run(["7z", "a", "-tzip", "-mx=9", "-bso0", archive, "raea"], { cwd });
+if (exe) run(["7z", "a", "-tzip", "-mx=9", "-bso0", archive, "renderfarm"], { cwd });
 else {
   // without what a Mac adds to a file, which a tar elsewhere would leave beside it
-  const tar = Bun.spawnSync(["tar", "-cf", "-", "raea"], {
+  const tar = Bun.spawnSync(["tar", "-cf", "-", "renderfarm"], {
     cwd,
     env: { ...env, COPYFILE_DISABLE: "1" },
   }).stdout;

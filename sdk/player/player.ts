@@ -84,7 +84,7 @@ export function mount(into: HTMLElement, first: Site, told?: (what: string, more
 <script type="module" crossorigin src="${engine}start.js"></script>`;
   });
   const hello = (e: MessageEvent) => {
-    if (e.source !== frame.contentWindow || e.data !== "raea is ready") return;
+    if (e.source !== frame.contentWindow || e.data !== "renderfarm is ready") return;
     removeEventListener("message", hello);
     frame.contentWindow!.postMessage("hello", "*", [port2]);
   };

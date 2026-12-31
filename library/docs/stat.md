@@ -6,7 +6,7 @@ icon: M4 19V9M10 19V5M16 19v-7M20 19H3
 ## Use it
 
 ```tsx
-import { Stat, Stats } from "@/components/raea/stat";
+import { Stat, Stats } from "@/components/renderfarm/stat";
 
 <Stats>
   <Stat says="2.4M" label="views" icon="eye" tone="good" onOpen={open} />

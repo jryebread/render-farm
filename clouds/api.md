@@ -1,7 +1,7 @@
 # Making things from a program of your own
-Render Anything (raea) at APP makes pictures, film, voices and music with whichever models your workspace has, and with its people, products and places. Whoever runs the workspace makes a key in Settings, under Generating, and says what it may spend in a month. Keep it on a server: whoever has it can spend up to that.
+Render Farm (renderfarm) at APP makes pictures, film, voices and music with whichever models your workspace has, and with its people, products and places. Whoever runs the workspace makes a key in Settings, under Generating, and says what it may spend in a month. Keep it on a server: whoever has it can spend up to that.
 
-Every request has `authorization: Bearer raea_…`. What's sent and answered is JSON, and anything that went wrong is `{ "error": "why, in words" }`.
+Every request has `authorization: Bearer renderfarm_…`. What's sent and answered is JSON, and anything that went wrong is `{ "error": "why, in words" }`.
 
 | Asked | What it gives |
 |---|---|
@@ -27,7 +27,7 @@ Making and pricing take the same:
 | `request_id` | Your own name for this one. The same again is the same one and is paid for once, so ask again with it if an answer got lost |
 
 ```
-curl APP/v1/generations -H "authorization: Bearer $RAEA_KEY" -H "content-type: application/json" \
+curl APP/v1/generations -H "authorization: Bearer $RENDERFARM_KEY" -H "content-type: application/json" \
   -d '{"model":"seedance-2.6","prompt":"@mara opens the box","with":["@mara"],"seconds":5,"shape":"9:16","max_cost":2,"request_id":"order-1041"}'
 ```
 

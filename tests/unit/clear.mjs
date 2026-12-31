@@ -17,7 +17,7 @@ export function clear(...dirs) {
 
 /** A new folder, and what writes a file in it. */
 export function folder(name) {
-  const root = mkdtempSync(join(tmpdir(), `raea-${name}-`));
+  const root = mkdtempSync(join(tmpdir(), `renderfarm-${name}-`));
   return {
     root,
     put(file, text) {

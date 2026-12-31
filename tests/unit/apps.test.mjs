@@ -80,9 +80,9 @@ const others = Bun.serve({
 let s, back;
 beforeAll(async () => {
   back = lend({
-    RAEA_OUTSIDE: `${others.url}`.replace(/\/$/, ""),
+    RENDERFARM_OUTSIDE: `${others.url}`.replace(/\/$/, ""),
     COMPOSIO_API_KEY: "test",
-    RAEA_MINUTE: "40",
+    RENDERFARM_MINUTE: "40",
   });
   s = (await import("../../sdk/serve.ts")).serve(root, { port: 0, person: "ann" });
 });
@@ -117,11 +117,11 @@ test("two services are one list: each app once, and none offered that can't be c
   expect(of("notion")[0]).toMatchObject({ group: "Sales", says: "One." });
 });
 
-test("an agent uses its step's apps by asking raea, and takes nothing away", async () => {
+test("an agent uses its step's apps by asking renderfarm, and takes nothing away", async () => {
   const { relay, use } = await import("../../sdk/relay.ts"),
     dir = join(root, "cedar/may"),
     { box, end } = relay(dir, ["sheets"], "change");
-  process.env.RAEA_APPS = box;
+  process.env.RENDERFARM_APPS = box;
   try {
     expect(JSON.parse(await use([]))).toEqual({ apps: ["sheets"] });
     const tools = JSON.parse(await use(["sheets", "add a row"]));
@@ -138,7 +138,7 @@ test("an agent uses its step's apps by asking raea, and takes nothing away", asy
     const { likened } = await import("../../sdk/relay.ts");
     await expect(likened(["a dog"], "nowhere")).rejects.toThrow("--on is made or footage");
   } finally {
-    delete process.env.RAEA_APPS;
+    delete process.env.RENDERFARM_APPS;
     end();
   }
   expect(existsSync(box)).toBe(false);

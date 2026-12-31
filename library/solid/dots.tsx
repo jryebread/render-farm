@@ -40,7 +40,10 @@ export function Dots(p: DotsProps) {
     called = (x: DotItem) =>
       p.words?.its?.(says(x.value), x.label) ?? `${says(x.value)} its usual: ${x.label}`;
   return (
-    <div {...omit(p, "rows", "onOpen", "format", "words")} class={["raea raea-dots", p.class]}>
+    <div
+      {...omit(p, "rows", "onOpen", "format", "words")}
+      class={["renderfarm renderfarm-dots", p.class]}
+    >
       <For each={p.rows}>
         {(row) => {
           const named = createMemo(() =>

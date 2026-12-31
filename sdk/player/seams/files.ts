@@ -8,7 +8,7 @@ type Answer = { id: number; ok?: any; error?: string };
 
 export const line = await new Promise<MessagePort>((got) => {
   addEventListener("message", (e) => e.ports[0] && got(e.ports[0]), { once: true });
-  parent.postMessage("raea is ready", "*");
+  parent.postMessage("renderfarm is ready", "*");
 });
 const waiting = new Map<number, { yes: (v: any) => void; no: (e: Error) => void }>();
 let asked = 0;

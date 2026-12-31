@@ -24,7 +24,7 @@ const unit = (v: number[]) => {
   const long = Math.hypot(...v) || 1;
   return v.map((x) => x / long);
 };
-/** What a service that isn't raea's answers: to something it's sent, or only asked. */
+/** What a service that isn't renderfarm's answers: to something it's sent, or only asked. */
 export async function answer(path: string, body?: object, wait = 60e3): Promise<any> {
   const r = await outside(path, {
       method: body ? "POST" : "GET",

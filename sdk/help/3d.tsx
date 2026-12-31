@@ -1,6 +1,6 @@
 // A 3D scene: Three.js in tags. A tag is a class of Three.js with a small first letter, `args` is what it's made with, and the rest are
 // its properties. Page elements before it are behind it, and after it in front.
-import { easeInOut, film, mix, ramp, useFrame } from "raea";
+import { easeInOut, film, mix, ramp, useFrame } from "renderfarm";
 import * as THREE from "three/webgpu";
 
 // Anything Three.js can make goes in as it is: args={[outline, …]}, and three/addons has the rest (RoundedBoxGeometry, SVGLoader …).

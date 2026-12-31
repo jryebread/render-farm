@@ -1,4 +1,4 @@
-.raea-dialog {
+.renderfarm-dialog {
   width: min(440px, calc(100vw - 32px));
   max-height: calc(100dvh - 48px);
   margin: auto;
@@ -31,7 +31,7 @@
     color: var(--soft);
   }
 }
-.raea-ask {
+.renderfarm-ask {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -47,7 +47,7 @@
   > p {
     color: var(--soft);
   }
-  > .raea-button:where([data-kind="main"]) {
+  > .renderfarm-button:where([data-kind="main"]) {
     align-self: end;
   }
 }

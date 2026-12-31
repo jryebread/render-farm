@@ -71,7 +71,7 @@ export function lives(
       [CLI, "render", scene, "--live", ...(l.of ? [`--in=${l.of}`] : [])],
       {
         cwd: l.dir,
-        env: { ...process.env, RAEA_PERSON: undefined },
+        env: { ...process.env, RENDERFARM_PERSON: undefined },
         stdio: ["ignore", "pipe", "pipe"],
         detached: process.platform !== "win32",
       },

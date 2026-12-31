@@ -1,5 +1,5 @@
-// The picture at the top of the README, which raea draws: raea render banner.tsx banner.mp4
-import { film, mix, ramp, useFrame } from "raea";
+// The picture at the top of the README, which renderfarm draws: renderfarm render banner.tsx banner.mp4
+import { film, mix, ramp, useFrame } from "renderfarm";
 import { Color } from "three";
 import geist from "../../ui/geist.woff2";
 import serif from "./instrument-serif.ttf";
@@ -120,7 +120,7 @@ export default film({
           letterSpacing: "-0.035em",
         }}
       >
-        Render Anything
+        Render Farm
       </div>
       <div
         style={{

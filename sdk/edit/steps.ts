@@ -1,5 +1,5 @@
 // How work goes through a workspace: its workflow/. products/NAME.md is something that can be asked for, with its form; steps/NAME.md is
-// something that's done to it, by raea, a person or whoever it's for. A product lists the steps it goes through, so two that
+// something that's done to it, by renderfarm, a person or whoever it's for. A product lists the steps it goes through, so two that
 // name the same step share it, and nobody draws the whole. A step says itself when it goes another way than on (ways.ts).
 // Where a project is follows from its log.
 import { existsSync } from "node:fs";
@@ -24,7 +24,7 @@ export type Product = {
   form: Question[];
   /** what its videos may differ in, if one project can be several */
   differs: string[];
-  /** what agents may use on each, in dollars, before raea asks */
+  /** what agents may use on each, in dollars, before renderfarm asks */
   budget?: number;
   /** what each new space is offered of it every week: the brief it starts from */
   weekly?: string;
@@ -38,16 +38,16 @@ export type Step = {
   title: string;
   /** what it's for, and what has to be so before it's done */
   text: string;
-  /** raea, a person by name, `client` for whoever it's made for, or `send` for something that's sent */
+  /** renderfarm, a person by name, `client` for whoever it's made for, or `send` for something that's sent */
   by: string;
   /** how a project stands while it's here */
   says: string;
   picture?: string;
   /** skills that only this step is told of */
   skills: string[];
-  /** what's made ready before raea starts */
+  /** what's made ready before renderfarm starts */
   ready: string[];
-  /** the connected apps raea may use for it */
+  /** the connected apps renderfarm may use for it */
   apps: string[];
   /** where it's sent, or how the person is told */
   to: string[];
@@ -96,7 +96,7 @@ export function flow(root: string): Flow {
       }),
     ),
     steps: written(join(root, "workflow"), "steps").map(
-      ({ name, title, text, factors, lists, by = "raea" }) => ({
+      ({ name, title, text, factors, lists, by = "renderfarm" }) => ({
         name,
         title,
         text: without(text),
@@ -128,7 +128,7 @@ export function faults(root: string): string[] {
         : [`products/${p.name}.md goes through no steps: path: [make-it, check-it]`]),
     ]),
     ...steps.flatMap((s) => [
-      ...(["raea", "client", "send", ...people].includes(s.by)
+      ...(["renderfarm", "client", "send", ...people].includes(s.by)
         ? []
         : [`steps/${s.name}.md is by ${s.by}, who isn't one of ${people.join(", ")}`]),
       ...s.skills
@@ -160,7 +160,7 @@ export type Stage = {
   product?: string;
   path: string[];
   at?: string;
-  /** what raea needs to know, and what it was told */
+  /** what renderfarm needs to know, and what it was told */
   asks: Asked[];
   /** the link whoever it's for has, when it was last sent, and whether something newer has been made */
   shared?: { link: string; when?: string; newer: boolean };
@@ -203,7 +203,7 @@ export function left(p: Project, log = p.log()): string | undefined {
   if (n) return `${n} ${n === 1 ? "note isn't" : "notes aren't"} answered`;
   if (not.length) return `${not.map((v) => v.id).join("; ")} isn't made`;
 }
-/** What raea's work leaves undone if it ends now, unless it asked somebody, or sent it another way than it stood at `from`. */
+/** What renderfarm's work leaves undone if it ends now, unless it asked somebody, or sent it another way than it stood at `from`. */
 export function undone(p: Project, from: number): string | undefined {
   const report = join(p.dir, "report.md"),
     shown = videosOf(p).some((v) => v.versions.some((x) => x.file === "report.md" && x.there));
@@ -211,7 +211,7 @@ export function undone(p: Project, from: number): string | undefined {
   return (
     left(p) ??
     (existsSync(report) && !shown
-      ? "report.md isn't handed in as it is now: raea made report.md"
+      ? "report.md isn't handed in as it is now: renderfarm made report.md"
       : undefined)
   );
 }
@@ -223,7 +223,7 @@ export const others = (s: ReturnType<typeof stage>) => {
     return to === undefined ? [] : [{ when, to }];
   });
 };
-/** How often raea may send something back by itself before a person has looked at it. */
+/** How often renderfarm may send something back by itself before a person has looked at it. */
 const ROUNDS = 2;
 /** Where a project goes next: the step after this one, or the one that's named. "" is the end. */
 export function onward(p: Project, by: "person" | "agent", who: string, name?: string): string {
@@ -234,7 +234,7 @@ export function onward(p: Project, by: "person" | "agent", who: string, name?: s
       "it isn't one of the workspace's products: brief.md says which, product: ugc",
     );
   if (by === "agent") {
-    const way = at?.by === "raea" && others(s).find((w) => (w.to || "done") === name);
+    const way = at?.by === "renderfarm" && others(s).find((w) => (w.to || "done") === name);
     if (!way) throw new Refused("it goes on by itself once your work is done");
     const log = p.log(),
       since = log.slice(log.findLastIndex((e) => e.by === "person") + 1);
@@ -244,7 +244,7 @@ export function onward(p: Project, by: "person" | "agent", who: string, name?: s
       since.filter((e) => e.op === "step" && e.to === way.to && e.why).length >= ROUNDS
     )
       throw new Refused(
-        `it has been back to ${way.to} ${ROUNDS} times and nobody has looked at it: raea ask what to do`,
+        `it has been back to ${way.to} ${ROUNDS} times and nobody has looked at it: renderfarm ask what to do`,
       );
     return way.to;
   }
@@ -253,7 +253,7 @@ export function onward(p: Project, by: "person" | "agent", who: string, name?: s
     return name;
   }
   if (!at) throw new Refused("it's been through every step");
-  if (!["raea", "client", "send", who].includes(at.by))
+  if (!["renderfarm", "client", "send", who].includes(at.by))
     throw new Refused(`it's waiting for ${at.by}`);
   const why = left(p);
   if (why) throw new Refused(`it can't go on yet: ${why}`);
@@ -261,14 +261,16 @@ export function onward(p: Project, by: "person" | "agent", who: string, name?: s
 }
 /** The last time a project went anywhere. */
 export const moved = (p: Project) => p.log().findLast((e) => e.op === "step")?.id ?? 0;
-/** Moves a project on after raea's work, if all of it is done. True when the next step is raea's as well. If it has
- *  moved since `from`, raea's work sent it another way, and there it stays. */
+/** Moves a project on after renderfarm's work, if all of it is done. True when the next step is renderfarm's as well. If it has
+ *  moved since `from`, renderfarm's work sent it another way, and there it stays. */
 export async function carry(p: Project, from = moved(p)): Promise<boolean> {
   const s = stage(p),
     at = now(s);
-  if (moved(p) !== from) return at?.by === "raea" && !s.asks.some((a) => !a.answer);
-  if (at?.by !== "raea" || left(p)) return false;
+  if (moved(p) !== from) return at?.by === "renderfarm" && !s.asks.some((a) => !a.answer);
+  if (at?.by !== "renderfarm" || left(p)) return false;
   const to = s.path[s.path.indexOf(at.name) + 1] ?? "";
-  await p.edit({ by: "agent", who: process.env.RAEA_AGENT ?? "agent" }, () => [{ op: "step", to }]);
-  return now(stage(p))?.by === "raea";
+  await p.edit({ by: "agent", who: process.env.RENDERFARM_AGENT ?? "agent" }, () => [
+    { op: "step", to },
+  ]);
+  return now(stage(p))?.by === "renderfarm";
 }

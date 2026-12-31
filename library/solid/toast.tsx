@@ -26,7 +26,7 @@ export const Toast = () => (
   <Show when={said()} keyed>
     {(t) => (
       <div
-        class="raea raea-toast"
+        class="renderfarm renderfarm-toast"
         data-tone={t.tone}
         role={t.tone ? "alert" : "status"}
         popover="manual"

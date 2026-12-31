@@ -22,7 +22,7 @@ test("no variable that's handed out can be somebody else's", () => {
       "\n",
     );
     // `n--` and the flags of a command aren't
-    const bare = all.match(/(?<=[\s("`{[])--(?!raea-)[a-z][\w-]*(?=[\s:,)"`\]])/g) ?? [];
+    const bare = all.match(/(?<=[\s("`{[])--(?!renderfarm-)[a-z][\w-]*(?=[\s:,)"`\]])/g) ?? [];
     expect([...new Set(bare)]).toEqual([]);
   }
 });

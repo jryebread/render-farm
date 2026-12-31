@@ -1,4 +1,4 @@
-.raea-viewer[open] {
+.renderfarm-viewer[open] {
   display: grid;
   grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
   gap: 24px;

@@ -39,7 +39,7 @@ export function Picture({
     <label
       data-tip={label}
       {...rest}
-      className={cx("raea raea-picture", className)}
+      className={cx("renderfarm renderfarm-picture", className)}
       style={{ "--size": size && `${size}px`, ...style } as CSSProperties}
       data-round={round ? "" : undefined}
     >

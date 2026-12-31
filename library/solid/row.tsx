@@ -38,7 +38,7 @@ export const Row = (p: RowProps) => {
     <Show
       when={p.control}
       fallback={
-        <div {...rest} class={["raea raea-row", p.class]}>
+        <div {...rest} class={["renderfarm renderfarm-row", p.class]}>
           {p.onOpen && (
             <button
               type="button"
@@ -53,7 +53,10 @@ export const Row = (p: RowProps) => {
         </div>
       }
     >
-      <label {...(rest as JSX.IntrinsicElements["label"])} class={["raea raea-row", p.class]}>
+      <label
+        {...(rest as JSX.IntrinsicElements["label"])}
+        class={["renderfarm renderfarm-row", p.class]}
+      >
         <Inside />
       </label>
     </Show>
@@ -61,7 +64,7 @@ export const Row = (p: RowProps) => {
 };
 /** Rows in one card, with a line between them. */
 export const Rows = (p: JSX.IntrinsicElements["div"]) => (
-  <div {...omit(p, "children")} class={["raea raea-rows", p.class]}>
+  <div {...omit(p, "children")} class={["renderfarm renderfarm-rows", p.class]}>
     {p.children}
   </div>
 );

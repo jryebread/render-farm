@@ -9,8 +9,8 @@ import { type Cut as Worked, end, onFrames, plays, RATE, sourceAt, spans } from 
 import { type Box, type Spot, spot, turns } from "./look";
 
 export const project = (): Loaded => {
-  const p = (globalThis as any).raea?.project;
-  if (!p) throw new Error("this needs a project with footage in it: raea add FILE");
+  const p = (globalThis as any).renderfarm?.project;
+  if (!p) throw new Error("this needs a project with footage in it: renderfarm add FILE");
   return p;
 };
 const frame = (samples: number) => Math.ceil((samples * world.fps) / RATE - 1e-6);
@@ -230,7 +230,7 @@ export type Line = {
   seconds: number;
   frames: number;
 };
-/** So that `raea check` knows a caption from other words. */
+/** So that `renderfarm check` knows a caption from other words. */
 const marked = (el: any) => {
   if (el?.el) el.caption = true;
   return el;

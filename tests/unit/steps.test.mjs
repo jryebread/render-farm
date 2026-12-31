@@ -16,7 +16,7 @@ const { root, put } = folder("steps"),
   at = join(root, "garden/spring"),
   /** What this says of a project, whose space's file is open only while it does. */
   told = async (dir, says) => {
-    const p = open(join(dir, "../raea.db"), dir);
+    const p = open(join(dir, "../renderfarm.db"), dir);
     try {
       return await says(p);
     } finally {
@@ -58,11 +58,11 @@ put("skills/cutting.md", "---\nname: Cutting\n---\nCut in the pauses.\n");
 put("skills/manners.md", "---\nname: Manners\n---\nBe kind.\n");
 put("garden/space.md", "---\nname: Garden\n---\n");
 put("garden/spring/brief.md", "---\nname: Spring\nproduct: talk\n---\nTell them it's spring.\n");
-open(join(root, "garden/raea.db"), at).close();
+open(join(root, "garden/renderfarm.db"), at).close();
 const ask = (name, args = [], person) => command(name, args, person ? { person } : {}, at),
   carried = () => told(at, carry);
 
-test("a product's form is a list in its page, and the rest of the page is what raea is told", () => {
+test("a product's form is a list in its page, and the rest of the page is what renderfarm is told", () => {
   const [, talk] = flow(root).products;
   assert.deepEqual(
     talk.form.map(({ name, kind, of, needed, usual }) => [name, kind, of.length, needed, usual]),
@@ -76,7 +76,7 @@ test("a product's form is a list in its page, and the rest of the page is what r
   assert.equal(talk.text, "Sound like a person.\n\n## What it never does\nShout.");
 });
 
-test("raea is told its own part, and only the skills that part names or nobody does", async () => {
+test("renderfarm is told its own part, and only the skills that part names or nobody does", async () => {
   const says = SAY.brief(await ask("brief"));
   assert.match(says, /## What it is\nSound like a person/);
   assert.match(
@@ -100,7 +100,7 @@ test("a question holds the work until a person answers it", async () => {
 });
 
 test("a question is one short one, and answering whose posts to look at has the space watch them", async () => {
-  await assert.rejects(ask("ask", ["Who?", "And when?"]), /one question to a raea ask/);
+  await assert.rejects(ask("ask", ["Who?", "And when?"]), /one question to a renderfarm ask/);
   await assert.rejects(ask("ask", ["a".repeat(141)]), /that's 141/);
   await assert.rejects(
     command("ask", ["Whose posts?"], { accounts: true, pick: ["Oak"] }, at),
@@ -143,7 +143,7 @@ test("it goes on to whoever is next, who alone hands it on", async () => {
   assert.equal((await ask("stage")).at, undefined);
 });
 
-test("raea sends it another way when its step says so, tells why, and doesn't go round for ever", async () => {
+test("renderfarm sends it another way when its step says so, tells why, and doesn't go round for ever", async () => {
   const look = (to) =>
     put(
       "workflow/steps/view.md",
@@ -169,7 +169,7 @@ test("raea sends it another way when its step says so, tells why, and doesn't go
   assert.deepEqual(await on(), [true, "view"]);
   assert.match(
     SAY.brief(await run("brief")),
-    /when:\n- It isn't what they asked for: raea step film "why"\n- There's nothing to watch: raea step look "why"/,
+    /when:\n- It isn't what they asked for: renderfarm step film "why"\n- There's nothing to watch: renderfarm step look "why"/,
   );
   await assert.rejects(run("step", ["film"]), /say why/);
   await assert.rejects(run("step", ["client", "no"]), /goes on by itself/);
@@ -223,12 +223,12 @@ test("a video that was copied is still there, and one that was changed isn't", (
   put("garden/moved/a.mp4", "film");
   const dir = join(root, "garden/moved"),
     file = join(dir, "a.mp4"),
-    p = open(join(root, "garden/raea.db"), dir),
+    p = open(join(root, "garden/renderfarm.db"), dir),
     there = () => videosOf(p).flatMap((v) => v.versions.map((r) => r.there));
   utimesSync(file, 1000.678, 1000.678);
   const { size, mtimeMs } = statSync(file);
   const made = { head: 0, for: {}, length: 1, pictures: [], parts: [], files: {} };
-  p.edit({ by: "agent", who: "raea" }, () => [
+  p.edit({ by: "agent", who: "renderfarm" }, () => [
     { op: "render", file: "a.mp4", stamp: `${size} ${mtimeMs}`, ...made },
   ]);
   assert.deepEqual(there(), [true]);
@@ -246,7 +246,7 @@ test("the drawing puts a shared step under the products that share it, and nothi
       ...both(name),
       ...{ group: "g", makes: "", path, form: [], differs: [] },
     }),
-    step = (name, by = "raea", ways = []) => ({
+    step = (name, by = "renderfarm", ways = []) => ({
       ...both(name),
       ...{ by, says: "", skills: [], ready: [], to: [], ways },
     }),
@@ -258,7 +258,7 @@ test("the drawing puts a shared step under the products that share it, and nothi
           product("c", ["find"]),
         ],
         steps: [
-          step("film", "raea", [{ when: "There's a film", to: "skip" }]),
+          step("film", "renderfarm", [{ when: "There's a film", to: "skip" }]),
           step("cut"),
           step("look", "sam", [{ when: "It was filmed badly", to: "film" }]),
           step("find"),

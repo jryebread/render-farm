@@ -61,7 +61,7 @@ export function Say({
   return (
     <form
       {...rest}
-      className={cx("raea raea-say", className)}
+      className={cx("renderfarm renderfarm-say", className)}
       onSubmit={async (e) => {
         onSubmit?.(e);
         e.preventDefault();
@@ -72,7 +72,7 @@ export function Say({
     >
       {lead}
       <input
-        className="raea-input"
+        className="renderfarm-input"
         name="text"
         autoComplete="off"
         aria-label={label}

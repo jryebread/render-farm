@@ -1,6 +1,6 @@
-// Projects, videos, comments and approvals: raea's matrix, and who may do what with it. In a function of your own, read it with
+// Projects, videos, comments and approvals: renderfarm's matrix, and who may do what with it. In a function of your own, read it with
 // ctx.runQuery(components.matrix.public.matrix, { project }).
-import { matrixFor } from "@raea/clouds/matrix";
+import { matrixFor } from "@renderfarm/clouds/matrix";
 import { ConvexError } from "convex/values";
 import { components } from "./_generated/api.js";
 import type { DataModel } from "./_generated/dataModel.js";

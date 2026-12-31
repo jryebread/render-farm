@@ -21,7 +21,7 @@ export const Segment = <T extends string>(p: SegmentProps<T>) => (
     role="group"
     {...omit(p, "items", "value", "onChange", "label")}
     aria-label={p.label}
-    class={["raea raea-segment", p.class]}
+    class={["renderfarm renderfarm-segment", p.class]}
   >
     <For each={p.items} keyed={(i) => i.id}>
       {(i) => (

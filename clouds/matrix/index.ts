@@ -1,7 +1,7 @@
 // The matrix, as a client's own functions. A component can't tell who's asking, so `who` does: it gives a name, or throws.
 //
 //   export const { projects, matrix, say, approve } = matrixFor(components.matrix, { who });
-//   raea(http, components.matrix, () => env.RAEA_KEY);
+//   renderfarm(http, components.matrix, () => env.RENDERFARM_KEY);
 import {
   type Auth,
   type GenericDataModel,
@@ -69,10 +69,10 @@ const same = (a: string, b: string) => {
   for (let i = 0; i < a.length; i++) off |= a.charCodeAt(i) ^ b.charCodeAt(i % (b.length || 1));
   return !off;
 };
-/** What raea's own servers may do here: say what was made and answered, and read what people said. */
-export function raea(http: HttpRouter, its: ComponentApi, key: () => string | undefined) {
+/** What renderfarm's own servers may do here: say what was made and answered, and read what people said. */
+export function renderfarm(http: HttpRouter, its: ComponentApi, key: () => string | undefined) {
   http.route({
-    path: "/raea",
+    path: "/renderfarm",
     method: "POST",
     handler: httpActionGeneric(async (ctx, req) => {
       const has = key();

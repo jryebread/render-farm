@@ -39,7 +39,7 @@ export const Comment = ({
 }: CommentProps) => (
   <div
     {...rest}
-    className={cx("raea raea-comment", className)}
+    className={cx("renderfarm renderfarm-comment", className)}
     data-still={still ? "" : undefined}
     data-done={done ? "" : undefined}
     data-active={active ? "" : undefined}
@@ -78,7 +78,7 @@ type OwnAnswer = {
 export type AnswerProps = OwnAnswer & Omit<ComponentProps<"div">, keyof OwnAnswer>;
 /** What was done about a comment, under it. It has no bubble, so what was done isn't taken for something said. */
 export const Answer = ({ who, lead, still, words, children, className, ...rest }: AnswerProps) => (
-  <div {...rest} className={cx("raea raea-answer", className)}>
+  <div {...rest} className={cx("renderfarm renderfarm-answer", className)}>
     {lead ?? <Face photo={who.photo} />}
     <p>
       <b>{who.name}</b> {children}
@@ -87,8 +87,8 @@ export const Answer = ({ who, lead, still, words, children, className, ...rest }
   </div>
 );
 
-/** Comments, an `<li>` each. What belongs to one is under it in its `<li>`, with the class `raea-under`: somebody's reply, the
+/** Comments, an `<li>` each. What belongs to one is under it in its `<li>`, with the class `renderfarm-under`: somebody's reply, the
  *  line to write one, or a button. */
 export const Comments = ({ className, ...rest }: ComponentProps<"ol">) => (
-  <ol {...rest} className={cx("raea raea-comments", className)} />
+  <ol {...rest} className={cx("renderfarm renderfarm-comments", className)} />
 );

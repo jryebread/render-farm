@@ -138,7 +138,7 @@ await put("", {
   path: "/components",
   list: list(""),
   main: `<div class="hero"><h1>Show the work. <em>Get the yes.</em></h1><p>The parts we use to review creative with clients. Free, and yours to change.</p>${agent(ALL, "Add these components to my app. Read this first, then the page of each part you use.")}</div>
-    <div class="grid">${GRID.map(([n, wide]) => `<section style="--wide: ${wide}"><div class="live raea" data-demo="${n}" data-tile></div><a href="/components/${n}">${icon(n)}${about(n).title}<span>${safe(about(n).says)}</span></a></section>`).join("")}</div>
+    <div class="grid">${GRID.map(([n, wide]) => `<section style="--wide: ${wide}"><div class="live renderfarm" data-demo="${n}" data-tile></div><a href="/components/${n}">${icon(n)}${about(n).title}<span>${safe(about(n).says)}</span></a></section>`).join("")}</div>
     <div class="across"><h2>All ${NAMES.length} at once</h2>${choice}</div>${install(ALL)}`,
 });
 for (const name of NAMES) {
@@ -159,7 +159,7 @@ for (const name of NAMES) {
     list: list(name),
     main: `<div class="title"><div><h1>${title}</h1><p>${safe(says)}</p></div>${agent(name, `Add this component to my app and connect it to the data I already have. Read all of this first, and do what &quot;Check it&quot; says before you tell me it's done.`)}</div>
       <div class="across"><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="preview">Preview</button><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="code">Code</button></div><button type="button" class="look" data-dark aria-pressed="false" aria-label="Dark">${svg(ICONS.moon)}</button>${kinds(name).length > 1 ? choice : ""}</div>
-      <div id="preview" role="tabpanel"><div class="demo raea" data-demo="${name}"></div></div>
+      <div id="preview" role="tabpanel"><div class="demo renderfarm" data-demo="${name}"></div></div>
       <script type="application/json" id="may">${JSON.stringify(may)}</script>
       <div id="code" role="tabpanel" hidden>${each(name, (k) =>
         files(name, k)
@@ -185,7 +185,7 @@ const vars = [
 await put(`/${BRAND}`, {
   ...{ title: about(BRAND).title, says: safe(about(BRAND).says), path: `/components/${BRAND}` },
   list: list(BRAND),
-  main: `<div class="title"><div><h1>${about(BRAND).title}</h1><p>${safe(about(BRAND).says)}</p></div>${agent(BRAND, "Give the components in components/raea my brand&#39;s look, in light and in dark. Take its colours, corners and typeface from what this project already has.")}</div>
+  main: `<div class="title"><div><h1>${about(BRAND).title}</h1><p>${safe(about(BRAND).says)}</p></div>${agent(BRAND, "Give the components in components/renderfarm my brand&#39;s look, in light and in dark. Take its colours, corners and typeface from what this project already has.")}</div>
     <div class="brand-try" data-brand></div>
     ${html(about(BRAND).body)}
     <h2>Every variable</h2><table class="vars"><thead><tr><th>Name</th><th>Light and dark</th><th>Unless you say</th></tr></thead><tbody>${vars

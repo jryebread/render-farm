@@ -20,7 +20,7 @@ export type ThumbProps = Own & Omit<JSX.IntrinsicElements["span"], keyof Own>;
 export const Thumb = (p: ThumbProps) => (
   <span
     {...omit(p, "src", "icon", "label", "size", "children")}
-    class={["raea raea-thumb", p.class]}
+    class={["renderfarm renderfarm-thumb", p.class]}
     style={{ "--size": p.size && `${p.size}px`, ...p.style }}
   >
     <Show when={p.src} fallback={p.children ?? <Icon name={p.icon ?? "clapper"} />}>

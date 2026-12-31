@@ -1,5 +1,5 @@
 // The door to several workspaces: who's there, which of them they may go into, and as what. Behind it each workspace is a
-// raea serve of its own, held by a wall to its own folder, so nothing that runs in one can get at another.
+// renderfarm serve of its own, held by a wall to its own folder, so nothing that runs in one can get at another.
 //
 // Somebody may go in if there's a page for them in the workspace's people folder with the email they signed in by, and
 // they run it if that page says `role: admin`. So asking someone in is adding their page, and putting it away is the end
@@ -22,7 +22,7 @@ import { walled } from "./wall.ts";
 const CLI = fileURLToPath(new URL("./cli.mjs", import.meta.url)),
   DAYS = 30;
 export const json = (what: unknown, status = 200) => Response.json(what ?? null, { status });
-/** Answers at a port of this computer's, or at a socket. What goes wrong is in the log, and none of raea's insides are said
+/** Answers at a port of this computer's, or at a socket. What goes wrong is in the log, and none of renderfarm's insides are said
  *  to whoever asked. */
 export const listen = (
   { port, socket }: { port: number; socket?: string },
@@ -37,7 +37,7 @@ export const listen = (
     error(e) {
       if (e instanceof URIError) return json({ error: "that isn't an address" }, 400);
       console.error(e);
-      return json({ error: "raea went wrong: its own log says how" }, 500);
+      return json({ error: "renderfarm went wrong: its own log says how" }, 500);
     },
   });
 /** What's said to another site open in the same browser: it can't reach in, by its own name or by one it points here. */
@@ -51,8 +51,8 @@ export function strange(req: Request, address?: string) {
   if (!here || (origin && origin !== from.origin))
     return json({ error: "this only answers its own page" }, 403);
 }
-/** What a workspace's own raea is told of the world outside. The door's own keys stay with it. */
-const TOLD = /^(PATH|LANG|TZ|TMPDIR|SDL_AUDIODRIVER|RAEA_(AT_ONCE|VIDEO_DEVICE))$/;
+/** What a workspace's own renderfarm is told of the world outside. The door's own keys stay with it. */
+const TOLD = /^(PATH|LANG|TZ|TMPDIR|SDL_AUDIODRIVER|RENDERFARM_(AT_ONCE|VIDEO_DEVICE))$/;
 type Person = {
   name: string;
   admin: boolean /** what they signed in by */;
@@ -70,14 +70,14 @@ export function door(
       WORKOS_API_KEY: secret,
       WORKOS_CLIENT_ID: client,
       WORKOS_API: workos = "https://api.workos.com",
-      RAEA_URL: address,
+      RENDERFARM_URL: address,
       // where keys to clients' code come from: clouds/code
-      RAEA_CODE: code,
-      RAEA_CODE_KEY: codeKey,
+      RENDERFARM_CODE: code,
+      RENDERFARM_CODE_KEY: codeKey,
     } = process.env,
     // on a computer of your own there's nobody to ask
     asks = !!(secret && client),
-    staff = (process.env.RAEA_STAFF ?? "")
+    staff = (process.env.RENDERFARM_STAFF ?? "")
       .toLowerCase()
       .split(/[\s,]+/)
       .filter(Boolean);
@@ -85,7 +85,7 @@ export function door(
     throw new Error("at an address others can reach, it needs WORKOS_API_KEY and WORKOS_CLIENT_ID");
   const names = () => workspacesIn(root),
     own = join(root, ".door"),
-    run = mkdtempSync(join(tmpdir(), "raea-door-")),
+    run = mkdtempSync(join(tmpdir(), "renderfarm-door-")),
     turns = join(own, "turns");
   mkdirSync(turns, { recursive: true, mode: 0o700 });
 
@@ -224,7 +224,7 @@ export function door(
     const r = await fetch(code, {
       method: "POST",
       headers: { authorization: `Bearer ${codeKey}`, "content-type": "application/json" },
-      // raea's own people begin one where there's none
+      // renderfarm's own people begin one where there's none
       body: JSON.stringify({ of: name, make: staff.includes(by) }),
       signal: AbortSignal.timeout(20e3),
     });
@@ -235,7 +235,7 @@ export function door(
   async function signIn(url: URL, req: Request) {
     const back = `${address ?? url.origin}/sign-in`,
       code = url.searchParams.get("code"),
-      way = opened(kept(req, "raea-way"));
+      way = opened(kept(req, "renderfarm-way"));
     if (!code) {
       await introduce();
       const mark = randomBytes(16).toString("hex"),
@@ -250,7 +250,11 @@ export function door(
       return leave(
         `${workos}/user_management/authorize?${q}`,
         // only ever back to a page of its own
-        cookie("raea-way", seal({ mark, to: /^\/@[\w%.-]+\/$/.test(to) ? to : "/" }, 900), 900),
+        cookie(
+          "renderfarm-way",
+          seal({ mark, to: /^\/@[\w%.-]+\/$/.test(to) ? to : "/" }, 900),
+          900,
+        ),
       );
     }
     if (!way || way.mark !== url.searchParams.get("state")) return leave("/sign-in");
@@ -261,14 +265,18 @@ export function door(
     }
     return leave(
       way.to,
-      cookie("raea", seal({ email: is.user.email.toLowerCase() }, DAYS * 86400), DAYS * 86400),
-      cookie("raea-way", "", 0),
+      cookie(
+        "renderfarm",
+        seal({ email: is.user.email.toLowerCase() }, DAYS * 86400),
+        DAYS * 86400,
+      ),
+      cookie("renderfarm-way", "", 0),
     );
   }
   const theirs = screens(join(own, "screens")),
     /** Whether somebody looks after every workspace: on a computer of your own, you do. */
     runs = (by?: string) => !asks || (!!by && staff.includes(by));
-  /** What's done with applications, from the Admin page or by somebody's agent. raea's own people do anything, in any workspace. Whoever was
+  /** What's done with applications, from the Admin page or by somebody's agent. renderfarm's own people do anything, in any workspace. Whoever was
    * asked to change one may put versions of that one there, and live. */
   async function administer(by: string | undefined, req: Request) {
     if (asks && !by) return json({ error: "sign in first" }, 401);
@@ -278,7 +286,7 @@ export function door(
         const who = within(of, by);
         return who ? theirs.list(of).filter((s) => all || may(s, who, "edit")) : [];
       },
-      no = () => json({ error: "this is for whoever looks after raea" }, 403);
+      no = () => json({ error: "this is for whoever looks after renderfarm" }, 403);
     try {
       if (req.method === "POST") {
         const it = (await req.json()) as Ask,
@@ -331,7 +339,7 @@ export function door(
   const secrets = (what: "makers" | "programs", of: string) => join(own, what, `${of}.json`);
   const plain = (says: string, does: string, to: string, status: number) =>
     new Response(
-      `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>raea</title><style>:root{color-scheme:light dark}body{display:grid;gap:16px;place-content:center;justify-items:center;min-height:90vh;font:15px system-ui;text-align:center}a{color:inherit}</style><b>${says.replace(/[<&]/g, "")}</b><a href="${to}">${does}</a>`,
+      `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>renderfarm</title><style>:root{color-scheme:light dark}body{display:grid;gap:16px;place-content:center;justify-items:center;min-height:90vh;font:15px system-ui;text-align:center}a{color:inherit}</style><b>${says.replace(/[<&]/g, "")}</b><a href="${to}">${does}</a>`,
       { status, headers: { "content-type": "text/html; charset=utf-8" } },
     );
 
@@ -339,7 +347,7 @@ export function door(
     keep = there && keeper(root, there);
   void keep?.go();
 
-  // each workspace's own raea, started again if it ever stops
+  // each workspace's own renderfarm, started again if it ever stops
   const running = new Map<string, { child: ChildProcess; at: string }>();
   const gates = new Map<string, { stop: (now: boolean) => void }>();
   let over = false;
@@ -347,7 +355,7 @@ export function door(
     const folder = join(root, name),
       home = join(root, ".homes", name),
       at = join(run, name),
-      sock = join(at, "raea.sock");
+      sock = join(at, "renderfarm.sock");
     for (const d of [home, at]) mkdirSync(d, { recursive: true, mode: 0o700 });
     rmSync(sock, { force: true });
     // what it asks of others goes by here, where the keys are
@@ -369,13 +377,13 @@ export function door(
           ...Object.fromEntries(Object.entries(process.env).filter(([k]) => TOLD.test(k))),
           // on your own computer an agent is signed in already
           HOME: asks ? home : process.env.HOME,
-          RAEA_HOME: join(home, ".raea"),
-          RAEA_MODELS: MODELS,
-          ...(asks && { RAEA_HELD: "1" }),
-          RAEA_TURNS: turns,
-          RAEA_DOOR: join(at, "door.sock"),
-          RAEA_HAS: KINDS.filter((k) => has(k, name)).join(),
-          RAEA_AT: `${address ?? server.url.origin}/@${encodeURIComponent(name)}/`,
+          RENDERFARM_HOME: join(home, ".renderfarm"),
+          RENDERFARM_MODELS: MODELS,
+          ...(asks && { RENDERFARM_HELD: "1" }),
+          RENDERFARM_TURNS: turns,
+          RENDERFARM_DOOR: join(at, "door.sock"),
+          RENDERFARM_HAS: KINDS.filter((k) => has(k, name)).join(),
+          RENDERFARM_AT: `${address ?? server.url.origin}/@${encodeURIComponent(name)}/`,
         } as any,
       });
     running.set(name, { child, at: sock });
@@ -406,16 +414,16 @@ export function door(
     const headers = new Headers(req.headers);
     for (const h of [
       ...["cookie", "host", "origin", "accept-encoding", "authorization"],
-      ...["x-raea-email", "x-raea-program", "x-raea-most"],
+      ...["x-renderfarm-email", "x-renderfarm-program", "x-renderfarm-most"],
     ])
       headers.delete(h);
     if (program) {
-      headers.set("x-raea-program", program.name);
-      headers.set("x-raea-most", `${program.most}`);
+      headers.set("x-renderfarm-program", program.name);
+      headers.set("x-renderfarm-most", `${program.most}`);
     }
-    headers.set("x-raea-person", encodeURIComponent(who?.name ?? ""));
-    headers.set("x-raea-admin", who?.admin ? "yes" : "no");
-    if (who?.email) headers.set("x-raea-email", who.email);
+    headers.set("x-renderfarm-person", encodeURIComponent(who?.name ?? ""));
+    headers.set("x-renderfarm-admin", who?.admin ? "yes" : "no");
+    if (who?.email) headers.set("x-renderfarm-email", who.email);
     // it may only just have been started, on a computer with a lot to do
     for (let tries = 0; ; tries++) {
       const w = running.get(name);
@@ -439,7 +447,7 @@ export function door(
     // whoever's generated with is one of these, and may have been put away since
     if (keep && (program || (what === "api" && rest[0] === "work")))
       await keep.back(`${name}/identities`);
-    const r = await fetch(`http://raea/${path}`, {
+    const r = await fetch(`http://renderfarm/${path}`, {
       unix: running.get(name)!.at,
       method: req.method,
       headers,
@@ -463,7 +471,7 @@ export function door(
     if (address?.startsWith("https:") && req.headers.get("x-forwarded-proto") === "http")
       return leave(`${new URL(address).origin}${url.pathname}${url.search}`);
     if (asks && url.pathname === "/sign-in") return signIn(url, req);
-    // what somebody's agent reads first. It says nothing that isn't in raea's own repo
+    // what somebody's agent reads first. It says nothing that isn't in renderfarm's own repo
     const says = { "/agents.md": "../clouds/start.md", "/api.md": "../clouds/api.md" }[
       url.pathname
     ];
@@ -489,7 +497,7 @@ export function door(
     if (url.pathname === "/admin/api")
       return administer(
         opened(req.headers.get("authorization")?.replace(/^Bearer /, ""))?.builds ??
-          opened(kept(req, "raea"))?.email,
+          opened(kept(req, "renderfarm"))?.email,
         req,
       );
     if (asks && req.method === "POST") {
@@ -498,8 +506,8 @@ export function door(
       if (its) return codeOf(its[1], req);
     }
     if (asks && url.pathname === "/sign-out")
-      return leave("/sign-in", ...(req.method === "POST" ? [cookie("raea", "", 0)] : []));
-    const by = asks ? (opened(kept(req, "raea"))?.email as string | undefined) : undefined,
+      return leave("/sign-in", ...(req.method === "POST" ? [cookie("renderfarm", "", 0)] : []));
+    const by = asks ? (opened(kept(req, "renderfarm"))?.email as string | undefined) : undefined,
       guest = /^\/@([^/]+)\/(for\/.*)$/.exec(url.pathname);
     // somebody with a link to one project has that and nothing else, whoever they are
     if (guest) {
@@ -589,7 +597,7 @@ export function door(
       );
     if (req.method === "POST" && path === "api/workspace") {
       if (asks && !staff.includes(by!))
-        return json({ error: "ask raea for another workspace" }, 403);
+        return json({ error: "ask renderfarm for another workspace" }, 403);
       const { name = "" } = (await req.json()) as { name?: string },
         folder = name
           .toLowerCase()

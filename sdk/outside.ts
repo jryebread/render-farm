@@ -1,4 +1,4 @@
-// What raea asks of others: what's said in footage, lookups, mail, and the apps a workspace is connected to. The keys are
+// What renderfarm asks of others: what's said in footage, lookups, mail, and the apps a workspace is connected to. The keys are
 // the door's. A workspace asks it by a socket of its own, so nothing that runs in there can read a key, or use an
 // account that's another workspace's. With no door, on a computer of your own, it's the same with the keys that are there.
 import { type App, merge, posts } from "./market.ts";
@@ -25,9 +25,9 @@ const TO = {
   /** ad networks and social accounts, which are asked for as apps like any other */
   zernio: ["ZERNIO_API_KEY", "https://api.zernio.com/v2"],
   /** the workspaces that have an Android phone here, each kept at a socket of its own */
-  phone: ["RAEA_PHONES", "/run/raea-phone"],
-  /** what a workspace has that no other does, in raea's own database */
-  own: ["RAEA_DATA_KEY", ""],
+  phone: ["RENDERFARM_PHONES", "/run/renderfarm-phone"],
+  /** what a workspace has that no other does, in renderfarm's own database */
+  own: ["RENDERFARM_DATA_KEY", ""],
 } as const;
 export type Kind = keyof typeof TO;
 export const KINDS = Object.keys(TO) as Kind[],
@@ -37,11 +37,11 @@ export const KINDS = Object.keys(TO) as Kind[],
     ...Object.values(MAKERS).map(({ env }) => env as string),
   ];
 
-const phones = () => (process.env.RAEA_PHONES ?? "").split(/[\s,]+/);
+const phones = () => (process.env.RENDERFARM_PHONES ?? "").split(/[\s,]+/);
 /** Which of them there are here, for a workspace. */
-export const has = (kind: Kind, workspace = process.env.RAEA_WORKSPACE ?? "mine") =>
-  process.env.RAEA_DOOR
-    ? (process.env.RAEA_HAS ?? "").split(",").includes(kind)
+export const has = (kind: Kind, workspace = process.env.RENDERFARM_WORKSPACE ?? "mine") =>
+  process.env.RENDERFARM_DOOR
+    ? (process.env.RENDERFARM_HAS ?? "").split(",").includes(kind)
     : kind === "phone"
       ? phones().includes(workspace)
       : !!process.env[TO[kind][0]];
@@ -49,11 +49,11 @@ let own: ReturnType<typeof gate>;
 /** Asks one of them something: `outside("groq/models")`. Words that are sent are JSON. */
 export function outside(path: string, init: RequestInit = {}): Promise<Response> {
   const req = new Request(`http://door/${path}`, init),
-    unix = process.env.RAEA_DOOR;
+    unix = process.env.RENDERFARM_DOOR;
   if (typeof init.body === "string") req.headers.set("content-type", "application/json");
   return unix
     ? fetch(req, { unix } as RequestInit)
-    : (own ??= gate(process.env.RAEA_WORKSPACE ?? "mine"))(req);
+    : (own ??= gate(process.env.RENDERFARM_WORKSPACE ?? "mine"))(req);
 }
 
 /** The most mail a workspace sends in a day. One that has more to say than that has something wrong with it. */
@@ -68,7 +68,7 @@ const no = (error: string, status = 400) => Response.json({ error }, { status })
 export function gate(workspace: string, keys = KEYS()) {
   const user = `${process.env.COMPOSIO_PREFIX ?? ""}${workspace}`,
     at = (kind: Kind) =>
-      process.env.RAEA_OUTSIDE ? `${process.env.RAEA_OUTSIDE}/${kind}` : TO[kind][1];
+      process.env.RENDERFARM_OUTSIDE ? `${process.env.RENDERFARM_OUTSIDE}/${kind}` : TO[kind][1];
   let day = "",
     sent = 0;
   const apps = async (path: string, method = "GET", body?: object) => {
@@ -264,7 +264,7 @@ export function gate(workspace: string, keys = KEYS()) {
         method: "POST",
         headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
         body: JSON.stringify({
-          from: `${`${name}`.replace(/[^\p{L}\p{N} .&'-]/gu, "")} <${process.env.RAEA_MAIL ?? "hello@raea.io"}>`,
+          from: `${`${name}`.replace(/[^\p{L}\p{N} .&'-]/gu, "")} <${process.env.RENDERFARM_MAIL ?? "hello@localhost"}>`,
           to,
           subject,
           html,
@@ -275,18 +275,18 @@ export function gate(workspace: string, keys = KEYS()) {
       });
     }
     if (kind === "own")
-      return (its ??= part(workspace, process.env.RAEA_DATA ?? "", answer))(
+      return (its ??= part(workspace, process.env.RENDERFARM_DATA ?? "", answer))(
         rest[0],
         await req.json(),
-        req.headers.get("x-raea-agent") === "yes",
+        req.headers.get("x-renderfarm-agent") === "yes",
       );
     if (kind === "phone") {
       if (!phones().includes(workspace)) return no("there's no phone here", 503);
       try {
         return await fetch(`http://phone/${rest.join("/")}`, {
-          unix: `${process.env.RAEA_PHONE_AT ?? TO.phone[1]}/${workspace}.sock`,
+          unix: `${process.env.RENDERFARM_PHONE_AT ?? TO.phone[1]}/${workspace}.sock`,
           method: req.method,
-          headers: { "x-raea-agent": req.headers.get("x-raea-agent") ?? "no" },
+          headers: { "x-renderfarm-agent": req.headers.get("x-renderfarm-agent") ?? "no" },
           body: req.method === "GET" ? undefined : await req.arrayBuffer(),
           signal: req.signal,
         } as RequestInit);
@@ -300,7 +300,7 @@ export function gate(workspace: string, keys = KEYS()) {
       return no("there's nothing like that", 404);
     const r = await fetch(
       kind === "index"
-        ? `${at(kind)}/raea-${encodeURIComponent(workspace)}${index}`
+        ? `${at(kind)}/renderfarm-${encodeURIComponent(workspace)}${index}`
         : `${at(kind)}/${rest.join("/")}${url.search}`,
       {
         method: req.method,

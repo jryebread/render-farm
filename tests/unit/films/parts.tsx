@@ -2,7 +2,7 @@
 // thing that remembers is in it: footage (one take ends before it's taken off), a shader, physics, chance, a model, points
 // that move away from where they were, and writing that was once larger.
 import RAPIER from "@dimforge/rapier3d-deterministic-compat";
-import { film, onFrame, ramp, useFrame } from "raea";
+import { film, onFrame, ramp, useFrame } from "renderfarm";
 import { createSignal, Show } from "solid-js";
 import * as THREE from "three/webgpu";
 import { video } from "../../../sdk/gpu";

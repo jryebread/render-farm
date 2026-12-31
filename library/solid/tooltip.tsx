@@ -11,5 +11,5 @@ import "../css/tooltip.css";
 export function Tooltip() {
   let tip!: HTMLSpanElement;
   onCleanup(tips(() => tip));
-  return <span ref={tip} class="raea raea-tooltip" popover="manual" />;
+  return <span ref={tip} class="renderfarm renderfarm-tooltip" popover="manual" />;
 }

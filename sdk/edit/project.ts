@@ -1,4 +1,4 @@
-// A space's memory, raea.db: its library, what was read from it, its projects, and a log of every edit, which is only ever
+// A space's memory, renderfarm.db: its library, what was read from it, its projects, and a log of every edit, which is only ever
 // added to. SQLite keeps it whole through crashes and several agents at once. A cut is never stored: cut.ts works it out.
 import {
   COUNTS,
@@ -59,8 +59,8 @@ CREATE TABLE fact (id INTEGER PRIMARY KEY, source INTEGER NOT NULL REFERENCES so
 CREATE INDEX fact_in ON fact (source, kind, "from");
 CREATE TABLE project (id INTEGER PRIMARY KEY, folder TEXT NOT NULL UNIQUE, mark TEXT NOT NULL) STRICT;
 CREATE TABLE log (id INTEGER PRIMARY KEY, project INTEGER REFERENCES project, "when" TEXT NOT NULL, "by" TEXT NOT NULL CHECK ("by" IN ('person', 'agent', 'automation')), who TEXT NOT NULL, why TEXT, note INTEGER REFERENCES log, op TEXT NOT NULL CHECK (json_valid(op))) STRICT;
-CREATE TRIGGER log_kept BEFORE UPDATE ON log BEGIN SELECT RAISE(ABORT, 'the log is only added to: use raea undo'); END;
-CREATE TRIGGER log_whole BEFORE DELETE ON log BEGIN SELECT RAISE(ABORT, 'the log is only added to: use raea undo'); END;
+CREATE TRIGGER log_kept BEFORE UPDATE ON log BEGIN SELECT RAISE(ABORT, 'the log is only added to: use renderfarm undo'); END;
+CREATE TRIGGER log_whole BEFORE DELETE ON log BEGIN SELECT RAISE(ABORT, 'the log is only added to: use renderfarm undo'); END;
 CREATE TABLE run (project INTEGER NOT NULL REFERENCES project, name TEXT NOT NULL, code TEXT NOT NULL, head INTEGER NOT NULL, error TEXT, PRIMARY KEY (project, name)) STRICT;`;
 /** What each kind of fact is called in what was seen and heard. */
 const KINDS = {
@@ -90,7 +90,7 @@ export type Row = {
   transcribed: number;
   name: string;
 };
-/** Broken: the video would be wrong, so it isn't rendered. Look: it renders, and someone should judge it. What raea itself
+/** Broken: the video would be wrong, so it isn't rendered. Look: it renders, and someone should judge it. What renderfarm itself
  *  must always get right is neither: that's for its tests. */
 export type Finding = { level: "broken" | "look"; at?: number; what: string };
 export { Refused };
@@ -99,7 +99,7 @@ const sound = <T>(read: () => T): T => {
   try {
     return read();
   } catch (e: any) {
-    return no(`raea.db is damaged and can't be read (${e.message}): put back a copy`);
+    return no(`renderfarm.db is damaged and can't be read (${e.message}): put back a copy`);
   }
 };
 const no = (m: string): never => {
@@ -112,13 +112,13 @@ const up = (from: string, has: string) => {
     if (d === dirname(d)) return;
   }
 };
-/** The space a folder is in: the nearest raea.db above it. */
+/** The space a folder is in: the nearest renderfarm.db above it. */
 export const find = (from: string) => {
-  const d = up(from, "raea.db");
-  return d && path(d, "raea.db");
+  const d = up(from, "renderfarm.db");
+  return d && path(d, "renderfarm.db");
 };
 /** Where a new space goes: beside the nearest space.md, or here. */
-export const start = (from: string) => path(up(from, "space.md") ?? full(from), "raea.db");
+export const start = (from: string) => path(up(from, "space.md") ?? full(from), "renderfarm.db");
 /** The project a folder is in: the nearest folder with a brief.md, or else the space's own. */
 const within = (space: string, from: string) => {
   const d = up(from, "brief.md");
@@ -135,10 +135,13 @@ export function open(file: string, from = dirname(file)) {
       { user_version: v } = db.prepare("PRAGMA user_version").get() as any;
     if (!app && !v && !(db.prepare("SELECT count(*) n FROM sqlite_schema").get() as any).n)
       db.exec(`${SCHEMA} PRAGMA application_id = ${ID}; PRAGMA user_version = ${VERSION};`);
-    else if (app !== ID) no(`${file} isn't raea's`);
+    else if (app !== ID) no(`${file} isn't renderfarm's`);
     else if (v < VERSION)
-      no(`${file} was made by an older raea: move it away and raea add the clips again`);
-    else if (v > VERSION) no(`${file} was made by a newer raea: update raea to open it`);
+      no(
+        `${file} was made by an older renderfarm: move it away and renderfarm add the clips again`,
+      );
+    else if (v > VERSION)
+      no(`${file} was made by a newer renderfarm: update renderfarm to open it`);
     const id = projectAt(db, space, dir);
     // turns aren't taken in order, so of many writers one may wait long, and who ended has let go. A damaged file can look as
     // if somebody had it, so it's not for opening one
@@ -510,7 +513,7 @@ const folders = (d: string) =>
     : [];
 export const spacesIn = (root: string) =>
   folders(root).filter(
-    (d) => existsSync(path(root, d, "space.md")) || existsSync(path(root, d, "raea.db")),
+    (d) => existsSync(path(root, d, "space.md")) || existsSync(path(root, d, "renderfarm.db")),
   );
 export const projectsIn = (space: string) => ({
   name: basename(space),
@@ -524,7 +527,7 @@ export const projectsIn = (space: string) => ({
 /** Each project of a space, open for as long as it's looked at. */
 export function* opened(space: string): Generator<[name: string, Project]> {
   for (const { name } of projectsIn(space).projects) {
-    const p = open(path(space, "raea.db"), path(space, name));
+    const p = open(path(space, "renderfarm.db"), path(space, name));
     try {
       yield [name, p];
     } finally {
@@ -557,7 +560,7 @@ export function identity(root: string, name: string): Identity | undefined {
     about: text,
   };
 }
-/** What raea identity found about it, as its agent wrote it down. */
+/** What renderfarm identity found about it, as its agent wrote it down. */
 export const found = (root: string, name: string) =>
   page(path(root, "identities", name, "found.md")).text;
 /** Who a space is for, when one has to be said: the first of them. */
@@ -907,8 +910,8 @@ export class Project {
           const f = this.one("SELECT text, old FROM fact WHERE id = ? AND kind = 'word'", id);
           return no(
             f?.old
-              ? `word ${id} ("${f.text}") went when its source was read again: see raea find`
-              : `there's no word ${id}: see raea find`,
+              ? `word ${id} ("${f.text}") went when its source was read again: see renderfarm find`
+              : `there's no word ${id}: see renderfarm find`,
           );
         });
         if (b.s.id < a.s.id || (a.s === b.s && b.i < a.i)) no(`${piece} is backwards`);
@@ -942,7 +945,7 @@ export class Project {
     return out.length
       ? out
       : no(
-          `"${name}" isn't words like 212-240, a stretch like s2:1.5-4, a pick like p7, or something raea find shows`,
+          `"${name}" isn't words like 212-240, a stretch like s2:1.5-4, a pick like p7, or something renderfarm find shows`,
         );
   }
 
@@ -1282,7 +1285,7 @@ export class Project {
         if (!out.some((f) => f.what === what)) out.push({ level, what, at });
       },
       whole = this.one("PRAGMA integrity_check").integrity_check;
-    if (whole !== "ok") say("broken", `raea.db is damaged: ${whole}`);
+    if (whole !== "ok") say("broken", `renderfarm.db is damaged: ${whole}`);
     const log = this.log(),
       on = standing(log),
       all = this.videos(want, log);
@@ -1307,14 +1310,17 @@ export class Project {
       const r = rows.get(id)!,
         file = this.file(id);
       if (!existsSync(file)) {
-        say("broken", `s${id}'s file is gone from ${r.path}: raea add it from where it is now`);
+        say(
+          "broken",
+          `s${id}'s file is gone from ${r.path}: renderfarm add it from where it is now`,
+        );
         continue;
       }
       const s = statSync(file);
       if (s.size !== r.size || (s.mtimeMs !== r.changed && (await hashOf(file)) !== r.hash))
         say(
           "broken",
-          `${r.path} is another file than the one s${id} was read from: put the old one back, or raea add the new one and keep from it`,
+          `${r.path} is another file than the one s${id} was read from: put the old one back, or renderfarm add the new one and keep from it`,
         );
       if (!r.transcribed)
         say("look", `s${id} (${r.name}) has no transcript, so nothing can follow its words`);
@@ -1354,7 +1360,7 @@ export class Project {
             if (j > 0 && j < level.length && level[j] < loud - 12) {
               const k = cut.picks.find((q) => q.id === p.pick)!,
                 t = seconds;
-              return `. The nearest quiet is at ${t(j * 240)}${(what === "starts" ? k.from : k.to) === at ? ` (raea replace p${k.id} s${k.source}:${what === "starts" ? `${t(j * 240)}-${t(k.to)}` : `${t(k.from)}-${t(j * 240)}`})` : ""}`;
+              return `. The nearest quiet is at ${t(j * 240)}${(what === "starts" ? k.from : k.to) === at ? ` (renderfarm replace p${k.id} s${k.source}:${what === "starts" ? `${t(j * 240)}-${t(k.to)}` : `${t(k.from)}-${t(j * 240)}`})` : ""}`;
             }
         return ", and nowhere near is quiet";
       };
@@ -1402,7 +1408,7 @@ export class Project {
       else if (r && now.code !== r.code)
         say(
           "look",
-          `the automation ${u.name} has changed since it ran: raea use ${u.name} runs it again`,
+          `the automation ${u.name} has changed since it ran: renderfarm use ${u.name} runs it again`,
         );
     }
     for (const k of cut.picks)

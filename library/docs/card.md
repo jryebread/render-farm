@@ -6,7 +6,7 @@ icon: M5 3h14v12H5zM5 19h9
 ## Use it
 
 ```tsx
-import { Card, Cards } from "@/components/raea/card";
+import { Card, Cards } from "@/components/renderfarm/card";
 
 <Cards>
   <Card title="Shot list" note="Fri" kind="tall" onOpen={open} value={picked} onChange={setPicked}>

@@ -1,6 +1,6 @@
-// raea render flight.tsx flight.mp4 --in rays=on
-// raea render flight.tsx parked.png --at 0:00 --in parked=yes,rays=on
-import { easeInOut, film, onFrame, ramp, useFactors } from "raea";
+// renderfarm render flight.tsx flight.mp4 --in rays=on
+// renderfarm render flight.tsx parked.png --at 0:00 --in parked=yes,rays=on
+import { easeInOut, film, onFrame, ramp, useFactors } from "renderfarm";
 import * as T from "three/webgpu";
 import { MarchingCubes } from "three/addons/objects/MarchingCubes.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";

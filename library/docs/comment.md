@@ -6,7 +6,7 @@ icon: M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5
 ## Use it
 
 ```tsx
-import { Answer, Comment, Comments } from "@/components/raea/comment";
+import { Answer, Comment, Comments } from "@/components/renderfarm/comment";
 
 <Comments>
   <li>
@@ -29,7 +29,7 @@ Without an `onOpen` the words are plain words. Buttons for what can be done with
 ## Get it right
 
 - Only what a person said gets a bubble. What was done about it is an `Answer`, so people can tell the two apart.
-- Somebody's reply goes in the same `<li>`, in an element with the class `raea-under`.
+- Somebody's reply goes in the same `<li>`, in an element with the class `renderfarm-under`.
 
 ## Check it
 

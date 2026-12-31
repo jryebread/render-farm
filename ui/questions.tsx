@@ -1,4 +1,4 @@
-// What raea needs to know before it goes on, a question at a time: answers to tap, and room for another. They're sent
+// What renderfarm needs to know before it goes on, a question at a time: answers to tap, and room for another. They're sent
 // together, so it starts once.
 import { createSignal, For, Show } from "solid-js";
 import type { Stage } from "../sdk/edit/steps.ts";

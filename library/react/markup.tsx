@@ -26,7 +26,7 @@ export const Marks = ({ ink, className, ...rest }: MarksProps) => (
     preserveAspectRatio="none"
     aria-hidden="true"
     {...rest}
-    className={cx("raea raea-marks", className)}
+    className={cx("renderfarm renderfarm-marks", className)}
   >
     {["edge", "line"].map((c) => (
       <path key={c} className={c} d={path(ink)} />
@@ -91,7 +91,7 @@ export function Markup({
     // the words go under the last mark while there's room there
     low = Math.max(0, ...(drawn.at(-1)?.flat() ?? []).map((q) => q[1]));
   return (
-    <div {...rest} className={cx("raea raea-markup", className)}>
+    <div {...rest} className={cx("renderfarm renderfarm-markup", className)}>
       <div
         className="draw"
         role="img"

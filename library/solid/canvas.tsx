@@ -113,7 +113,7 @@ export function Canvas(p: CanvasProps) {
   return (
     <div
       {...omit(p, ...OWN)}
-      class={["raea raea-canvas", p.class]}
+      class={["renderfarm renderfarm-canvas", p.class]}
       data-picking={p.picking ? "" : undefined}
       onKeyDown={(e) => {
         call(p.onKeyDown, e);

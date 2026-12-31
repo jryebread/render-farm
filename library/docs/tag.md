@@ -6,7 +6,7 @@ icon: M4 4h8l8 8-8 8-8-8zM8.5 8.5h.01
 ## Use it
 
 ```tsx
-import { Tag, Tags } from "@/components/raea/tag";
+import { Tag, Tags } from "@/components/renderfarm/tag";
 
 <Tag tone="you">To review</Tag>
 <Tags items={[{ id: "a", label: "Price", tone: 0 }, { id: "b", label: "9:16", tone: 1 }]} most={3} />

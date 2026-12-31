@@ -1,7 +1,7 @@
 #!/bin/bash
 # Gives workspaces on this server an Android phone each: as root, deploy/phone.sh NAME..., after deploy/install.sh. Then put
-# the names in RAEA_PHONES in /etc/raea/env and restart raea. Whoever runs a workspace signs its phone in to Google Play,
-# in Settings. What's on the phones is in /var/lib/raea-phone, and nothing here touches it.
+# the names in RENDERFARM_PHONES in /etc/renderfarm/env and restart renderfarm. Whoever runs a workspace signs its phone in to Google Play,
+# in Settings. What's on the phones is in /var/lib/renderfarm-phone, and nothing here touches it.
 set -euo pipefail
 export ANDROID_HOME=/opt/android DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l
 cd /
@@ -25,4 +25,4 @@ sdk=$ANDROID_HOME/cmdline-tools/latest
 # Google's licence is for whoever runs this to read and accept, the first time
 [ -s "$ANDROID_HOME/licenses/android-sdk-license" ] || "$sdk/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses
 "$sdk/bin/sdkmanager" --sdk_root="$ANDROID_HOME" platform-tools emulator 'system-images;android-36.1;google_apis_playstore;x86_64' >/dev/null
-for name in "$@"; do systemctl enable --now "raea-phone@$name"; done
+for name in "$@"; do systemctl enable --now "renderfarm-phone@$name"; done

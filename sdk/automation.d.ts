@@ -55,5 +55,5 @@ export function remove(
   what: Word | Word[] | Shot | { from: number; to: number },
   options?: { leave?: number; why?: string },
 ): Removal;
-/** Something `raea check` should say about a moment: a word, a pause, a shot, a second, or anything seen. It changes nothing. */
+/** Something `renderfarm check` should say about a moment: a word, a pause, a shot, a second, or anything seen. It changes nothing. */
 export function remark(at: { from: number } | number, what: string): Remark;

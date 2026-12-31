@@ -15,13 +15,13 @@ import { clear, folder, forget } from "./clear.mjs";
 const run = promisify(execFile),
   { root, put } = folder("truth"),
   cli = resolve(import.meta.dirname, "../../sdk/cli.mjs");
-process.env.RAEA_HOME = root; // its own turns, whatever else this computer is doing
+process.env.RENDERFARM_HOME = root; // its own turns, whatever else this computer is doing
 after(() => clear(root));
 /** A film of the cut and nothing else, rendered in its project's folder. */
 const rendered = async (name, is) => {
     const scene = put(
         `${name}/s.tsx`,
-        `import { Cut, film } from "raea"; export default film({ ${is}, view: () => <Cut /> });`,
+        `import { Cut, film } from "renderfarm"; export default film({ ${is}, view: () => <Cut /> });`,
       ),
       out = join(root, name, "o.mp4");
     await run(process.execPath, [cli, "render", scene, out]);
@@ -49,7 +49,7 @@ const FILES = {
   late: ["30", 0, 0.2],
   lag: ["30", 0, 0, 0.15],
 };
-const p = open(join(root, "raea.db")),
+const p = open(join(root, "renderfarm.db")),
   shown = new Map(),
   noise = new Map();
 before(async () => {
@@ -89,7 +89,7 @@ for (const [i, fps] of [30, 24, 60].entries())
       r = dice(seed),
       names = p.rows(),
       dir = join(root, `f${fps}`),
-      _ = copyFileSync(join(root, "raea.db"), join(root, `f${fps}.db`)),
+      _ = copyFileSync(join(root, "renderfarm.db"), join(root, `f${fps}.db`)),
       q = open(join(root, `f${fps}.db`));
     const keeps = Array.from({ length: 28 }, () => {
       const s = names[Math.floor(r() * names.length)],
@@ -113,9 +113,9 @@ for (const [i, fps] of [30, 24, 60].entries())
     q.close();
     mkdirSync(dir);
     forget();
-    renameSync(join(root, `f${fps}.db`), join(dir, "raea.db"));
+    renameSync(join(root, `f${fps}.db`), join(dir, "renderfarm.db"));
     // its files are named from where the project was
-    const db = new DatabaseSync(join(dir, "raea.db"));
+    const db = new DatabaseSync(join(dir, "renderfarm.db"));
     db.exec("UPDATE source SET path = '../' || path");
     db.close();
     const film = await rendered(`f${fps}`, `width: ${W}, height: ${H}, fps: ${fps}`),
@@ -190,12 +190,12 @@ for (const [i, fps] of [30, 24, 60].entries())
 test("only what a change shows in is drawn again, and the rest is as it was", async () => {
   const dir = join(root, "kept");
   mkdirSync(dir);
-  open(join(dir, "raea.db"), dir).close();
+  open(join(dir, "renderfarm.db"), dir).close();
   /** Renders it with such an end, which is there from the start and not seen: how many frames were drawn, and what's in the middle of each half. */
   const made = async (end) => {
     put(
       "kept/s.tsx",
-      `import { film, useFrame } from "raea"; const all = { position: "absolute", left: 0, top: 0, width: 64, height: 64 } as const; export default film({ width: 64, height: 64, fps: 30, frames: 120, view: () => { const f = useFrame(); return <><div style={{ ...all, background: "#ff0000" }} /><div style={{ ...all, background: "${end}", opacity: f() < 60 ? 0 : 1 }} /></>; } });`,
+      `import { film, useFrame } from "renderfarm"; const all = { position: "absolute", left: 0, top: 0, width: 64, height: 64 } as const; export default film({ width: 64, height: 64, fps: 30, frames: 120, view: () => { const f = useFrame(); return <><div style={{ ...all, background: "#ff0000" }} /><div style={{ ...all, background: "${end}", opacity: f() < 60 ? 0 : 1 }} /></>; } });`,
     );
     const { stdout } = await run(process.execPath, [cli, "render", "s.tsx", "o.mp4"], { cwd: dir }),
       rgb = await ffmpeg([
@@ -225,7 +225,7 @@ test("a clip held upright is upright, and its sound stays with it", async () => 
   ]);
   await ffmpeg([..."-display_rotation -90 -i".split(" "), flat, "-c", "copy", up]);
   mkdirSync(join(root, "upright"));
-  const u = open(join(root, "upright/raea.db"));
+  const u = open(join(root, "upright/renderfarm.db"));
   await u.add(up);
   const [{ width, height }] = u.rows();
   assert.deepEqual([width, height], [180, 320]);

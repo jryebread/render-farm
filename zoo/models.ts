@@ -1,5 +1,5 @@
-// The models raea looks at footage and listens to it with. Each is one file that's the same on every computer, fetched the first time it's
-// needed, kept in ~/.cache/raea/models, and refused if it isn't exactly the file named here.
+// The models renderfarm looks at footage and listens to it with. Each is one file that's the same on every computer, fetched the first time it's
+// needed, kept in ~/.cache/renderfarm/models, and refused if it isn't exactly the file named here.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { availableParallelism, homedir } from "node:os";
@@ -136,7 +136,7 @@ const known = (name: Name): readonly [url: string, hash: string] =>
     : [`${TINY}/${name}`, PACKS[name.slice(0, -".tzf.gz".length)][1]];
 
 /** Where they're kept. */
-export const MODELS = process.env.RAEA_MODELS ?? join(homedir(), ".cache/raea/models");
+export const MODELS = process.env.RENDERFARM_MODELS ?? join(homedir(), ".cache/renderfarm/models");
 /** Has all of them here, but for some. */
 export async function models(not?: RegExp) {
   const all = [...Object.keys(FILES), ...Object.keys(PACKS).map((p) => `${p}.tzf.gz`)] as Name[];
@@ -149,7 +149,7 @@ export async function model(name: Name): Promise<string> {
     file = join(dir, `${hash.slice(0, 12)}-${name}`);
   if (existsSync(file)) return file;
   // a workspace on a server can't put one here: the server is fetching it
-  if (process.env.RAEA_HELD) {
+  if (process.env.RENDERFARM_HELD) {
     for (const from = Date.now(); !existsSync(file); await new Promise((r) => setTimeout(r, 1000)))
       if (Date.now() - from > 1_200_000) throw new Error(`${name} isn't here yet`);
     return file;

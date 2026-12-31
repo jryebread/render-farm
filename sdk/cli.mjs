@@ -60,34 +60,34 @@ const OPTIONS = {
   port: { type: "string" },
   socket: { type: "string" },
 };
-const HELP = `raea render SCENE.tsx OUT.mp4            a film to a video
-raea render SCENE.tsx OUT.mp4 --all      every video there is: each name's values with each of the others', in each of the film's sizes
-raea render SCENE.tsx OUT.png --at TIME  one moment of it, as 0:14.5; or several side by side, as 0:01,0:02.5,0:04
-raea render GAME.tsx OUT.mp4 --input KEYS  a game, as it was played
-raea play SCENE.tsx [--record KEYS]      a film or a game in a window
-raea page SCENE.tsx [--port 4200]        a film or a game in a browser, which follows every change to it
-raea page SCENE.tsx FOLDER               the same as a folder, for any place that serves files: nothing is rendered
-raea work [claude|codex|opencode]        has an agent do what the project needs: its brief, or the notes to answer
-raea send                                does a step that only sends something, to where the step says
-raea generate MODEL TEXT OUT.png         a picture, film, voice or music, made by a model (raea generate video lists them), --with FILE or @IDENTITY
-raea phone open|see|play|film|done        the workspace's own Android phone, where there's one
-raea own [NAME WHAT=…]                   what this workspace has that no other does, or one of them done
-raea research [AGENT]                    in a space: what those it watches run, sorted by its factors
-raea workflow TEXT [AGENT]               in a workspace: changes what it makes, and the steps that goes through, as you say
-raea identity LINK [AGENT]               who a brand, an app or a channel is, from its site, store page or channel: identities/NAME
-raea restore FOLDER [WORKSPACE] [--at T] what was kept in the bucket, as it was then
-raea mcp [FOLDER]                        a workspace, for an agent outside raea: Claude Code, Codex, Cursor
-raea skill [FOLDER]                      how raea is used, put where those agents look, or in a folder's own
-raea serve [FOLDER] [--port 4100]        a workspace: a folder of spaces, for its page and for others to ask of
+const HELP = `renderfarm render SCENE.tsx OUT.mp4            a film to a video
+renderfarm render SCENE.tsx OUT.mp4 --all      every video there is: each name's values with each of the others', in each of the film's sizes
+renderfarm render SCENE.tsx OUT.png --at TIME  one moment of it, as 0:14.5; or several side by side, as 0:01,0:02.5,0:04
+renderfarm render GAME.tsx OUT.mp4 --input KEYS  a game, as it was played
+renderfarm play SCENE.tsx [--record KEYS]      a film or a game in a window
+renderfarm page SCENE.tsx [--port 4200]        a film or a game in a browser, which follows every change to it
+renderfarm page SCENE.tsx FOLDER               the same as a folder, for any place that serves files: nothing is rendered
+renderfarm work [claude|codex|opencode]        has an agent do what the project needs: its brief, or the notes to answer
+renderfarm send                                does a step that only sends something, to where the step says
+renderfarm generate MODEL TEXT OUT.png         a picture, film, voice or music, made by a model (renderfarm generate video lists them), --with FILE or @IDENTITY
+renderfarm phone open|see|play|film|done        the workspace's own Android phone, where there's one
+renderfarm own [NAME WHAT=…]                   what this workspace has that no other does, or one of them done
+renderfarm research [AGENT]                    in a space: what those it watches run, sorted by its factors
+renderfarm workflow TEXT [AGENT]               in a workspace: changes what it makes, and the steps that goes through, as you say
+renderfarm identity LINK [AGENT]               who a brand, an app or a channel is, from its site, store page or channel: identities/NAME
+renderfarm restore FOLDER [WORKSPACE] [--at T] what was kept in the bucket, as it was then
+renderfarm mcp [FOLDER]                        a workspace, for an agent outside renderfarm: Claude Code, Codex, Cursor
+renderfarm skill [FOLDER]                      how renderfarm is used, put where those agents look, or in a folder's own
+renderfarm serve [FOLDER] [--port 4100]        a workspace: a folder of spaces, for its page and for others to ask of
 
-On the project this folder is in, in its space (raea.db):
+On the project this folder is in, in its space (renderfarm.db):
 ${Object.values(COMMANDS)
-  .map((c) => `raea ${c}`)
+  .map((c) => `renderfarm ${c}`)
   .join("\n")}
 
 Where there are several videos, --in opening=price,size=1080x1080 says which.
-raea help scene shows a drawn scene, raea help 3d one in 3D, raea help game a game and raea help cut one with footage, each
-with everything in it; raea help use is how to write an automation, and raea help NAME one command.
+renderfarm help scene shows a drawn scene, renderfarm help 3d one in 3D, renderfarm help game a game and renderfarm help cut one with footage, each
+with everything in it; renderfarm help use is how to write an automation, and renderfarm help NAME one command.
 Any edit takes --why TEXT, --note N (the note it's for) and --person NAME (whose it is; an agent's otherwise).
 With --json, a command prints its data: times in it are in samples, 48,000 a second.`;
 /** A setting, as what it is: 3, true, or words. */
@@ -134,9 +134,9 @@ if (!command || command === "help" || v.help) {
     /^(scene|3d|game|cut)$/.test(on)
       ? show(`help/${on}.tsx`)
       : on === "use" || on === "automations"
-        ? `raea ${COMMANDS.use}\n\nOne of your own is automations/NAME.ts in the project. What it can use, and raea's own:\n\n${show("automation.d.ts", "automations/pauses.ts", "automations/fillers.ts", "automations/repeats.ts", "automations/retakes.ts", "automations/beats.ts")}`
+        ? `renderfarm ${COMMANDS.use}\n\nOne of your own is automations/NAME.ts in the project. What it can use, and renderfarm's own:\n\n${show("automation.d.ts", "automations/pauses.ts", "automations/fillers.ts", "automations/repeats.ts", "automations/retakes.ts", "automations/beats.ts")}`
         : COMMANDS[on]
-          ? `raea ${COMMANDS[on]}`
+          ? `renderfarm ${COMMANDS[on]}`
           : HELP,
   );
   process.exit(0);
@@ -160,7 +160,7 @@ const researched = async (space) => {
   await research(space, told);
   await sort(space, file, told);
 };
-/** An app's own things, or one of raea's own, as an agent asks for them too. */
+/** An app's own things, or one of renderfarm's own, as an agent asks for them too. */
 const used = async (line) => console.log(await (await import("./relay.ts")).use(line));
 /** The commands that are no edit of a cut and no scene. Each does all it's for, and then it's over. */
 const ALONE = {
@@ -213,7 +213,7 @@ const ALONE = {
         if (!(e instanceof Spent && e.ask)) throw e;
         // somebody says whether it's worth more
         const asks = { op: "ask", text: e.message };
-        return held((p) => p.edit({ by: "agent", who: "raea" }, () => [asks]));
+        return held((p) => p.edit({ by: "agent", who: "renderfarm" }, () => [asks]));
       }
       on = await held((p) => carry(p, was));
     }
@@ -223,7 +223,7 @@ const ALONE = {
       { study } = await import("./agent.ts"),
       // in an identity's own folder it looks again
       again = existsSync("identity.md");
-    if (!again && !file) throw new Refused("raea identity LINK");
+    if (!again && !file) throw new Refused("renderfarm identity LINK");
     const dir = again ? cwd : resolve("identities", begin(cwd, file)),
       { posts, pages } = await look(dir, told);
     if (!posts.length && !pages.length) return;
@@ -233,7 +233,7 @@ const ALONE = {
   async workflow() {
     if (!file)
       throw new Refused(
-        'what should be different? raea workflow "the client approves the script first"',
+        'what should be different? renderfarm workflow "the client approves the script first"',
       );
     const { reshape } = await import("./agent.ts"),
       { faults } = await import("./edit/steps.ts"),
@@ -254,13 +254,13 @@ const ALONE = {
       from = bucket();
     if (!file || !from)
       throw new Refused(
-        "raea restore FOLDER [WORKSPACE] [--at 2027-01-09T10:00Z], with S3_BUCKET and its keys",
+        "renderfarm restore FOLDER [WORKSPACE] [--at 2027-01-09T10:00Z], with S3_BUCKET and its keys",
       );
     const at = v.at && { at: new Date(v.at) };
     console.log(`${await restore(resolve(file), from, { only: out, ...at })} files are back`);
   },
   async page() {
-    if (!file) throw new Refused("raea page SCENE.tsx [FOLDER]");
+    if (!file) throw new Refused("renderfarm page SCENE.tsx [FOLDER]");
     if (!existsSync(file)) throw new Refused(`there's no file ${file}`);
     const { serve, write } = await import("./player/page.ts"),
       how = { which: v.in, port: v.port && +v.port };
@@ -277,7 +277,7 @@ const ALONE = {
       ...(v.person && { person: v.person }),
       ...(v.socket && { socket: resolve(v.socket) }),
     });
-    // so an agent outside it can have something shown here: raea mcp
+    // so an agent outside it can have something shown here: renderfarm mcp
     if (!v.socket) (await import("./mcp.ts")).opened({ url: s.url, root: resolve(file ?? ".") });
     console.log(s.url);
     // whatever it started ends with it
@@ -293,7 +293,7 @@ if (Object.hasOwn(ALONE, command)) {
   try {
     await ALONE[command]();
   } catch (e) {
-    // in an agent's work and in the server, what isn't for whoever asked is raea's own mistake
+    // in an agent's work and in the server, what isn't for whoever asked is renderfarm's own mistake
     const ours = ["work", "identity", "workflow", "research", "restore", "serve"].includes(command);
     if (ours && !stopped(e)) throw e;
     fail(e.message);
@@ -301,7 +301,7 @@ if (Object.hasOwn(ALONE, command)) {
   process.exit(0);
 }
 // a scene is somebody's code, so where there's a wall it runs behind one, with its own space and no internet
-if ((command === "render" || (command === "check" && file)) && !process.env.RAEA_WALLED) {
+if ((command === "render" || (command === "check" && file)) && !process.env.RENDERFARM_WALLED) {
   const { walled } = await import("./wall.ts"),
     { SECRET } = await import("./outside.ts"),
     { MODELS } = await import("../zoo/models.ts"),
@@ -319,11 +319,11 @@ if ((command === "render" || (command === "check" && file)) && !process.env.RAEA
         stdio: "inherit",
         env: {
           ...process.env,
-          RAEA_WALLED: "1",
-          RAEA_MODELS: MODELS,
-          RAEA_TURNS: turns,
+          RENDERFARM_WALLED: "1",
+          RENDERFARM_MODELS: MODELS,
+          RENDERFARM_TURNS: turns,
           HOME: "/tmp",
-          RAEA_DOOR: undefined,
+          RENDERFARM_DOOR: undefined,
           ...Object.fromEntries(SECRET.map((k) => [k, undefined])),
         },
       }),
@@ -338,10 +338,10 @@ if (!["render", "play"].includes(command) && !COMMANDS[command])
 /** Reading and rendering wait their turn on this computer. */
 const mine = () => turn(() => console.error("waiting for a turn"));
 const sdk = dirname(fileURLToPath(import.meta.url)),
-  /** Where a file or a package of raea's own is. */
+  /** Where a file or a package of renderfarm's own is. */
   own = (name) => Bun.resolveSync(name, sdk),
   three = (name) => own(`../node_modules/three/build/${name}`),
-  dir = mkdtempSync(join(tmpdir(), "raea-")),
+  dir = mkdtempSync(join(tmpdir(), "renderfarm-")),
   sounds = [],
   models = [],
   media = [];
@@ -365,9 +365,9 @@ const made = async (scene, run) => {
     define: { "process.env.NODE_ENV": '"production"' },
     plugins: [
       {
-        name: "raea",
+        name: "renderfarm",
         setup(b) {
-          b.onResolve({ filter: /^raea$/ }, () => ({ path: own("./index.tsx") }));
+          b.onResolve({ filter: /^renderfarm$/ }, () => ({ path: own("./index.tsx") }));
           b.onResolve({ filter: /^standardized-audio-context$/ }, () => ({
             path: own("./tone-host.ts"),
           }));
@@ -407,7 +407,7 @@ const made = async (scene, run) => {
               return { path, namespace: "media" };
             },
           );
-          // a scene is anywhere, and has raea's packages as if it were here
+          // a scene is anywhere, and has renderfarm's packages as if it were here
           b.onResolve({ filter: /^[@\w][^:]*$/ }, (a) => {
             if (a.importer.includes("node_modules")) return;
             try {
@@ -443,7 +443,7 @@ const made = async (scene, run) => {
         .join("\n"),
     ),
   );
-  // raea's own files aren't part of it: going back to how a film was would put them back too. They're told by where they
+  // renderfarm's own files aren't part of it: going back to how a film was would put them back too. They're told by where they
   // really are, which is how they were found
   const ours = ["sdk", "zoo", "node_modules"].map((d) => `${realpathSync(join(sdk, "..", d))}/`),
     // in an order of their own: a bundler's is another each time
@@ -451,14 +451,14 @@ const made = async (scene, run) => {
       .filter((f) => existsSync(f))
       .map((f) => resolve(f))
       .sort(),
-    raea = (f) => ours.some((d) => f.startsWith(d)),
-    files = all.filter((f) => !raea(f)),
+    renderfarm = (f) => ours.some((d) => f.startsWith(d)),
+    files = all.filter((f) => !renderfarm(f)),
     stamps = (l) => l.map((f) => `${f} ${statSync(f).size} ${statSync(f).mtimeMs}`).join("\n");
   // what a kept piece was made by, for whether it still is what it would be
   return {
     files,
     media,
-    made: stamps(all.filter(raea)),
+    made: stamps(all.filter(renderfarm)),
     code: stamps([...files, ...media.sort()]),
   };
 };
@@ -477,7 +477,7 @@ const missing = (message, line) =>
     (_, name) =>
       `${/from\s*["'](.+?)["']/.exec(line)?.[1] ?? "it"} has no "${name}"${name === "Index" ? ": it's <For each={…} keyed={false}>" : ""}`,
   );
-/** A mistake, with the part of whose scene it's in: raea's own insides say nothing to whoever wrote it. */
+/** A mistake, with the part of whose scene it's in: renderfarm's own insides say nothing to whoever wrote it. */
 function placed(e) {
   if (process.platform === "linux" && `${e.stack}`.includes("node-web-audio-api/load-native"))
     return "music here needs two of the system's own libraries: sudo apt install libasound2t64 libpipewire-0.3-0";
@@ -497,7 +497,7 @@ function placed(e) {
     )
       return `${relative(process.cwd(), file)}${name && name !== "<anonymous>" ? `, in ${name}` : ""}: ${e.message}`;
   }
-  // one raea made says it all
+  // one renderfarm made says it all
   if (e.constructor?.name === "Error" && e.message) return e.message;
   // sometimes a stack has only where, and not what
   return e.stack?.includes(e.message) ? e.stack : `${e.message ?? e}\n${e.stack ?? ""}`;
@@ -531,7 +531,7 @@ try {
         want = factorsOf(v.in),
         found = p ? await p.check(want) : [];
       await made(file, 'import { tried } from "./render"; export default await tried(film);');
-      globalThis.raea = {
+      globalThis.renderfarm = {
         placed,
         beats: beatsOf,
         project: p && loaded(p, p.videos(want)[0]),
@@ -573,7 +573,7 @@ try {
   if (played && !(played.frames > 0 && played.events?.every(Array.isArray))) throw 0;
 } catch {
   fail(
-    `${v.input} isn't what was played: raea play --record makes one, or write {"frames":120,"events":[[20,"down","space"],[26,"up","space"],[40,"press",620,830],[44,"release",620,830]]}, each with its frame`,
+    `${v.input} isn't what was played: renderfarm play --record makes one, or write {"frames":120,"events":[[20,"down","space"],[26,"up","space"],[40,"press",620,830],[44,"release",620,830]]}, each with its frame`,
   );
 }
 const db = find(dirname(resolve(file)));
@@ -582,8 +582,8 @@ const space = db ? dirname(db) : v.live && dirname(dirname(resolve(file)));
 const { files, ...by } = await made(
   file,
   command === "play"
-    ? `import { play } from "./play"; console.log(await play(film, { ...${said({ record: path(v.record), played, hidden: v.hidden, prints: path(v.prints) })}, sounds: globalThis.raea.sounds, models: globalThis.raea.models })); process.exit(0);`
-    : `import { write } from "./render"; const { all, done, models, tell } = globalThis.raea; if (!(await all?.(film))) { const how = await write(film, ${said(path(out ?? ""))}, { ...${said({ at, played, file: path(file), prints: path(v.prints), pieces: space ? join(space, ".pieces") : dir })}, models, tell }); if (!tell) console.log(how); await done?.(film); } process.exit(0);`,
+    ? `import { play } from "./play"; console.log(await play(film, { ...${said({ record: path(v.record), played, hidden: v.hidden, prints: path(v.prints) })}, sounds: globalThis.renderfarm.sounds, models: globalThis.renderfarm.models })); process.exit(0);`
+    : `import { write } from "./render"; const { all, done, models, tell } = globalThis.renderfarm; if (!(await all?.(film))) { const how = await write(film, ${said(path(out ?? ""))}, { ...${said({ at, played, file: path(file), prints: path(v.prints), pieces: space ? join(space, ".pieces") : dir })}, models, tell }); if (!tell) console.log(how); await done?.(film); } process.exit(0);`,
 );
 if (command === "render" && !v.all && v.at === undefined) await mine();
 setInterval(() => {}, 1e3); // work on other threads doesn't keep Node running
@@ -622,7 +622,7 @@ const all = (p) => async (film) => {
             to,
             ...(named(f) ? ["--in", named(f)] : []),
           ],
-          { stdio: "inherit", env: { ...process.env, RAEA_TOGETHER: together } },
+          { stdio: "inherit", env: { ...process.env, RENDERFARM_TOGETHER: together } },
         ),
         "close",
       );
@@ -649,7 +649,7 @@ try {
     );
   };
   const tell = v.live && ((o) => console.log(JSON.stringify(o)));
-  globalThis.raea = {
+  globalThis.renderfarm = {
     beats: beatsOf,
     sounds,
     models,

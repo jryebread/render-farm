@@ -6,7 +6,7 @@ icon: M3 8.5h8v7H3zM14 8.5h7v7h-7z
 ## Use it
 
 ```tsx
-import { Chip } from "@/components/raea/chip";
+import { Chip } from "@/components/renderfarm/chip";
 
 <Chip value={wide} onChange={setWide}>16:9</Chip>
 <Chip icon="user" onRemove={() => leave("Maya")} words={{ remove: "Take Maya off" }}>Maya</Chip>

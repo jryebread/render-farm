@@ -6,8 +6,8 @@ icon: M5 5h14v14H5zM9 12h6
 ## Use it
 
 ```tsx
-import { Button } from "@/components/raea/button";
-import { Empty } from "@/components/raea/empty";
+import { Button } from "@/components/renderfarm/button";
+import { Empty } from "@/components/renderfarm/empty";
 
 <Empty action={<Button kind="main" icon="plus" onClick={begin}>New project</Button>}>
   A project keeps every version of a video, with what people said of it.

@@ -1,5 +1,5 @@
-// Pictures, film, voices, music and sounds that a model makes: raea generate. Whoever has the model makes it (makers.ts), on
-// an account of the workspace's own or on raea's, and what it used is a line in the workspace's spent.csv. Each is priced
+// Pictures, film, voices, music and sounds that a model makes: renderfarm generate. Whoever has the model makes it (makers.ts), on
+// an account of the workspace's own or on renderfarm's, and what it used is a line in the workspace's spent.csv. Each is priced
 // before it's made, and never costs more than that.
 import { existsSync, lstatSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, real, resolve, sep } from "./path.ts";
@@ -23,7 +23,7 @@ import {
 } from "./makers.ts";
 
 export type Wanted = {
-  /** a model, by raea's name for it or its source's own */
+  /** a model, by renderfarm's name for it or its source's own */
   model?: string;
   prompt?: string;
   out?: string;
@@ -57,7 +57,7 @@ const MADE: [kind: string, begins: RegExp][] = [
     [".webp", /^RIFF/],
   ],
   dollars = (n: number) => `$${n.toFixed(2)}`,
-  /** what a line in spent.csv begins with: paid by raea, or on an account of the workspace's own */
+  /** what a line in spent.csv begins with: paid by renderfarm, or on an account of the workspace's own */
   PAID = /^(generate|yours) /;
 
 /** A file of the project's own, and nowhere else, whatever a link in it points at. */
@@ -167,7 +167,8 @@ async function choose(model: string, kind: Kind, given: Given[], who: Cast[]) {
     return fit.sort((a, b) => room(a) - room(b))[0];
   }
   throw new Refused(
-    not || `there's no ${model} here that makes ${kind}: raea generate ${kind} has the models`,
+    not ||
+      `there's no ${model} here that makes ${kind}: renderfarm generate ${kind} has the models`,
   );
 }
 export async function plan(
@@ -280,7 +281,7 @@ export async function generate(dir: string, w: Wanted, asked = 0) {
   if (!w.prompt) return models(w.model ?? "");
   if (!w.model || !w.out)
     throw new Refused(
-      'raea generate MODEL "what to make" OUT.png: raea generate image has the models',
+      'renderfarm generate MODEL "what to make" OUT.png: renderfarm generate image has the models',
     );
   const kind = KINDS[extname(w.out).toLowerCase()],
     out = own(dir, w.out);

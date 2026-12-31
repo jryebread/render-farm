@@ -110,7 +110,7 @@
   --t: light-dark(#9a2bb5, #e29bff);
 }
 
-:where(.raea) {
+:where(.renderfarm) {
   color: var(--ink);
   font: var(--text);
   letter-spacing: normal;
@@ -118,35 +118,35 @@
   accent-color: var(--ink);
   caret-color: var(--ink);
 }
-:where(.raea, .raea *, .raea ::before, .raea ::after) {
+:where(.renderfarm, .renderfarm *, .renderfarm ::before, .renderfarm ::after) {
   box-sizing: border-box;
   margin: 0;
   scrollbar-width: none;
 }
 /* What follows weighs as much as a page's own rule for bare elements, and those come first. So a part looks the same
    wherever it is */
-:is(h1, h2, h3, p):where(.raea *) {
+:is(h1, h2, h3, p):where(.renderfarm *) {
   margin: 0;
   color: inherit;
 }
-b:where(.raea *) {
+b:where(.renderfarm *) {
   font-weight: 500;
 }
-:is(small, time):where(.raea *) {
+:is(small, time):where(.renderfarm *) {
   color: var(--soft);
   font: var(--note);
   font-variant-numeric: tabular-nums;
 }
-:is(img, video):where(.raea *) {
+:is(img, video):where(.renderfarm *) {
   display: block;
   object-fit: cover;
   object-position: 50% 28%;
 }
-:is(input, select, textarea):where(.raea *) {
+:is(input, select, textarea):where(.renderfarm *) {
   color: inherit;
   font: inherit;
 }
-button:where(.raea, .raea *) {
+button:where(.renderfarm, .renderfarm *) {
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -156,42 +156,42 @@ button:where(.raea, .raea *) {
   text-align: inherit;
   cursor: pointer;
 }
-button:where(.raea, .raea *):where(:disabled) {
+button:where(.renderfarm, .renderfarm *):where(:disabled) {
   cursor: default;
   opacity: 0.4;
 }
-:where(.raea, .raea *):focus-visible {
+:where(.renderfarm, .renderfarm *):focus-visible {
   outline: 2px solid color-mix(in oklab, var(--ink) 45%, transparent);
   outline-offset: 2px;
 }
 /* it was pressed, and what it does isn't here yet */
-:where(.raea, .raea *)[data-busy] {
+:where(.renderfarm, .renderfarm *)[data-busy] {
   pointer-events: none;
-  animation: raea-working 0.9s ease-in-out infinite alternate;
+  animation: renderfarm-working 0.9s ease-in-out infinite alternate;
 }
-@keyframes raea-working {
+@keyframes renderfarm-working {
   to {
     opacity: 0.45;
   }
 }
 /* what's being changed goes along, and a tick is drawn */
-@keyframes raea-travel {
+@keyframes renderfarm-travel {
   to {
     background-position: 16px 0;
   }
 }
-@keyframes raea-draw {
+@keyframes renderfarm-draw {
   from {
     stroke-dashoffset: 24;
   }
 }
 @media (prefers-reduced-motion) {
-  :where(.raea, .raea *, .raea ::before, .raea ::after) {
+  :where(.renderfarm, .renderfarm *, .renderfarm ::before, .renderfarm ::after) {
     animation: none !important;
     transition: none !important;
   }
 }
-.raea-icon {
+.renderfarm-icon {
   flex: none;
   width: 16px;
   height: 16px;

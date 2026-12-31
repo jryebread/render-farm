@@ -1,4 +1,4 @@
-// Tables of your own. Projects, videos, comments and approvals aren't here: raea has those.
+// Tables of your own. Projects, videos, comments and approvals aren't here: renderfarm has those.
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 

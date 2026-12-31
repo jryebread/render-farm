@@ -6,7 +6,7 @@ icon: M7 3h10v18H7zM10.5 9.5v5l4-2.5z
 ## Use it
 
 ```tsx
-import { Thumb } from "@/components/raea/thumb";
+import { Thumb } from "@/components/renderfarm/thumb";
 
 <Thumb src={cut.still} />
 <Thumb icon="file" size={32} />

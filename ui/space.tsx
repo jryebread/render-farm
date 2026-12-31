@@ -109,7 +109,7 @@ function signOf(l: Loaded): Sign | undefined {
   if (is.standing === "approved" && !step) return { tone: "good", says: "Approved" };
   if (n > 0) return { tone: "bad", says: `${many(n, "day")} late` };
   if (busy(jobOf(l))) return;
-  if (step && step.by !== "raea" && is.standing !== "changes")
+  if (step && step.by !== "renderfarm" && is.standing !== "changes")
     return { tone: step.by === here().person ? "you" : "calm", says: step.says };
   if (is.standing === "review") return { tone: "you", says: is.text };
   if (is.standing === "changes") return { tone: "calm", says: is.text };
@@ -127,7 +127,7 @@ export const onward = (l: { stage: Loaded["stage"] }) => {
   if (step?.by === "send") return "Mark as sent";
   if (!next) return "Finish";
   if (next.by === "client") return "Send to them";
-  return ["raea", "send"].includes(next.by) ? next.title : `Hand to ${person(next.by).name}`;
+  return ["renderfarm", "send"].includes(next.by) ? next.title : `Hand to ${person(next.by).name}`;
 };
 /** How many days a report is news to whoever doesn't have to do anything with it. */
 const NEWS = 14,
@@ -154,7 +154,7 @@ export function needs(l: Loaded): Need[] {
     return out;
   }
   // it's somebody else's turn, or nobody's any more
-  if (done || (step && step.by !== "raea" && !mine)) return out;
+  if (done || (step && step.by !== "renderfarm" && !mine)) return out;
   if (ready.length)
     add(
       "review",
@@ -279,7 +279,9 @@ export function Projects(p: { spaces: Space[]; one?: boolean }) {
     others = () =>
       shown().filter((l) => {
         const { step, mine } = placed(l);
-        return !l.project.archived && !!step && !mine && step.by !== "raea" && !busy(jobOf(l));
+        return (
+          !l.project.archived && !!step && !mine && step.by !== "renderfarm" && !busy(jobOf(l))
+        );
       }),
     names = () => p.spaces.map((s) => s.name),
     /** what runs that isn't a project */
@@ -351,7 +353,8 @@ export function Projects(p: { spaces: Space[]; one?: boolean }) {
       </Stories>
       <Show when={p.one && !all().length}>
         <None>
-          Say what you’d like made, and raea makes it. It shows up here when it’s ready to look at.
+          Say what you’d like made, and renderfarm makes it. It shows up here when it’s ready to
+          look at.
         </None>
       </Show>
       <Show when={all().length}>
@@ -412,7 +415,7 @@ export function Projects(p: { spaces: Space[]; one?: boolean }) {
                     }
                     title={
                       <span>
-                        raea <span class="will">is {RUNS[j().args[0]]}</span>
+                        renderfarm <span class="will">is {RUNS[j().args[0]]}</span>
                       </span>
                     }
                     note={

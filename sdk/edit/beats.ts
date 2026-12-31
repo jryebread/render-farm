@@ -60,7 +60,7 @@ function peaks(p: Float32Array): number[] {
 }
 export async function beatsOf(file: string): Promise<Beats> {
   if (!existsSync(file)) throw new Refused(`there's no song ${file}`);
-  // beside the song: raea can't write where the models are when it's a server's
+  // beside the song: renderfarm can't write where the models are when it's a server's
   const kept = join(dirname(file), `.beats-${(await hashOf(file)).slice(0, 24)}.json`);
   if (existsSync(kept)) return JSON.parse(readFileSync(kept, "utf8"));
   const sound = await samples(file, { rate: HZ }).catch(() => {

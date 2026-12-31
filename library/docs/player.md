@@ -6,8 +6,8 @@ icon: M3 5h18v11H3zM10 8.2v4.6l4-2.3zM3 20h18M8 18.5v3
 ## Use it
 
 ```tsx
-import { Player } from "@/components/raea/player";
-import { Markup } from "@/components/raea/markup";
+import { Player } from "@/components/renderfarm/player";
+import { Markup } from "@/components/renderfarm/markup";
 
 <Player
   src="/cut.mp4"

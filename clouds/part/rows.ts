@@ -23,10 +23,10 @@ export type Its = {
 export type Going = Its & { to: string[] };
 /** Who uses a tool, and the project it's used in, if it's in one. */
 export type By = { who: string; its?: Its };
-/** Something raea is to ask for a part, with its own keys and this client's accounts: { to: "apps/run/NOTION_FETCH_DATA",
+/** Something renderfarm is to ask for a part, with its own keys and this client's accounts: { to: "apps/run/NOTION_FETCH_DATA",
  *  with: { app: "notion", args } }. `to` starts with apps/, monid/ or mail/. */
 export type Ask = { to: string; with?: object };
 /** What came back: `is` if it went well, and `error` if it didn't. */
 export type Had = { is?: any; error?: string };
-/** Something raea's agents can do with a client's part. What it's given is words, by name, and a name that ends in ? may be left out. */
+/** Something renderfarm's agents can do with a client's part. What it's given is words, by name, and a name that ends in ? may be left out. */
 export type Tool = { name: string; says: string; takes: Record<string, string> };

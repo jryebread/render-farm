@@ -63,7 +63,7 @@ const PIC = /\.(png|jpe?g|webp|gif|svg|avif)$/i,
 
 /** Only what a project needs to know of it. */
 const picked = ({ name, folder, use, brief }: Item): Picked => ({ name, folder, use, brief });
-/** Puts files in a space, and has raea read the ones with something to see or hear. */
+/** Puts files in a space, and has renderfarm read the ones with something to see or hear. */
 export async function bring(space: string, files: File[], left: (n: number) => void = () => {}) {
   const clips: string[] = [];
   try {
@@ -420,7 +420,7 @@ export function Files(p: { space: Space }) {
                 title={l.wrong ? <span class="wrong">{l.wrong}</span> : "Kept up with by itself"}
                 note={
                   l.when
-                    ? `Looked at ${seenAt(l.when)}. raea looks every 15 minutes, and what’s taken out there stays here.`
+                    ? `Looked at ${seenAt(l.when)}. renderfarm looks every 15 minutes, and what’s taken out there stays here.`
                     : "Looking for the first time"
                 }
               >

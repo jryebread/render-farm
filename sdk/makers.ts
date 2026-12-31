@@ -68,7 +68,7 @@ const why = (is: any, status: number): string => {
 /** What each source has, which is long and seldom changes. */
 const lists = new Map<string, { at: number; is: Promise<any> }>();
 function catalogue(by: Maker, path: string): Promise<any> {
-  const key = `${process.env.RAEA_OUTSIDE ?? ""} ${by}/${path}`,
+  const key = `${process.env.RENDERFARM_OUTSIDE ?? ""} ${by}/${path}`,
     had = lists.get(key);
   if (had && had.at > Date.now() - 600e3) return had.is;
   const is = ask(by, path);
@@ -659,7 +659,7 @@ const mine: Source = {
       get: async () => (it.url ? got(it.url) : new Response(Buffer.from(it.b64_json, "base64"))),
     };
   },
-  how: async () => ({ is: "failed", why: "raea was started again while it was made" }),
+  how: async () => ({ is: "failed", why: "renderfarm was started again while it was made" }),
 };
 export const SOURCES: Record<Maker, Source> = { made, fal, openrouter, mine };
 
@@ -677,7 +677,7 @@ export async function every(like: string): Promise<One[]> {
   if (all.length && went.every((x) => x.status === "rejected")) throw (went[0] as any).reason;
   return went.flatMap((x) => (x.status === "fulfilled" ? x.value : []));
 }
-/** Which part of a model a file is for: said by whoever asks, by raea's name for it or the source's, or by what it is. */
+/** Which part of a model a file is for: said by whoever asks, by renderfarm's name for it or the source's, or by what it is. */
 export function roleFor(one: One, said: string | undefined, at: string): Role | undefined {
   if (said) return Object.entries(one.takes).find(([r, { as }]) => [r, as].includes(said))?.[0];
   const kind = mime(at).split("/")[0],

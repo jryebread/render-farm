@@ -6,7 +6,7 @@ icon: M4 5h10M4 10h16v9H4z
 ## Use it
 
 ```tsx
-import { Section } from "@/components/raea/section";
+import { Section } from "@/components/renderfarm/section";
 
 <Section title="Waiting for you" count={waiting.length}>{list}</Section>
 ```

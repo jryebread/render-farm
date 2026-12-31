@@ -114,7 +114,7 @@ export function Before(p: { l: Loaded; guest: boolean; onStart: () => void }) {
                   Try again
                 </Button>
               </Doing>
-            ) : !step() || step()!.by === "raea" ? (
+            ) : !step() || step()!.by === "renderfarm" ? (
               <Doing title="Ready when you are" says={`${name()} asks here if anything’s missing.`}>
                 <Button kind="main" icon="send" onClick={p.onStart}>
                   Start

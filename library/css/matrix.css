@@ -1,4 +1,4 @@
-.raea-matrix {
+.renderfarm-matrix {
   display: grid;
   align-content: start;
   gap: 4px;
@@ -9,10 +9,10 @@
     display: flex;
     align-items: end;
     gap: 4px;
-    > .raea-button:is(:hover, :has(+ :popover-open)) {
+    > .renderfarm-button:is(:hover, :has(+ :popover-open)) {
       background: var(--hover);
     }
-    > .raea-tag {
+    > .renderfarm-tag {
       flex: 1;
     }
   }
@@ -26,18 +26,18 @@
       height: clamp(56px, 11vh, 104px);
       border-radius: var(--mid);
     }
-    .raea-tag {
+    .renderfarm-tag {
       justify-content: center;
       padding: 4px;
       text-align: center;
     }
   }
-  .raea-faces {
+  .renderfarm-faces {
     position: absolute;
     top: 4px;
     right: 4px;
   }
-  .raea-tag {
+  .renderfarm-tag {
     position: relative;
     min-height: var(--key-size);
     > span:first-child {
@@ -45,7 +45,7 @@
       overflow-wrap: break-word;
       hyphens: auto;
     }
-    .raea-faces {
+    .renderfarm-faces {
       top: -4px;
       right: 0;
     }
@@ -89,9 +89,9 @@
     &[data-tone="bad"] {
       --c: var(--bad-ink);
     }
-    &[data-standing="approved"][aria-current] .raea-icon path {
+    &[data-standing="approved"][aria-current] .renderfarm-icon path {
       stroke-dasharray: 24;
-      animation: raea-draw 0.4s var(--ease);
+      animation: renderfarm-draw 0.4s var(--ease);
     }
     &[data-standing="changes"] {
       background: var(--fill);
@@ -101,7 +101,7 @@
       --a: color-mix(in oklab, var(--ink) 14%, var(--page));
       --b: color-mix(in oklab, var(--ink) 5%, var(--page));
       background: var(--moving);
-      animation: raea-travel 1.4s linear infinite;
+      animation: renderfarm-travel 1.4s linear infinite;
     }
     &[data-standing="unmade"] {
       background: none;
@@ -118,7 +118,7 @@
     }
   }
 }
-.raea-filter {
+.renderfarm-filter {
   position-area: bottom span-right;
   width: 304px;
   padding: 4px 16px 12px;
@@ -146,7 +146,7 @@
       text-transform: uppercase;
     }
   }
-  button.raea-tag {
+  button.renderfarm-tag {
     min-height: 28px;
     padding: 0 8px;
     &[aria-pressed="true"] {
@@ -161,19 +161,19 @@
       text-decoration: line-through;
     }
   }
-  > .raea-button {
+  > .renderfarm-button {
     width: 100%;
   }
 }
 /* what's around the one that's picked slides from where it was, where a browser can tie one thing to another */
-@supports (anchor-scope: --raea-chosen) {
-  .raea-matrix {
+@supports (anchor-scope: --renderfarm-chosen) {
+  .renderfarm-matrix {
     position: relative;
-    anchor-scope: --raea-chosen;
+    anchor-scope: --renderfarm-chosen;
     &::before {
       position: absolute;
       inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
-      position-anchor: --raea-chosen;
+      position-anchor: --renderfarm-chosen;
       border-radius: var(--mid);
       transition: var(--slow);
       transition-property: top, right, bottom, left;
@@ -188,7 +188,7 @@
       content: "";
     }
     .square:is([aria-current], [aria-pressed="true"]) {
-      anchor-name: --raea-chosen;
+      anchor-name: --renderfarm-chosen;
       &:not([data-standing="approved"], [data-tone]) {
         box-shadow: var(--rise);
       }

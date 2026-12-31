@@ -13,8 +13,8 @@ export function accountOf(app: string, all: { app: string; id: string }[]) {
 const day = (t: number) => new Date(t).toISOString().slice(0, 10);
 export function zernio(workspace: string, name: string) {
   const ask = async (path: string, method = "GET", body?: object, key: string = randomUUID()) => {
-    const at = process.env.RAEA_OUTSIDE
-        ? `${process.env.RAEA_OUTSIDE}/zernio`
+    const at = process.env.RENDERFARM_OUTSIDE
+        ? `${process.env.RENDERFARM_OUTSIDE}/zernio`
         : "https://api.zernio.com/v2",
       r = await fetch(`${at}/${path}`, {
         method,
@@ -41,8 +41,14 @@ export function zernio(workspace: string, name: string) {
         .then(
           async (id) =>
             id ??
-            (await ask("profiles", "POST", { name, externalId: workspace }, `raea-${workspace}`))
-              .id,
+            (
+              await ask(
+                "profiles",
+                "POST",
+                { name, externalId: workspace },
+                `renderfarm-${workspace}`,
+              )
+            ).id,
         )
         .catch((e) => {
           mine = undefined;
@@ -72,7 +78,7 @@ export function zernio(workspace: string, name: string) {
       next = is.pagination?.nextCursor;
       if (!next) return { rows: out, more };
     }
-    throw new Error("there's more in it than raea can read");
+    throw new Error("there's more in it than renderfarm can read");
   };
   return {
     has: (app: string) => !!process.env.ZERNIO_API_KEY && Object.hasOwn(NETWORKS, app),

@@ -19,7 +19,7 @@ export function tips(tip: () => HTMLElement) {
         ...(JSON.parse(of.getAttribute("data-tags") ?? "[]") as [unknown, string, string][]).map(
           ([tone, name, value]) => {
             const row = made("span", {}),
-              tag = made("span", { className: "raea-tag", textContent: value });
+              tag = made("span", { className: "renderfarm-tag", textContent: value });
             tag.dataset.tone = `${tone ?? ""}`;
             row.append(made("small", { textContent: name }), tag);
             return row;

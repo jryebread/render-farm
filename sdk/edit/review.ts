@@ -122,7 +122,7 @@ export async function rendered(
     { pictures, parts } = cut;
   const {
     ids: [id],
-  } = await p.edit({ by: "agent", who: process.env.RAEA_AGENT ?? "agent" }, () => [
+  } = await p.edit({ by: "agent", who: process.env.RENDERFARM_AGENT ?? "agent" }, () => [
     { op: "render", ...is, pictures, parts },
   ]);
   const log = p.log(),

@@ -1,4 +1,4 @@
-// raea for an agent outside it: raea mcp answers as the protocol says, does what raea does, and no more than that.
+// renderfarm for an agent outside it: renderfarm mcp answers as the protocol says, does what renderfarm does, and no more than that.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -9,7 +9,7 @@ import { after, test } from "node:test";
 import { skill } from "../../sdk/mcp.ts";
 import { clear } from "./clear.mjs";
 
-const top = mkdtempSync(join(tmpdir(), "raea-mcp-")),
+const top = mkdtempSync(join(tmpdir(), "renderfarm-mcp-")),
   root = join(top, "work"),
   film = join(root, "oak", "film");
 mkdirSync(film, { recursive: true });
@@ -18,7 +18,7 @@ writeFileSync(join(film, "brief.md"), "---\nname: The film\n---\nSay hello.\n");
 writeFileSync(join(top, "secret.txt"), "no");
 const cli = join(import.meta.dirname, "../../sdk/cli.mjs"),
   child = spawn(process.execPath, [cli, "mcp", root], {
-    env: { ...process.env, RAEA_HOME: join(top, "home") },
+    env: { ...process.env, RENDERFARM_HOME: join(top, "home") },
     stdio: ["pipe", "pipe", "inherit"],
   }),
   waiting = new Map();
@@ -39,12 +39,12 @@ after(() => {
   clear(top);
 });
 
-test("an agent outside raea finds its way, and what it does is under its name", async () => {
+test("an agent outside renderfarm finds its way, and what it does is under its name", async () => {
   const { result } = await ask("initialize", {
     protocolVersion: "2025-06-18",
     clientInfo: { name: "some-agent" },
   });
-  assert.equal(result.serverInfo.name, "raea");
+  assert.equal(result.serverInfo.name, "renderfarm");
   assert.match(result.instructions, /words/);
   const { tools } = (await ask("tools/list")).result;
   assert.deepEqual(
@@ -82,23 +82,26 @@ test("what a person decides isn't its to do, and it stays in the workspace", asy
   assert.ok((await call("show", { folder: "oak/film" })).isError, "no window is open on it");
 });
 
-test("how raea is used is put where agents look, and never over somebody's own", () => {
+test("how renderfarm is used is put where agents look, and never over somebody's own", () => {
   const home = join(top, "person");
   mkdirSync(home);
   assert.equal(skill(home).length, 3);
-  assert.match(readFileSync(join(home, ".claude/skills/raea/SKILL.md"), "utf8"), /name: raea/);
-  assert.equal(skill(home).length, 3, "again, for a newer raea");
-  const first = join(top, "first", ".codex/skills/raea");
-  mkdirSync(first, { recursive: true });
-  writeFileSync(join(first, "SKILL.md"), "raea, the Render Anything Engine");
-  skill(join(top, "first"));
-  assert.match(readFileSync(join(first, "SKILL.md"), "utf8"), /name: raea/);
   assert.match(
-    readFileSync(join(top, "first/.raea/skills-before-0.3/.codex/SKILL.md"), "utf8"),
-    /Engine/,
+    readFileSync(join(home, ".claude/skills/renderfarm/SKILL.md"), "utf8"),
+    /name: renderfarm/,
+  );
+  assert.equal(skill(home).length, 3, "again, for a newer renderfarm");
+  const first = join(top, "first", ".codex/skills/renderfarm");
+  mkdirSync(first, { recursive: true });
+  writeFileSync(join(first, "SKILL.md"), "renderfarm, the Render Farm");
+  skill(join(top, "first"));
+  assert.match(readFileSync(join(first, "SKILL.md"), "utf8"), /name: renderfarm/);
+  assert.match(
+    readFileSync(join(top, "first/.renderfarm/skills-before-0.3/.codex/SKILL.md"), "utf8"),
+    /the Render Farm/,
     "the old one is kept",
   );
-  const own = join(top, "other", ".claude/skills/raea");
+  const own = join(top, "other", ".claude/skills/renderfarm");
   mkdirSync(own, { recursive: true });
   writeFileSync(join(own, "SKILL.md"), "mine");
   assert.throws(() => skill(join(top, "other")), /already/);

@@ -13,7 +13,7 @@ export const Switch = (p: SwitchProps) => (
     type="checkbox"
     role="switch"
     aria-label={p.label}
-    class={["raea raea-switch", p.class]}
+    class={["renderfarm renderfarm-switch", p.class]}
     value={p.name ? "yes" : undefined}
     checked={p.value}
     onChange={(e) => p.onChange?.(e.currentTarget.checked)}

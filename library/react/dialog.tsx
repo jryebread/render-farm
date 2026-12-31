@@ -37,7 +37,7 @@ export function Dialog({
       {...rest}
       ref={box}
       aria-label={label}
-      className={cx("raea raea-dialog", className)}
+      className={cx("renderfarm renderfarm-dialog", className)}
       data-wide={wide ? "" : undefined}
       onClose={() => onClose()}
       onClick={(e) => {
@@ -70,7 +70,7 @@ export type AskProps = OwnAsk & Omit<DialogProps, keyof OwnAsk | "label">;
 export const Ask = ({ title, submit, onSubmit, children, ...rest }: AskProps) => (
   <Dialog {...rest} label={title}>
     <form
-      className="raea raea-ask"
+      className="renderfarm renderfarm-ask"
       onSubmit={async (e) => {
         e.preventDefault();
         if (await onSubmit(new FormData(e.currentTarget))) rest.onClose();

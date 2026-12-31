@@ -42,7 +42,7 @@ export function Top({
   return (
     <header
       {...rest}
-      className={cx("raea raea-top", className)}
+      className={cx("renderfarm renderfarm-top", className)}
       data-tabbed={tabs ? "" : undefined}
     >
       {onBack && <IconButton icon="back" label={words?.back ?? "Back"} onClick={() => onBack()} />}

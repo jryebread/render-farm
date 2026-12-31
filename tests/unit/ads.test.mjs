@@ -43,7 +43,7 @@ const asked = [],
       },
     ],
   },
-  // the usual is 100 views; the first was posted by raea, and the last by hand under the file's name
+  // the usual is 100 views; the first was posted by renderfarm, and the last by hand under the file's name
   posted = [900, 100, 90, 110, 100, 30].map((views, i) => ({
     postId: i ? null : "z-1",
     platform: "tiktok",
@@ -92,7 +92,7 @@ const asked = [],
 let back;
 beforeAll(() => {
   back = lend({
-    RAEA_OUTSIDE: `http://localhost:${others.port}`,
+    RENDERFARM_OUTSIDE: `http://localhost:${others.port}`,
     COMPOSIO_API_KEY: "test",
     ZERNIO_API_KEY: "test",
   });

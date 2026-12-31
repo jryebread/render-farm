@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# What goes into raea's public repository is permanent, so every commit is checked before it lands, not only releases.
+# What goes into renderfarm's public repository is permanent, so every commit is checked before it lands, not only releases.
 # This script is the one check; hooks, the `but` wrapper and CI all call it.
 #
 #   tests/guard.sh msg "MESSAGE"     a commit message
@@ -9,7 +9,7 @@
 #
 # The patterns: the generic ones below (a home folder's path, an agent's scratch path, an agent session's name), plus
 # one regular expression per line from a private names file when there is one (client and product names stay out of
-# the public tree, so their list does too): $RAEA_GUARD_NAMES, else private/guard/names.txt, else
+# the public tree, so their list does too): $RENDERFARM_GUARD_NAMES, else private/guard/names.txt, else
 # private/names.txt. Lines starting with # are comments. Matching ignores case, except for a names line
 # starting with case: (a name that is also an ordinary word in lower case). Exit 1 lists every hit.
 set -euo pipefail
@@ -18,16 +18,16 @@ root=$(git rev-parse --show-toplevel)
 generic=(
   '(^|[^A-Za-z0-9_.-])/Users/[A-Za-z0-9._-]+/' '(^|[^A-Za-z0-9_.-])/home/[a-z][a-z0-9_-]*/'   # a person's home folder (examples use ~ or $HOME)
   '/private/tmp/claude-[0-9]+' '[.]claude/projects/'     # an agent's scratch and transcript paths
-  '\braea-[0-9a-f]{2}\b' '\borgmode-[a-z0-9]{2}\b'      # agent session names
+  '\brenderfarm-[0-9a-f]{2}\b' '\borgmode-[a-z0-9]{2}\b'      # agent session names
 )
-# allowed: example home folders, the credits for what raea ports (NOTICE, ported headers), and licence boilerplate. Written
+# allowed: example home folders, the credits for what renderfarm ports (NOTICE, ported headers), and licence boilerplate. Written
 # split ('Hyper''Frames') so this line doesn't match the names list itself.
-# (/home/raea is the user of raea cloud's agent VMs: no person's folder)
-allow='/Users/(a|you|me|name|user|USER|runner)/|/home/(you|user|runner|USER|raea)/|PERFORMANCE OF'
+# (/home/renderfarm is the user of renderfarm cloud's agent VMs: no person's folder)
+allow='/Users/(a|you|me|name|user|USER|runner)/|/home/(you|user|runner|USER|renderfarm)/|PERFORMANCE OF'
 allow+='|Portions ported from Hyper''Frames \(Apache-2\.0|ports? from Hyper''Frames|github\.com/heygen-com/hyper''frames'
 
 names_file() {
-  for f in "${RAEA_GUARD_NAMES:-}" "$root/private/guard/names.txt" "$root/private/names.txt"; do
+  for f in "${RENDERFARM_GUARD_NAMES:-}" "$root/private/guard/names.txt" "$root/private/names.txt"; do
     [[ -n $f && -f $f ]] && { echo "$f"; return; }
   done
 }
@@ -84,7 +84,7 @@ case ${1:-} in
     hooks=$(cd "$hooks" && pwd -P)
     if [[ $hooks != "$gitdir"/* ]] || [[ -z $(git config --local core.hooksPath || true) && -n $(git config --global core.hooksPath || true) ]]; then
       echo "public-guard: this checkout's hooks resolve to $hooks, outside its .git (or a global core.hooksPath applies)." >&2
-      echo "Give it hooks of its own first: git config --local core.hooksPath .git/hooks-raea (copy the global ones in), then install again." >&2
+      echo "Give it hooks of its own first: git config --local core.hooksPath .git/hooks-renderfarm (copy the global ones in), then install again." >&2
       exit 1
     fi
     add() { # hook, line: put right after the shebang, so it runs before the rest (and before anything reads stdin)

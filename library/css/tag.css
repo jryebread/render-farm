@@ -1,5 +1,5 @@
 /* a word on a tint: how something stands, a date, or a factor's value */
-.raea-tag {
+.renderfarm-tag {
   --c: var(--t, var(--ink));
   display: inline-flex;
   align-items: center;
@@ -43,12 +43,12 @@
     &:hover {
       opacity: 1;
     }
-    .raea-icon {
+    .renderfarm-icon {
       width: 12px;
     }
   }
 }
-button.raea-tag {
+button.renderfarm-tag {
   height: auto;
   min-height: 32px;
   padding: 4px 12px;

@@ -34,7 +34,7 @@ export function Field(p: FieldProps) {
     <label
       {...omit(p, "label", "required", "error", "words", "children")}
       ref={[(l) => (box = l), p.ref]}
-      class={["raea raea-field", p.class]}
+      class={["renderfarm renderfarm-field", p.class]}
     >
       <span>
         {p.label}
@@ -83,13 +83,18 @@ export function Input(p: InputProps) {
     <Show
       when={p.rows}
       fallback={
-        <input {...rest} ref={[begin, p.ref]} class={["raea raea-input", p.class]} onChange={put} />
+        <input
+          {...rest}
+          ref={[begin, p.ref]}
+          class={["renderfarm renderfarm-input", p.class]}
+          onChange={put}
+        />
       }
     >
       <textarea
         {...(rest as JSX.IntrinsicElements["textarea"])}
         ref={[begin, p.ref as JSX.IntrinsicElements["textarea"]["ref"]]}
-        class={["raea raea-input", p.class]}
+        class={["renderfarm renderfarm-input", p.class]}
         rows={p.rows}
         onChange={put}
       />

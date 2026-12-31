@@ -205,7 +205,7 @@ export function Player<Id extends string | number>(p: PlayerProps<Id>) {
       p.onPart?.([start, Math.max(start, end)]);
     };
   return (
-    <div {...omit(p, ...OWN)} class={["raea raea-player", p.class]}>
+    <div {...omit(p, ...OWN)} class={["renderfarm renderfarm-player", p.class]}>
       <div class="picture" style={{ "--wide": ratio() }}>
         <div>
           <video

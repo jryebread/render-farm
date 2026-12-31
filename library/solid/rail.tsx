@@ -26,7 +26,7 @@ export function Rail(p: RailProps) {
     <section
       aria-label={p.title}
       {...omit(p, "title", "count", "words", "children")}
-      class={["raea raea-rail", p.class]}
+      class={["renderfarm renderfarm-rail", p.class]}
     >
       <Show when={p.title || p.count > 4}>
         <header>

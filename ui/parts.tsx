@@ -1,4 +1,4 @@
-// What every screen is made of: the library's parts, and the few that have to know raea.
+// What every screen is made of: the library's parts, and the few that have to know renderfarm.
 import { type Block, type Line, type Inline, marked, report } from "../sdk/edit/report.ts";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For, onCleanup, Show } from "solid-js";
@@ -109,7 +109,7 @@ export const Address = (p: { of: string }) => (
     Copy
   </button>
 );
-/** What raea has of its own has raea's icons. */
+/** What renderfarm has of its own has renderfarm's icons. */
 const OURS: Record<string, IconName> = { generate: "sparkle", phone: "phone" };
 /** An app's own logo, or a plug where nobody has a picture of it. */
 export const AppLogo = (p: { of: string }) => (

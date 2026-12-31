@@ -16,7 +16,7 @@ export function Dropzone(p: DropzoneProps) {
   return (
     <div
       {...omit(p, "onFiles", "children")}
-      class={["raea raea-dropzone", p.class]}
+      class={["renderfarm renderfarm-dropzone", p.class]}
       data-over={over() ? "" : undefined}
       onDragOver={(e) => {
         call(p.onDragOver, e);
@@ -55,7 +55,10 @@ export type FileButtonProps = OwnFile & Omit<JSX.IntrinsicElements["label"], key
 export const FileButton = (p: FileButtonProps) => (
   <label
     {...omit(p, "kind", "icon", "label", "accept", "multiple", "onFiles", "children")}
-    class={[p.kind === "chip" ? "raea raea-chip" : "raea raea-button", p.class]}
+    class={[
+      p.kind === "chip" ? "renderfarm renderfarm-chip" : "renderfarm renderfarm-button",
+      p.class,
+    ]}
     data-kind={p.kind ?? "solid"}
   >
     {p.icon && <Icon name={p.icon} />}

@@ -1,4 +1,4 @@
-// A client's own part, all the way through: two of them in raea's project on this computer, asked by raea's own server as its
+// A client's own part, all the way through: two of them in renderfarm's project on this computer, asked by renderfarm's own server as its
 // page does and as an agent does. `bun part.test.mjs [--stay]`, which leaves the page up to look at.
 import assert from "node:assert/strict";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
@@ -19,10 +19,10 @@ try {
   assemble(at, { harbour: join(here, "example"), oak: join(here, "new") });
   db = await up(at, { quiet: true });
   Object.assign(process.env, {
-    RAEA_DATA: db.url,
-    RAEA_DATA_KEY: db.key,
-    RAEA_WORKSPACE: "harbour",
-    RAEA_HOME: join(at, "home"),
+    RENDERFARM_DATA: db.url,
+    RENDERFARM_DATA_KEY: db.key,
+    RENDERFARM_WORKSPACE: "harbour",
+    RENDERFARM_HOME: join(at, "home"),
   });
   // stands in for Composio, which has our key and an account of this client's
   others = Bun.serve({
@@ -58,7 +58,7 @@ try {
   writeFileSync(join(root, "cedar/space.md"), "---\nname: Cedar\n---\n");
   writeFileSync(join(project, "brief.md"), "---\nname: May\n---\n");
   Object.assign(process.env, {
-    RAEA_OUTSIDE: `http://localhost:${others.port}`,
+    RENDERFARM_OUTSIDE: `http://localhost:${others.port}`,
     COMPOSIO_API_KEY: "our-key",
     COMPOSIO_PREFIX: "",
   });
@@ -85,17 +85,17 @@ try {
   assert.match((await set("Something else", true)).is.error, /no setting/);
 
   // an agent finds what there is, uses it, and is told when it may not
-  assert.match(await fromAgent([], "raea"), /raea own film-app app=…/);
+  assert.match(await fromAgent([], "renderfarm"), /renderfarm own film-app app=…/);
   assert.match(
-    await fromAgent(["film-app", "app=com.example.boats"], "raea"),
+    await fromAgent(["film-app", "app=com.example.boats"], "renderfarm"),
     /waiting to be filmed/,
   );
   assert.equal((await row("Waiting to be filmed")).is, "1 app");
-  await assert.rejects(fromAgent(["film-app"], "raea"), /needs app/);
+  await assert.rejects(fromAgent(["film-app"], "renderfarm"), /needs app/);
 
-  // a tool has raea ask Slack for it, as this client and nobody else, and says so when it couldn't be told
+  // a tool has renderfarm ask Slack for it, as this client and nobody else, and says so when it couldn't be told
   const slack = (n) =>
-    fromAgent(["film-app", `app=com.example.${n}`, "channel=#filming"], "raea", project);
+    fromAgent(["film-app", `app=com.example.${n}`, "channel=#filming"], "renderfarm", project);
   assert.match(await slack("one"), /one is waiting to be filmed$/);
   const [said] = asked.filter((x) => x.at.endsWith("execute/SLACK_SEND_MESSAGE"));
   assert.deepEqual(
@@ -113,8 +113,8 @@ try {
   signedIn = false;
   assert.match(await slack("two"), /Slack wasn't told: slack isn't connected/);
   await set("Forget what's waiting", true);
-  await fromAgent(["film-app", "app=com.example.boats"], "raea");
-  await assert.rejects(fromAgent(["film-app", "app=x", "by=y"], "raea"), /takes no by/);
+  await fromAgent(["film-app", "app=com.example.boats"], "renderfarm");
+  await assert.rejects(fromAgent(["film-app", "app=x", "by=y"], "renderfarm"), /takes no by/);
   const going = { space: "a", project: "b", title: "B", to: ["instagram"], videos: [] };
   await before(going);
   await set("Film first", true);
@@ -122,7 +122,7 @@ try {
   await set("Agents may use it", false);
   const told = asked.length;
   await assert.rejects(
-    fromAgent(["film-app", "app=com.example.x", "channel=#filming"], "raea", project),
+    fromAgent(["film-app", "app=com.example.x", "channel=#filming"], "renderfarm", project),
     /may not use the phone/,
   );
   assert.equal(asked.length, told, "what's refused isn't told to anybody");
@@ -134,7 +134,7 @@ try {
       g(
         new Request(`http://door/own/${what}`, {
           method: "POST",
-          headers: agent ? { "x-raea-agent": "yes" } : {},
+          headers: agent ? { "x-renderfarm-agent": "yes" } : {},
           body: JSON.stringify(body),
         }),
       ).then((r) => r.json().then((is) => ({ status: r.status, ...is })));

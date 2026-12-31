@@ -1,8 +1,8 @@
 // Every shot ends on a beat of the song: what's over is taken off its end. A word is never cut into for it, so a shot that
 // ends too soon after one ends where it did, and the next finds the beat again.
-import { automation, remove } from "raea/automation";
+import { automation, remove } from "renderfarm/automation";
 export default automation(({ shots, words, song }, { every = "beat" }) => {
-  if (!song) throw new Error("which song? raea use beats --set song=song.mp3");
+  if (!song) throw new Error("which song? renderfarm use beats --set song=song.mp3");
   const out = [];
   let now = 0;
   for (const s of shots) {

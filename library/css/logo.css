@@ -1,4 +1,4 @@
-.raea-logo {
+.renderfarm-logo {
   --size: 24px;
   position: relative;
   display: grid;
@@ -13,7 +13,7 @@
   font-size: calc(var(--size) * 0.42);
   font-weight: 600;
   line-height: 1;
-  > .raea-icon {
+  > .renderfarm-icon {
     width: calc(var(--size) * 0.5);
     height: calc(var(--size) * 0.5);
   }
@@ -32,7 +32,7 @@
   }
 }
 /* the picture itself, on its own ground. It's shown once it was looked at */
-.raea-mark {
+.renderfarm-mark {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -51,7 +51,7 @@
   }
 }
 /* the light a picture throws on what's behind it */
-.raea-glow {
+.renderfarm-glow {
   position: absolute;
   inset: -20%;
   width: 140%;

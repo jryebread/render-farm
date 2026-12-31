@@ -407,7 +407,7 @@ export function Ideate(p: { space: Space; brought: Brought }) {
             keyed={false}
             fallback={
               <textarea
-                class="raea-input"
+                class="renderfarm-input"
                 aria-label="The brief"
                 placeholder={
                   here().ideates
@@ -423,14 +423,14 @@ export function Ideate(p: { space: Space; brought: Brought }) {
             {(x, i) => (
               <section>
                 <input
-                  class="raea-input"
+                  class="renderfarm-input"
                   aria-label="What this part is"
                   autocomplete="off"
                   value={x().name}
                   onInput={(e) => part(i, { name: e.currentTarget.value })}
                 />
                 <textarea
-                  class="raea-input"
+                  class="renderfarm-input"
                   aria-label={x().name}
                   value={x().text}
                   onInput={(e) => part(i, { text: e.currentTarget.value })}

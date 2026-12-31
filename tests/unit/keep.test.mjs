@@ -67,8 +67,8 @@ const objects = new Map(),
     accessKeyId: "a",
     secretAccessKey: "s",
   }),
-  root = mkdtempSync(join(tmpdir(), "raea-kept-")),
-  other = mkdtempSync(join(tmpdir(), "raea-back-")),
+  root = mkdtempSync(join(tmpdir(), "renderfarm-kept-")),
+  other = mkdtempSync(join(tmpdir(), "renderfarm-back-")),
   put = (file, text, ago = 60) => {
     const at = join(root, file);
     mkdirSync(dirname(at), { recursive: true });
@@ -85,9 +85,9 @@ test("everything is kept as it changes, and is back as it was at a time", async 
   put("oak/cedar/brief.md", "one");
   put("oak/cedar/.secret", "x");
   put(".homes/oak/login", "x");
-  const db = new DatabaseSync(join(root, "oak/cedar/raea.db"));
+  const db = new DatabaseSync(join(root, "oak/cedar/renderfarm.db"));
   db.exec("CREATE TABLE t (n); INSERT INTO t VALUES (7)");
-  utimesSync(join(root, "oak/cedar/raea.db"), 1e9, 1e9);
+  utimesSync(join(root, "oak/cedar/renderfarm.db"), 1e9, 1e9);
   const k = keeper(root, to);
   assert.equal(await k.round(), 3);
   assert.equal(await k.round(), 0, "nothing is sent twice");
@@ -104,7 +104,7 @@ test("everything is kept as it changes, and is back as it was at a time", async 
   assert.equal(await restore(join(other, "now"), to), 2, "what was taken away stays away");
   assert.equal(await restore(join(other, "then"), to, { at: then, only: "oak" }), 3);
   assert.equal(readFileSync(join(other, "then/oak/cedar/brief.md"), "utf8"), "one");
-  const back = new DatabaseSync(join(other, "then/oak/cedar/raea.db"));
+  const back = new DatabaseSync(join(other, "then/oak/cedar/renderfarm.db"));
   assert.equal(back.prepare("SELECT n FROM t").get().n, 7);
   back.close();
   db.close();
@@ -144,7 +144,7 @@ test("a big old file can be only in the bucket, and is back whole when it's aske
 });
 
 test("a workspace's applications are kept, and come back with it", async () => {
-  const from = mkdtempSync(join(tmpdir(), "raea-screens-")),
+  const from = mkdtempSync(join(tmpdir(), "renderfarm-screens-")),
     put = (f, text) => {
       mkdirSync(dirname(join(from, f)), { recursive: true });
       writeFileSync(join(from, f), text);
@@ -160,7 +160,7 @@ test("a workspace's applications are kept, and come back with it", async () => {
   await k.round();
   k.stop();
   assert.ok(![...objects.keys()].some((o) => /\.door\/(key|kept)/.test(o)), "never the door's own");
-  const back = mkdtempSync(join(tmpdir(), "raea-screens-"));
+  const back = mkdtempSync(join(tmpdir(), "renderfarm-screens-"));
   await restore(back, to, { only: "ash" });
   assert.match(readFileSync(join(back, ".door/screens/ash/shots/screen.json"), "utf8"), /"live":1/);
   assert.ok(existsSync(join(back, ".door/screens/ash/shots/1.html")));

@@ -51,7 +51,7 @@ h1,
 }
 h2,
 legend,
-:is(.making, .ideate) .raea-field > span {
+:is(.making, .ideate) .renderfarm-field > span {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -89,7 +89,7 @@ fieldset {
 /* a button of the page's own that was pressed, and what it does isn't here yet */
 [data-busy] {
   pointer-events: none;
-  animation: raea-working 0.9s ease-in-out infinite alternate;
+  animation: renderfarm-working 0.9s ease-in-out infinite alternate;
 }
 /* ---- how things are laid out: these come first, so what has more to say about itself says it below ---- */
 .stack,
@@ -108,7 +108,7 @@ footer,
 .versions,
 .way button,
 .ways button,
-.desk .raea-row > div > small {
+.desk .renderfarm-row > div > small {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -141,7 +141,7 @@ footer,
   place-items: center;
 }
 .card,
-.folders .raea-row,
+.folders .renderfarm-row,
 .people > * {
   border-radius: var(--large);
   background: var(--card);
@@ -177,7 +177,7 @@ h1 {
 .flow > .panel > p:not(.wrong),
 .agents article > p,
 .ideate > header p,
-.raea-popover.share > p {
+.renderfarm-popover.share > p {
   color: var(--soft);
 }
 /* at the other end of its line */
@@ -192,12 +192,12 @@ h1 {
 .wrong,
 .due.bad,
 .posted.badly,
-.post .bad .raea-icon,
-.doing.bad > .raea-icon {
+.post .bad .renderfarm-icon,
+.doing.bad > .renderfarm-icon {
   color: var(--bad-ink);
 }
 .posted.well,
-.post .good .raea-icon {
+.post .good .renderfarm-icon {
   color: var(--good-ink);
 }
 .said small:empty,
@@ -230,7 +230,7 @@ h1 {
 }
 
 /* a part has its own */
-:focus-visible:where(:not(.raea, .raea *)) {
+:focus-visible:where(:not(.renderfarm, .renderfarm *)) {
   outline: 2px solid color-mix(in oklab, var(--ink) 45%, transparent);
   outline-offset: 2px;
 }
@@ -271,7 +271,7 @@ textarea {
   font: inherit;
 }
 /* ---- the small things ---- */
-.raea-face.cat {
+.renderfarm-face.cat {
   overflow: visible;
   background: none;
   pip-avatar {
@@ -280,10 +280,10 @@ textarea {
     width: 128%;
   }
 }
-article:hover .raea-thumb img {
+article:hover .renderfarm-thumb img {
   scale: 1.08;
 }
-.raea-thumb.paper {
+.renderfarm-thumb.paper {
   background: var(--raised);
   box-shadow: inset 0 0 0 1px var(--line);
 }
@@ -297,7 +297,7 @@ article:hover .raea-thumb img {
   border-radius: var(--round);
   color: #fff;
   background: var(--bad);
-  .raea-icon {
+  .renderfarm-icon {
     width: 10px;
     stroke-width: 3;
   }
@@ -346,7 +346,7 @@ article:hover .raea-thumb img {
   }
   .workspace {
     color: var(--ink) !important;
-    > .raea-icon {
+    > .renderfarm-icon {
       color: var(--soft);
     }
   }
@@ -355,12 +355,12 @@ article:hover .raea-thumb img {
     height: 40px;
     color: var(--soft);
   }
-  .raea-dot {
+  .renderfarm-dot {
     top: 6px;
     right: 6px;
     box-shadow: 0 0 0 2px var(--frame);
   }
-  &:not(.open) :is(b, .workspace > .raea-icon) {
+  &:not(.open) :is(b, .workspace > .renderfarm-icon) {
     display: none;
   }
   &.open {
@@ -374,7 +374,7 @@ article:hover .raea-thumb img {
         min-width: 0;
       }
     }
-    .raea-dot {
+    .renderfarm-dot {
       position: static;
       margin-right: 4px;
       box-shadow: none;
@@ -394,7 +394,7 @@ article:hover .raea-thumb img {
   animation: arrive 0.28s var(--ease);
 }
 /* its name, being changed */
-.raea-top .who input:not([type]) {
+.renderfarm-top .who input:not([type]) {
   width: 360px;
   max-width: 40vw;
   font: var(--title);
@@ -403,7 +403,7 @@ article:hover .raea-thumb img {
   flex: 1;
   justify-content: end;
 }
-.scroll > .raea-top {
+.scroll > .renderfarm-top {
   position: sticky;
   top: 0;
   z-index: 3;
@@ -411,7 +411,7 @@ article:hover .raea-thumb img {
 }
 /* a line under the top, once something has gone behind it */
 @supports (animation-timeline: scroll()) {
-  .scroll > .raea-top {
+  .scroll > .renderfarm-top {
     animation: lined linear both;
     animation-timeline: scroll(nearest);
     animation-range: 0 24px;
@@ -430,13 +430,13 @@ article:hover .raea-thumb img {
   height: 100%;
   overflow: hidden;
   background: radial-gradient(circle, var(--line) 1px, transparent 1px) 0 0 / 24px 24px;
-  > .raea-top {
+  > .renderfarm-top {
     position: absolute;
     inset: 0 0 auto;
     z-index: 2;
     background: linear-gradient(var(--page) 60%, transparent);
   }
-  > .raea-empty {
+  > .renderfarm-empty {
     height: 100%;
     justify-content: center;
   }
@@ -449,7 +449,7 @@ article:hover .raea-thumb img {
     width: min(440px, 100% - 32px);
     translate: -50% 0;
     transition: left var(--slow);
-    .raea-say {
+    .renderfarm-say {
       box-shadow: var(--float);
       background: var(--raised);
     }
@@ -519,10 +519,10 @@ article:hover .raea-thumb img {
       align-self: start;
       max-width: 100%;
     }
-    .raea-section {
+    .renderfarm-section {
       padding: 8px 0 0;
     }
-    .raea-row > small {
+    .renderfarm-row > small {
       flex: none;
       font: var(--note);
     }
@@ -557,7 +557,7 @@ article:hover .raea-thumb img {
     font-weight: 500;
   }
 }
-.raea-canvas[data-picking] {
+.renderfarm-canvas[data-picking] {
   .spot,
   .reach {
     cursor: crosshair;
@@ -675,10 +675,10 @@ article:hover .raea-thumb img {
       height: 48px;
       border-radius: var(--mid);
     }
-    > .raea-icon {
+    > .renderfarm-icon {
       margin-left: 8px;
     }
-    > .raea-face {
+    > .renderfarm-face {
       margin-left: 4px;
     }
     > .orb {
@@ -700,7 +700,7 @@ article:hover .raea-thumb img {
     .uses {
       gap: 2px;
     }
-    .uses .raea-logo {
+    .uses .renderfarm-logo {
       border-radius: var(--small);
     }
     small {
@@ -718,7 +718,7 @@ article:hover .raea-thumb img {
   line-height: 18px;
   &.on {
     color: var(--ink);
-    .raea-icon {
+    .renderfarm-icon {
       color: var(--good);
     }
   }
@@ -727,8 +727,8 @@ article:hover .raea-thumb img {
     box-shadow: inset 0 0 0 2px var(--ink);
     color: var(--ink);
   }
-  .raea-icon,
-  .raea-logo {
+  .renderfarm-icon,
+  .renderfarm-logo {
     width: 14px;
     height: 14px;
   }
@@ -855,7 +855,7 @@ article:hover .raea-thumb img {
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 8;
     }
-    > .raea-icon {
+    > .renderfarm-icon {
       position: absolute;
       right: 8px;
       bottom: 8px;
@@ -905,11 +905,11 @@ article:hover .raea-thumb img {
       b {
         flex: 1;
       }
-      .raea-logo {
+      .renderfarm-logo {
         --size: 20px;
       }
     }
-    small .raea-icon {
+    small .renderfarm-icon {
       width: 13px;
       margin-right: 4px;
       vertical-align: -3px;
@@ -922,7 +922,7 @@ article:hover .raea-thumb img {
   }
 }
 /* a post up close: the video says how tall it is, and what people said goes by beside it */
-.raea-viewer[open] {
+.renderfarm-viewer[open] {
   .heard {
     gap: 12px;
     /* as tall as what's beside it, and no taller for having more in it */
@@ -986,7 +986,7 @@ article:hover .raea-thumb img {
 .compare {
   gap: 12px;
 }
-.compare .raea-bars {
+.compare .renderfarm-bars {
   --columns: 128px minmax(40px, 1fr) 40px 112px 80px;
   gap: 12px;
   .few {
@@ -1037,7 +1037,7 @@ article:hover .raea-thumb img {
   }
   small {
     gap: 4px;
-    .raea-icon {
+    .renderfarm-icon {
       width: 13px;
       color: var(--likes);
     }
@@ -1158,13 +1158,13 @@ article:hover .raea-thumb img {
     cursor: pointer;
     font-weight: 500;
     list-style: none;
-    .raea-icon {
+    .renderfarm-icon {
       color: var(--soft);
       rotate: -90deg;
       transition: rotate var(--quick);
     }
   }
-  &[open] > summary .raea-icon {
+  &[open] > summary .renderfarm-icon {
     rotate: 0deg;
   }
   > :is(.words, p) {
@@ -1172,7 +1172,7 @@ article:hover .raea-thumb img {
   }
 }
 /* where posts stand, and how long ads have been up. Only a named post's number says whether that's good */
-.chart .raea-bars {
+.chart .renderfarm-bars {
   --columns: 28px 160px minmax(40px, 1fr) 56px;
   @media (width < 640px) {
     --columns: 28px 88px minmax(24px, 1fr) 56px;
@@ -1188,7 +1188,7 @@ article:hover .raea-thumb img {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .raea-meter {
+  .renderfarm-meter {
     background: none;
   }
   /* one that ended is as long as it was, and fainter */
@@ -1209,7 +1209,7 @@ article:hover .raea-thumb img {
     padding: 6px 6px 6px 16px;
     border-bottom: 1px solid var(--line);
     background: color-mix(in oklab, var(--fill) 45%, var(--raised));
-    > .raea-icon {
+    > .renderfarm-icon {
       color: var(--soft);
     }
     > b {
@@ -1271,14 +1271,14 @@ article:hover .raea-thumb img {
   box-shadow: var(--rise);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
-  .raea-icon {
+  .renderfarm-icon {
     color: var(--soft);
     transition: scale var(--slow);
   }
-  &:hover .raea-icon {
+  &:hover .renderfarm-icon {
     scale: 1.15;
   }
-  &[aria-pressed="true"] .raea-icon {
+  &[aria-pressed="true"] .renderfarm-icon {
     fill: var(--soon);
     color: var(--soon);
   }
@@ -1384,10 +1384,10 @@ article:hover .raea-thumb img {
         border-radius: var(--round);
         background: var(--raised);
         box-shadow: var(--rise);
-        .raea-icon {
+        .renderfarm-icon {
           width: 11px;
         }
-        &.yes .raea-icon {
+        &.yes .renderfarm-icon {
           fill: var(--soon);
           color: var(--soon);
         }
@@ -1634,7 +1634,7 @@ article:hover .raea-thumb img {
     height: 44px;
     padding: 0 16px;
     border-radius: var(--mid);
-    .raea-icon {
+    .renderfarm-icon {
       color: var(--soft);
     }
     input {
@@ -1809,7 +1809,7 @@ article:hover .raea-thumb img {
   margin: 12px;
   padding: 16px;
 }
-/* what raea needs to know: a question at a time, with answers to tap */
+/* what renderfarm needs to know: a question at a time, with answers to tap */
 .questions {
   > header {
     color: var(--soft);
@@ -1821,7 +1821,7 @@ article:hover .raea-thumb img {
   legend {
     margin-bottom: 8px;
   }
-  .raea-logo {
+  .renderfarm-logo {
     --size: 20px;
   }
   > footer {
@@ -1866,9 +1866,9 @@ article:hover .raea-thumb img {
     color: var(--soft);
     .crew {
       display: flex;
-      .raea-logo {
+      .renderfarm-logo {
         box-shadow: 0 0 0 2px var(--card);
-        + .raea-logo {
+        + .renderfarm-logo {
           margin-left: -6px;
         }
       }
@@ -1885,11 +1885,11 @@ article:hover .raea-thumb img {
       color: var(--soft);
       cursor: pointer;
       list-style: none;
-      .raea-icon {
+      .renderfarm-icon {
         transition: rotate var(--quick);
       }
     }
-    &[open] summary .raea-icon {
+    &[open] summary .renderfarm-icon {
       rotate: 180deg;
     }
   }
@@ -1917,7 +1917,7 @@ article:hover .raea-thumb img {
       border-radius: var(--round);
       background: var(--fill);
       color: var(--soft);
-      .raea-icon {
+      .renderfarm-icon {
         width: 12px;
       }
     }
@@ -1994,7 +1994,7 @@ article:hover .raea-thumb img {
     > img {
       border-radius: inherit;
     }
-    > .raea-logo {
+    > .renderfarm-logo {
       --size: 28px;
       position: absolute;
       top: -8px;
@@ -2008,16 +2008,16 @@ article:hover .raea-thumb img {
   .lit {
     fill: color-mix(in oklab, var(--hue) 55%, #fff);
   }
-  .raea-story > & > span {
+  .renderfarm-story > & > span {
     grid-template-columns: repeat(6, 64px);
     gap: 8px;
     translate: -50% -58%;
   }
   /* a page has what it's about across the top of it */
-  .raea-story[data-reads] > & {
+  .renderfarm-story[data-reads] > & {
     bottom: 52%;
   }
-  .raea-story > & .raea-logo {
+  .renderfarm-story > & .renderfarm-logo {
     --size: 20px;
   }
   /* small, it's one post */
@@ -2042,7 +2042,7 @@ article:hover .raea-thumb img {
 .doing {
   flex-wrap: wrap;
   gap: 12px;
-  .raea-face {
+  .renderfarm-face {
     --size: 36px;
   }
   > div {
@@ -2118,7 +2118,7 @@ article:hover .raea-thumb img {
       width: 100%;
       object-position: 50% 50%;
     }
-    .raea-icon {
+    .renderfarm-icon {
       width: 32px;
       height: 32px;
     }
@@ -2258,7 +2258,7 @@ article:hover .raea-thumb img {
   gap: 32px;
 }
 /* an empty place: the cat's asleep until there's something to do */
-.raea-empty .raea-face {
+.renderfarm-empty .renderfarm-face {
   --size: 40px;
   filter: grayscale(1);
   opacity: 0.6;
@@ -2316,13 +2316,13 @@ article:hover .raea-thumb img {
       color: var(--soft);
     }
   }
-  .raea-row {
+  .renderfarm-row {
     min-height: 72px;
     margin: 0 8px;
     padding: 8px;
     border-radius: var(--mid);
     > div > small {
-      .raea-tag {
+      .renderfarm-tag {
         flex: none;
       }
     }
@@ -2334,7 +2334,7 @@ article:hover .raea-thumb img {
       font-weight: 400;
     }
   }
-  .raea-face {
+  .renderfarm-face {
     --size: 28px;
   }
   @media (width < 1024px) {
@@ -2356,7 +2356,7 @@ article:hover .raea-thumb img {
   }
 }
 /* its days stay in view while what's under them goes by */
-.raea-timeline section > h2 {
+.renderfarm-timeline section > h2 {
   padding-bottom: 0;
 }
 
@@ -2391,7 +2391,7 @@ article:hover .raea-thumb img {
       var(--talk);
   }
   /* the pane it folds is on the right, so it's the other way round */
-  .turned > .raea-icon {
+  .turned > .renderfarm-icon {
     scale: -1 1;
   }
 }
@@ -2449,12 +2449,12 @@ section.watch {
   color: var(--soft);
   font: var(--note);
   text-decoration: none;
-  .raea-logo {
+  .renderfarm-logo {
     width: 20px;
     height: 20px;
   }
 }
-.raea-popover.posting .strip {
+.renderfarm-popover.posting .strip {
   display: flex;
   gap: 8px;
   overflow-x: auto;
@@ -2518,7 +2518,7 @@ section.watch {
   background: var(--main);
   color: var(--on-main);
 }
-.raea-player .picture {
+.renderfarm-player .picture {
   /* a film the page draws itself, over the video it stands in for */
   .drawn {
     position: absolute;
@@ -2637,7 +2637,7 @@ section.watch {
 }
 section.talk {
   gap: 12px;
-  .raea-segment {
+  .renderfarm-segment {
     flex: none;
   }
   ol {
@@ -2675,9 +2675,9 @@ footer.columns {
       background: color-mix(in oklab, var(--good-ink) 16%, var(--page));
       box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--good-ink) 40%, transparent);
       color: var(--good-ink);
-      .raea-icon path {
+      .renderfarm-icon path {
         stroke-dasharray: 24;
-        animation: raea-draw 0.4s var(--ease);
+        animation: renderfarm-draw 0.4s var(--ease);
       }
     }
   }
@@ -2688,7 +2688,7 @@ footer.columns {
     gap: 4px;
   }
   /* what several are about goes over the words, so there's a whole line to write on */
-  .raea-say:has(> .lots) {
+  .renderfarm-say:has(> .lots) {
     flex-wrap: wrap;
     padding: 4px;
     > .lots {
@@ -2715,7 +2715,7 @@ footer.columns {
   padding: 16px !important;
   > header {
     gap: 12px;
-    .raea-face {
+    .renderfarm-face {
       --size: 32px;
     }
   }
@@ -2737,7 +2737,7 @@ footer.columns {
 }
 
 /* a matrix's own room for what's around a square doesn't count */
-.sheet > .raea-matrix {
+.sheet > .renderfarm-matrix {
   height: calc(100% + 16px);
   margin: -8px;
 }
@@ -2753,7 +2753,7 @@ footer.columns {
   &.open {
     grid-template-columns: minmax(0, 1fr) clamp(280px, var(--own-close, 360px), 60%);
   }
-  .raea-matrix {
+  .renderfarm-matrix {
     flex: 1;
     min-height: 0;
   }
@@ -2833,13 +2833,13 @@ footer.columns {
       padding: 12px 0;
       background: var(--page);
     }
-    .raea-row {
+    .renderfarm-row {
       min-height: 40px;
     }
     .works {
       --wide: 96px;
       gap: 8px;
-      .raea-icon {
+      .renderfarm-icon {
         position: absolute;
         top: 8px;
         right: 8px;
@@ -2977,7 +2977,7 @@ footer.columns {
     border-radius: var(--large);
     border-top-left-radius: 0;
     background: var(--card);
-    > .raea-matrix {
+    > .renderfarm-matrix {
       padding: 16px;
       animation: arrive 0.4s var(--ease);
     }
@@ -2990,7 +2990,7 @@ footer.columns {
     padding: 4px 8px;
     transition: background-color var(--quick);
   }
-  .who .raea-logo + .raea-logo {
+  .who .renderfarm-logo + .renderfarm-logo {
     margin-left: -12px;
     box-shadow: 0 0 0 2px var(--card);
   }
@@ -3101,7 +3101,7 @@ footer.columns {
 .bar h2 {
   margin-left: -8px;
 }
-.page:has(> .raea-cards) {
+.page:has(> .renderfarm-cards) {
   max-width: none;
   gap: 24px;
 }
@@ -3109,7 +3109,7 @@ footer.columns {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 12px;
-  .raea-row {
+  .renderfarm-row {
     padding: 0 16px;
     overflow: hidden;
   }
@@ -3131,7 +3131,7 @@ footer.columns {
     padding: 2px var(--edge);
     overflow-x: auto;
   }
-  .raea-section {
+  .renderfarm-section {
     margin-top: 16px;
     > [data-kind="ghost"] {
       align-self: start;
@@ -3156,7 +3156,7 @@ footer.columns {
       translate: 0 -2px;
     }
   }
-  .raea-logo {
+  .renderfarm-logo {
     --size: 40px;
     margin-bottom: 8px;
   }
@@ -3166,7 +3166,7 @@ footer.columns {
   }
 }
 /* the words of a page, as a page */
-.raea-card .sheet {
+.renderfarm-card .sheet {
   align-self: end;
   width: calc(100% - 48px);
   height: 128px;
@@ -3198,10 +3198,10 @@ footer.columns {
     mask: linear-gradient(
       90deg,
       transparent,
-      #000 var(--raea-from) calc(100% - var(--raea-to)),
+      #000 var(--renderfarm-from) calc(100% - var(--renderfarm-to)),
       transparent
     );
-    animation: raea-ends linear both;
+    animation: renderfarm-ends linear both;
     animation-timeline: scroll(self inline);
   }
 }
@@ -3243,7 +3243,7 @@ footer.columns {
   gap: 48px;
   > header {
     gap: 24px;
-    .raea-picture {
+    .renderfarm-picture {
       --size: 88px;
     }
     > div {
@@ -3283,7 +3283,7 @@ footer.columns {
     width: 0;
     opacity: 0;
   }
-  .raea-icon {
+  .renderfarm-icon {
     width: 12px;
   }
 }
@@ -3328,7 +3328,7 @@ footer.columns {
 .named {
   flex: 1;
   gap: 12px;
-  .raea-picture {
+  .renderfarm-picture {
     --size: 40px;
   }
 }
@@ -3337,14 +3337,14 @@ footer.columns {
 .tiled {
   max-width: 1040px;
   gap: 24px;
-  > .raea-section {
+  > .renderfarm-section {
     margin-top: 8px;
   }
 }
 /* the workspace itself */
 .whole {
   gap: 16px;
-  .raea-picture {
+  .renderfarm-picture {
     --size: 64px;
   }
   .name {
@@ -3365,7 +3365,7 @@ footer.columns {
   }
 }
 .people > *,
-.raea-stats .raea-stat {
+.renderfarm-stats .renderfarm-stat {
   transition:
     translate var(--slow),
     box-shadow var(--slow);
@@ -3376,7 +3376,7 @@ footer.columns {
 }
 .tiles {
   gap: 16px;
-  > .raea-card {
+  > .renderfarm-card {
     flex: 1 1 300px;
     &.wide {
       flex: 1.5 1 440px;
@@ -3391,7 +3391,7 @@ footer.columns {
   overflow: hidden;
   background: var(--raised);
   transition: translate var(--slow);
-  .raea-logo {
+  .renderfarm-logo {
     --size: 56px;
     background: none;
     &::after {
@@ -3401,19 +3401,19 @@ footer.columns {
   &.off {
     background: none;
     box-shadow: inset 0 0 0 1px var(--line);
-    .raea-glow {
+    .renderfarm-glow {
       display: none;
     }
-    .raea-logo {
+    .renderfarm-logo {
       opacity: 0.4;
       filter: grayscale(1);
     }
   }
-  .raea-card:hover &:not(.off) {
+  .renderfarm-card:hover &:not(.off) {
     translate: 0 -4px;
   }
 }
-.tiles .art > .raea-face {
+.tiles .art > .renderfarm-face {
   --size: 88px;
   z-index: 1;
   box-shadow: 0 0 0 4px var(--card);
@@ -3427,23 +3427,23 @@ footer.columns {
     height: 100%;
   }
 }
-.raea-cards.kinds {
+.renderfarm-cards.kinds {
   grid-template-columns: repeat(auto-fit, minmax(256px, 1fr));
-  .raea-card:hover .raea-logo {
+  .renderfarm-card:hover .renderfarm-logo {
     translate: 0 -4px;
   }
 }
 /* everyone, close together, and a little apart when they're looked at */
 .crowd .art {
   gap: 0;
-  > .raea-face {
+  > .renderfarm-face {
     --size: 72px;
     transition: margin var(--slow);
-    + .raea-face {
+    + .renderfarm-face {
       margin-left: -16px;
     }
   }
-  .raea-card:hover & > .raea-face + .raea-face {
+  .renderfarm-card:hover & > .renderfarm-face + .renderfarm-face {
     margin-left: -8px;
   }
 }
@@ -3456,12 +3456,12 @@ footer.columns {
   background: none;
   box-shadow: none;
   mask: linear-gradient(90deg, transparent, #000 24% 76%, transparent);
-  .raea-logo {
+  .renderfarm-logo {
     --size: 48px;
     background: var(--raised);
     transition: translate var(--slow);
   }
-  .raea-card:hover & .raea-logo {
+  .renderfarm-card:hover & .renderfarm-logo {
     translate: -8px 0;
     &:nth-child(n + 9) {
       translate: 8px 0;
@@ -3469,14 +3469,14 @@ footer.columns {
   }
 }
 /* a page only this workspace has, by the icon it names */
-.mine .plate .raea-icon {
+.mine .plate .renderfarm-icon {
   width: 40px;
   height: 40px;
   stroke-width: 1.5;
 }
 /* on a phone a choice goes under what it's about, where there's no room beside it */
 @media (max-width: 600px) {
-  .raea-row.wide {
+  .renderfarm-row.wide {
     flex-wrap: wrap;
     > div {
       flex-basis: 100%;
@@ -3502,11 +3502,11 @@ footer.columns {
       var(--float);
     transition: translate var(--slow);
   }
-  .raea-logo {
+  .renderfarm-logo {
     --size: 40px;
     background: #fff;
   }
-  .raea-card:hover & > span {
+  .renderfarm-card:hover & > span {
     translate: 0 -8px;
   }
 }
@@ -3556,21 +3556,21 @@ footer.columns {
     height: 184px;
     overflow: hidden;
     border-radius: var(--mid);
-    .raea-logo {
+    .renderfarm-logo {
       --size: 88px;
       background: var(--raised);
       box-shadow: var(--float);
       transition: scale var(--slow);
     }
-    .raea-glow {
+    .renderfarm-glow {
       opacity: 0;
       transition: opacity 0.8s var(--ease);
     }
   }
-  .on .raea-glow {
+  .on .renderfarm-glow {
     opacity: 0.42;
   }
-  article:hover header .raea-logo {
+  article:hover header .renderfarm-logo {
     scale: 1.04;
   }
   .says {
@@ -3601,7 +3601,7 @@ footer.columns {
       font: var(--note);
       content: counter(step);
     }
-    .raea-say {
+    .renderfarm-say {
       flex: 1;
     }
   }
@@ -3623,18 +3623,18 @@ footer.columns {
     padding: 32px 16px 24px;
     overflow: hidden;
     text-align: center;
-    > :not(.raea-glow) {
+    > :not(.renderfarm-glow) {
       z-index: 1;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
     }
   }
-  .raea-glow {
+  .renderfarm-glow {
     inset: -40% -20% auto;
     height: 80%;
   }
-  .raea-face {
+  .renderfarm-face {
     --size: 96px;
     margin-bottom: 12px;
     box-shadow: 0 0 0 4px var(--card);
@@ -3648,15 +3648,15 @@ footer.columns {
   .add {
     background: none;
     box-shadow: inset 0 0 0 1px var(--line);
-    .raea-say {
+    .renderfarm-say {
       margin-top: 12px;
       overflow: visible;
     }
-    .raea-icon {
+    .renderfarm-icon {
       width: 24px;
       height: 24px;
     }
-    .raea-face {
+    .renderfarm-face {
       box-shadow: none;
     }
   }
@@ -3670,7 +3670,7 @@ footer.columns {
     gap: 12px;
     padding: 32px 24px 24px;
   }
-  .raea-picture {
+  .renderfarm-picture {
     --size: 112px;
     box-shadow: 0 0 0 4px var(--card);
   }
@@ -3681,11 +3681,11 @@ footer.columns {
 .settings {
   max-width: 688px;
   gap: 24px;
-  .raea-row {
+  .renderfarm-row {
     min-height: 64px;
   }
   > [data-kind="ghost"],
-  .raea-segment {
+  .renderfarm-segment {
     align-self: start;
   }
   .money input {
@@ -3694,7 +3694,7 @@ footer.columns {
 }
 .making .page {
   max-width: 688px;
-  .raea-field {
+  .renderfarm-field {
     gap: 12px;
   }
   textarea {
@@ -3745,7 +3745,7 @@ footer.columns {
       box-shadow: inset 0 0 0 1.5px var(--ink);
     }
   }
-  .raea-logo {
+  .renderfarm-logo {
     --size: 48px;
   }
   b {
@@ -3766,7 +3766,7 @@ footer.columns {
 
 /* ---- what floats ---- */
 /* sending work out, and bringing footage in */
-.raea-popover.share {
+.renderfarm-popover.share {
   width: 336px;
   &:popover-open {
     display: grid;
@@ -3777,7 +3777,7 @@ footer.columns {
     justify-content: space-between;
     min-height: 32px;
   }
-  > fieldset .raea-say {
+  > fieldset .renderfarm-say {
     width: 100%;
   }
 }
@@ -3798,14 +3798,14 @@ footer.columns {
 }
 .watching {
   width: 320px;
-  .raea-row {
+  .renderfarm-row {
     min-height: 40px;
   }
   > :is([data-kind="solid"], p) {
     width: 100%;
     margin-top: 8px;
   }
-  > .raea-section {
+  > .renderfarm-section {
     margin: 16px 0 8px;
   }
 }
@@ -3880,11 +3880,11 @@ footer.columns {
   input:not([type]) {
     margin-bottom: 4px;
   }
-  .raea-row {
+  .renderfarm-row {
     min-height: 48px;
     padding: 4px 12px;
     border-radius: var(--mid);
-    .raea-logo {
+    .renderfarm-logo {
       --size: 28px;
     }
   }
@@ -3935,7 +3935,7 @@ footer.columns {
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
   }
-  > header:not(.raea-top) {
+  > header:not(.renderfarm-top) {
     display: block;
     margin-top: auto;
     padding: 24px var(--edge) 32px;
@@ -3954,7 +3954,7 @@ footer.columns {
     animation: arrive 0.4s var(--ease);
   }
   /* it reads as a page until somebody writes on it */
-  article :is(input:not([type]), textarea):not(.raea-popover *) {
+  article :is(input:not([type]), textarea):not(.renderfarm-popover *) {
     display: block;
     width: calc(100% + 24px);
     min-height: 0;
@@ -3981,7 +3981,7 @@ footer.columns {
   .page [data-kind="ghost"] {
     margin-left: -12px;
   }
-  .raea-chip {
+  .renderfarm-chip {
     max-width: 100%;
     > span {
       overflow: hidden;
@@ -4016,26 +4016,26 @@ footer.columns {
       flex-direction: column;
       gap: 32px;
     }
-    .raea-say {
+    .renderfarm-say {
       width: 100%;
     }
     .orb {
       --size: 112px;
-      .raea-icon {
+      .renderfarm-icon {
         width: 24px;
         height: 24px;
       }
     }
   }
-  .page .raea-popover {
+  .page .renderfarm-popover {
     width: 336px;
   }
-  .raea-row > div > small {
+  .renderfarm-row > div > small {
     @media (width < 640px) {
       -webkit-line-clamp: 1;
     }
   }
-  .raea-say {
+  .renderfarm-say {
     flex: 1;
     background: var(--raised);
     box-shadow: var(--float);
@@ -4090,11 +4090,11 @@ footer.columns {
       0 8px 24px -8px var(--shade);
     scale: calc(1 + var(--level) * 0.12);
   }
-  .raea-icon {
+  .renderfarm-icon {
     z-index: 1;
     transition: opacity var(--quick);
   }
-  &:is(.listening, .speaking, .thinking) .raea-icon {
+  &:is(.listening, .speaking, .thinking) .renderfarm-icon {
     opacity: 0;
   }
   &.listening::before {
@@ -4129,10 +4129,10 @@ footer.columns {
   .project {
     overflow-y: auto;
     container-type: inline-size;
-    .raea-divider {
+    .renderfarm-divider {
       display: none;
     }
-    > .raea-top {
+    > .renderfarm-top {
       position: sticky;
       top: 0;
       z-index: 3;
@@ -4172,7 +4172,7 @@ footer.columns {
     .sheet {
       order: 3;
     }
-    .raea-matrix {
+    .renderfarm-matrix {
       height: auto;
     }
     > footer.columns {
@@ -4188,14 +4188,14 @@ footer.columns {
       .sheet {
         order: 0;
       }
-      .sheet:not(:has(.raea-segment)) {
+      .sheet:not(:has(.renderfarm-segment)) {
         display: none;
       }
     }
   }
 }
 @media (width < 1024px) {
-  .learning .raea-divider {
+  .learning .renderfarm-divider {
     display: none;
   }
   .learning.open {
@@ -4243,14 +4243,14 @@ footer.columns {
     [data-kind="quiet"] {
       display: none;
     }
-    .raea-dot {
+    .renderfarm-dot {
       position: absolute;
       margin: 0;
       box-shadow: 0 0 0 2px var(--frame);
     }
   }
   /* what it's called on one line, and what can be done with it on the next */
-  .project:not(.bare) > .raea-top {
+  .project:not(.bare) > .renderfarm-top {
     flex-wrap: wrap;
     height: auto;
     padding-block: 12px 8px;
@@ -4258,11 +4258,11 @@ footer.columns {
       flex: 1 0 100%;
     }
   }
-  .project > .raea-top {
+  .project > .renderfarm-top {
     .versions {
       white-space: nowrap;
     }
-    .raea-logo,
+    .renderfarm-logo,
     .due span {
       display: none;
     }
@@ -4272,7 +4272,7 @@ footer.columns {
     }
   }
   /* two tags say enough where there's no room for more */
-  .desk .raea-row small:has(.raea-tag + .raea-tag) {
+  .desk .renderfarm-row small:has(.renderfarm-tag + .renderfarm-tag) {
     gap: 4px;
     > span:last-child {
       display: none;
@@ -4281,7 +4281,7 @@ footer.columns {
   .about > header {
     align-items: start;
     gap: 16px;
-    .raea-picture {
+    .renderfarm-picture {
       --size: 64px;
     }
   }
@@ -4351,7 +4351,7 @@ dialog.phone {
   }
 }
 
-/* an application is a page of its own, under raea's top */
+/* an application is a page of its own, under renderfarm's top */
 .screen {
   display: flex;
   flex-direction: column;
@@ -4387,21 +4387,21 @@ iframe.small {
       margin-top: 2px;
       color: var(--soft);
     }
-    .raea-logo {
+    .renderfarm-logo {
       --size: 36px;
     }
     > button {
       flex: none;
     }
   }
-  .raea-card {
+  .renderfarm-card {
     max-width: 480px;
   }
   .place .art {
     display: grid;
     place-items: center;
     overflow: hidden;
-    > .raea-logo {
+    > .renderfarm-logo {
       --size: 72px;
       box-shadow: var(--rise);
     }
@@ -4426,25 +4426,25 @@ iframe.small {
       background: none;
       box-shadow: none;
     }
-    .raea-face {
+    .renderfarm-face {
       --size: 48px;
       color: var(--ink);
     }
   }
-  .raea-row > .raea-face {
+  .renderfarm-row > .renderfarm-face {
     --size: 36px;
   }
   .invite {
     gap: 16px;
     min-height: var(--row-size);
     padding: 8px 16px;
-    .raea-face {
+    .renderfarm-face {
       --size: 36px;
     }
-    .raea-say {
+    .renderfarm-say {
       flex: 1;
     }
-    .raea-face {
+    .renderfarm-face {
       background: none;
       box-shadow: inset 0 0 0 1px var(--line);
     }
@@ -4452,7 +4452,7 @@ iframe.small {
   .may {
     flex: none;
     width: 148px;
-    .raea-icon:last-child {
+    .renderfarm-icon:last-child {
       margin-left: auto;
       color: var(--soft);
     }
@@ -4464,7 +4464,7 @@ iframe.small {
     overflow: hidden;
     padding: 0;
     cursor: pointer;
-    .raea-tag {
+    .renderfarm-tag {
       position: absolute;
       right: 12px;
       bottom: 12px;
@@ -4478,10 +4478,10 @@ iframe.small {
 .crowded {
   display: flex;
   align-items: center;
-  .raea-face {
+  .renderfarm-face {
     --size: 28px;
     box-shadow: 0 0 0 2px var(--card);
-    + .raea-face {
+    + .renderfarm-face {
       margin-left: -8px;
     }
   }
@@ -4500,9 +4500,9 @@ iframe.small {
   .admin .may {
     width: 136px;
   }
-  .admin .raea-section > .raea-segment {
+  .admin .renderfarm-section > .renderfarm-segment {
     width: 100%;
-    .raea-icon {
+    .renderfarm-icon {
       display: none;
     }
   }

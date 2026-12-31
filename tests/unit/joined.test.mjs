@@ -8,7 +8,7 @@ import { APPLE, encoder, ffmpeg } from "../../sdk/ffmpeg.ts";
 import { joined } from "../../sdk/pieces.ts";
 import { clear } from "./clear.mjs";
 
-const dir = mkdtempSync(join(tmpdir(), "raea-test-"));
+const dir = mkdtempSync(join(tmpdir(), "renderfarm-test-"));
 after(() => clear(dir));
 const piece = async (name, how) => {
   const to = join(dir, name);

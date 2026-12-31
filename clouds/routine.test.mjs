@@ -44,7 +44,7 @@ try {
   }
   rmSync(reads);
 
-  // raea with the part in it, on this computer, and what's saved is there without starting again
+  // renderfarm with the part in it, on this computer, and what's saved is there without starting again
   cpSync(join(import.meta.dir, "example/convex"), join(dir, "convex"), { recursive: true });
   it = await dev(dir, 0);
   const own = new URL("api/own", it.url),
@@ -94,7 +94,7 @@ try {
   ]);
   assert.deepEqual(wrong, [
     1,
-    "settings, emulator: raea has no icon robot\nworkflow, ugc: there's no step film\n",
+    "settings, emulator: renderfarm has no icon robot\nworkflow, ugc: there's no step film\n",
   ]);
   assert.equal(fine[0], 0, fine[1]);
   assert.match(fine[1], /the live data fits/);

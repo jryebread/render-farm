@@ -1,4 +1,4 @@
-// The page as a browser gets it. It's made when raea serve starts and when a file of it changes, so there's no build to run.
+// The page as a browser gets it. It's made when renderfarm serve starts and when a file of it changes, so there's no build to run.
 import { statSync } from "node:fs";
 import { needs } from "../library/needs.ts";
 import { join } from "../sdk/path.ts";

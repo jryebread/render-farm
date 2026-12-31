@@ -1,18 +1,18 @@
 // Footage is cut by its words, on the command line, and this scene draws what's over it. It's type-checked, so it's always right.
 //
-// raea add clips/*.mp4      hears what's said and who says it. A transcript goes beside its clip first, as clip.words.json:
+// renderfarm add clips/*.mp4      hears what's said and who says it. A transcript goes beside its clip first, as clip.words.json:
 //                           [{ text, from, to }] in seconds
-// raea find                 gives every word a number, and they're what you cut by. raea find --seen gives what's in the picture, and
-//                           raea alike "someone laughing" --on footage finds a moment by what's meant
-// raea keep 212-240         puts words in the cut; raea remove 218 takes one out. A stretch is also s2:1.5-4 or a pick, p7
-// raea cut                  shows what there is so far, and raea why 0:14 why it's so: what a person decided stays
-// raea use fillers          tidies it once what's said is picked, then repeats, retakes and pauses. An ad is tighter than a talk:
-//                           raea use pauses --set longest=0.2 --set leave=0.08. A laugh or a bark in a pause stays
-// raea picture p2 --late 0.2            holds the shot before over the start of p2, for when raea check finds a flash of another shot
+// renderfarm find                 gives every word a number, and they're what you cut by. renderfarm find --seen gives what's in the picture, and
+//                           renderfarm alike "someone laughing" --on footage finds a moment by what's meant
+// renderfarm keep 212-240         puts words in the cut; renderfarm remove 218 takes one out. A stretch is also s2:1.5-4 or a pick, p7
+// renderfarm cut                  shows what there is so far, and renderfarm why 0:14 why it's so: what a person decided stays
+// renderfarm use fillers          tidies it once what's said is picked, then repeats, retakes and pauses. An ad is tighter than a talk:
+//                           renderfarm use pauses --set longest=0.2 --set leave=0.08. A laugh or a bark in a pause stays
+// renderfarm picture p2 --late 0.2            holds the shot before over the start of p2, for when renderfarm check finds a flash of another shot
 //                           there. Keep whole words: a pick that starts inside one is heard as a mistake
-// raea keep 12-40 --in opening=price    only in those videos. What has no --in is in all of them
+// renderfarm keep 12-40 --in opening=price    only in those videos. What has no --in is in all of them
 //
-// Tie things to words, never to a time: <During of="230-240">. They move with the edit, and raea check says when their words are cut.
+// Tie things to words, never to a time: <During of="230-240">. They move with the edit, and renderfarm check says when their words are cut.
 import {
   Captions,
   Cut,
@@ -28,15 +28,15 @@ import {
   useFactors,
   useFrame,
   useLoudness,
-} from "raea";
+} from "renderfarm";
 
 // It's as long as its <Cut>. One with no footage says so itself: film({ fps: 30, frames: 120, ... }) is four seconds.
-// <Cut> frames the footage on whoever is talking. To frame it another way, say so once or for each moment: on: "dog" is a thing raea find --seen
+// <Cut> frames the footage on whoever is talking. To frame it another way, say so once or for each moment: on: "dog" is a thing renderfarm find --seen
 // shows, and follow: true stays on it as it moves; position is what part of
 // a picture larger than the frame shows (0 is left or top, 1 right or bottom), and zoom, 1 or more, goes in on the face, or on
 // origin, two numbers from 0 to 1. Footage fills the frame, cropped where its shape differs. Leave it so and choose what's kept with
 // position: shrunk to show whole, it leaves empty bands and a small face. Words go over it, clear of the face.
-// It's asked with { pick (its number in `raea cut`: p4 is 4), source, seconds (of the source), jump (cuts so far in this pick) }
+// It's asked with { pick (its number in `renderfarm cut`: p4 is 4), source, seconds (of the source), jump (cuts so far in this pick) }
 const frame = (now: Now) => ({
   zoom: now.jump % 2 ? 1.12 : 1,
   ...(now.pick === 4 && { position: [0.3, 0.5] as [number, number] }),
@@ -96,10 +96,10 @@ const values = (now: Now) =>
 // 3D is Three.js in tags: <perspectiveCamera>, lights, <mesh><boxGeometry args={[1, 1, 1]} /><meshStandardMaterial /></mesh>, and
 // <model src={robot} play="walk" /> of an imported .glb. `rays: true` beside width follows its light instead: real reflections,
 // glass (<meshPhysicalMaterial transmission={1} ior={1.5} />), soft shadows and colour that spills. It's slower, so try one frame
-// first; `raea help 3d` has more. Footage on something in 3D and shaders on materials can't be in it. In a game too.
+// first; `renderfarm help 3d` has more. Footage on something in 3D and shaders on materials can't be in it. In a game too.
 
 // a song: const song = await beats(file), and <music src={file} start={song.start} />. Then song.at (every beat) and song.bars are in
-// seconds of the film, to move things by. `raea use beats --set song=song.mp3` ends every shot on one.
+// seconds of the film, to move things by. `renderfarm use beats --set song=song.mp3` ends every shot on one.
 
 // what the video being made is: { opening: "price", size: "1080x1080" }
 const Badge = () =>

@@ -6,9 +6,9 @@ icon: M6 4v16M6 7h.01M10 7h10M10 12h7M10 17h9M4.5 12h3M4.5 17h3
 ## Use it
 
 ```tsx react
-import { Face } from "@/components/raea/face";
-import { Thumb } from "@/components/raea/thumb";
-import { Timeline, TimelineEntry, TimelineLine } from "@/components/raea/timeline";
+import { Face } from "@/components/renderfarm/face";
+import { Thumb } from "@/components/renderfarm/thumb";
+import { Timeline, TimelineEntry, TimelineLine } from "@/components/renderfarm/timeline";
 
 <Timeline label="Activity" items={sittings}>
   {(x) => (
@@ -20,9 +20,9 @@ import { Timeline, TimelineEntry, TimelineLine } from "@/components/raea/timelin
 ```
 
 ```tsx solid
-import { Face } from "@/components/raea/face";
-import { Thumb } from "@/components/raea/thumb";
-import { Timeline, TimelineEntry, TimelineLine } from "@/components/raea/timeline";
+import { Face } from "@/components/renderfarm/face";
+import { Thumb } from "@/components/renderfarm/thumb";
+import { Timeline, TimelineEntry, TimelineLine } from "@/components/renderfarm/timeline";
 
 <Timeline label="Activity" items={sittings}>
   {(x) => (

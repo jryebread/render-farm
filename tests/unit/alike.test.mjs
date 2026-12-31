@@ -60,7 +60,7 @@ test("the index says the same as reading them all, and is only ever the workspac
     line = (id, ...v) => `${id},${Buffer.from(Int8Array.from(v).buffer).toString("base64")}\n`,
     kept = new Map(),
     asked = [],
-    back = lend({ TURBOPUFFER_API_KEY: undefined, RAEA_OUTSIDE: undefined }),
+    back = lend({ TURBOPUFFER_API_KEY: undefined, RENDERFARM_OUTSIDE: undefined }),
     others = Bun.serve({
       port: 0,
       async fetch(req) {
@@ -87,14 +87,16 @@ test("the index says the same as reading them all, and is only ever the workspac
     const read = await like("a", [here]);
     expect(read).toEqual(["b", "c", "d"]);
     Object.assign(process.env, {
-      RAEA_OUTSIDE: `${others.url}`.replace(/\/$/, ""),
+      RENDERFARM_OUTSIDE: `${others.url}`.replace(/\/$/, ""),
       TURBOPUFFER_API_KEY: "test",
     });
     for (const d of [here, there, here]) await keep(d);
     expect(kept.size).toBe(7);
     expect(await like("a", [here])).toEqual(read);
     expect(await like("a", [here], undefined, 2)).toEqual(["b", "c"]);
-    expect(new Set(asked)).toEqual(new Set(["/index/raea-mine", "/index/raea-mine/query"]));
+    expect(new Set(asked)).toEqual(
+      new Set(["/index/renderfarm-mine", "/index/renderfarm-mine/query"]),
+    );
     const door = gate("pond"),
       to = (path, method = "POST") =>
         door(
@@ -103,7 +105,12 @@ test("the index says the same as reading them all, and is only ever the workspac
             ...(method === "POST" && { body: "{}" }),
           }),
         );
-    for (const path of ["raea-field/query", "../raea-field", "query/../raea-field", ""])
+    for (const path of [
+      "renderfarm-field/query",
+      "../renderfarm-field",
+      "query/../renderfarm-field",
+      "",
+    ])
       expect((await to(path)).status).toBe(404);
     expect((await to("query", "GET")).status).toBe(404);
   } finally {
@@ -134,7 +141,7 @@ test("footage is found by what's said and seen every ten seconds, and nothing is
     },
   });
   const back = lend({
-    RAEA_OUTSIDE: `${brain.url}`.replace(/\/$/, ""),
+    RENDERFARM_OUTSIDE: `${brain.url}`.replace(/\/$/, ""),
     OPENROUTER_API_KEY: "test",
     TURBOPUFFER_API_KEY: undefined,
   });

@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "raea",
+      "name": "renderfarm",
       "dependencies": {
         "@dimforge/rapier3d-deterministic-compat": "0.21.0",
         "@kmamal/gpu": "1.0.0-12",

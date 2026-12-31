@@ -29,7 +29,7 @@ export const Divider = (p: DividerProps) => {
     // biome-ignore lint/a11y: a separator that moves is one to focus on
     <div
       {...omit(p, "label", "sizes", "least", "onChange", "onReset")}
-      class={["raea raea-divider", p.class]}
+      class={["renderfarm renderfarm-divider", p.class]}
       role="separator"
       aria-orientation="vertical"
       aria-label={p.label}

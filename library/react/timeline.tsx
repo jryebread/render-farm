@@ -40,7 +40,7 @@ export function Timeline<T extends { id: string; day: string }>({
       role="feed"
       {...rest}
       aria-label={label}
-      className={cx("raea raea-timeline", className)}
+      className={cx("renderfarm renderfarm-timeline", className)}
     >
       {!items.length && (
         <>

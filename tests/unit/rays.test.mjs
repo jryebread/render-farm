@@ -12,7 +12,7 @@ import { ffmpegNow } from "../../sdk/ffmpeg.ts";
 import { tree } from "../../sdk/rays/pack.ts";
 import { clear } from "./clear.mjs";
 
-const dir = mkdtempSync(join(tmpdir(), "raea-test-")),
+const dir = mkdtempSync(join(tmpdir(), "renderfarm-test-")),
   here = (n) => fileURLToPath(new URL(n, import.meta.url)),
   W = 320;
 copyFileSync(here("films/light.tsx"), join(dir, "light.tsx"));
@@ -39,10 +39,10 @@ const apart = (a, b) =>
 
 test("light goes where it would, among the film's own pages", () => {
   const plain = draw("plain"),
-    any = draw("any", { RAYS: "24", RAEA_RAYS: "any" });
+    any = draw("any", { RAYS: "24", RENDERFARM_RAYS: "any" });
   assert.match(any.said, /followed by WebGPU/);
   assert.doesNotMatch(any.said, /rror/);
-  const again = draw("again", { RAYS: "24", RAEA_RAYS: "any" });
+  const again = draw("again", { RAYS: "24", RENDERFARM_RAYS: "any" });
   assert.equal(apart(any, again), 0, "and the same each time it's made");
   assert.deepEqual(any.at(20, 10), [0, 255, 0], "a page over it");
   assert.deepEqual(any.at(160, 20), [0, 0, 255], "and one behind it");
@@ -76,7 +76,7 @@ test("light goes where it would, among the film's own pages", () => {
   assert.ok(apart(own, any) < 2, `the same picture both ways: ${apart(own, any)}`);
 });
 test("a film's light is clean, though few ways are tried", () => {
-  const few = draw("few", { RAYS: "4", RAEA_RAYS: "any" }),
+  const few = draw("few", { RAYS: "4", RENDERFARM_RAYS: "any" }),
     lamp = [163, 164, 165, 166, 167].flatMap((x) => [77, 78, 79, 80].map((y) => few.at(x, y)));
   assert.ok(
     lamp.some((c) => Math.min(...c) > 200),

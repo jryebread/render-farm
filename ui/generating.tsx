@@ -44,7 +44,7 @@ const NAMES: Record<Known["id"], string> = {
     openrouter: "OpenRouter",
     mine: "An address of your own",
   },
-  /** Behind a sign-in, an address is only raea's to add: its server is what asks it. */
+  /** Behind a sign-in, an address is only renderfarm's to add: its server is what asks it. */
   far = () => !here().email || here().screens.runs;
 
 export function Generating() {
@@ -62,12 +62,14 @@ export function Generating() {
             <For
               each={makers()}
               keyed={(m) => m.id}
-              fallback={<None>Nobody yet. Add an account and raea can make things with it.</None>}
+              fallback={
+                <None>Nobody yet. Add an account and renderfarm can make things with it.</None>
+              }
             >
               {(m) => (
                 <Row
                   title={m().name}
-                  note={m().yours ? (m().at ?? "Your own account") : "On raea’s account"}
+                  note={m().yours ? (m().at ?? "Your own account") : "On renderfarm’s account"}
                 >
                   <Show when={m().yours}>
                     <IconButton

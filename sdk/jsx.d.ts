@@ -1,4 +1,4 @@
-// What a tag takes: a page element's style and attributes, a Three.js class's own properties, or one of raea's three.
+// What a tag takes: a page element's style and attributes, a Three.js class's own properties, or one of renderfarm's three.
 import type * as THREE from "three/webgpu";
 import type { ModelProps } from "./model";
 import type { Shaded } from "./shader";

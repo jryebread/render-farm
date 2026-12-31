@@ -48,7 +48,7 @@ export function Viewer<T extends { id: string }>(p: ViewerProps<T>) {
     <Dialog
       wide
       {...omit(p, "items", "value", "onChange", "media", "children", "foot", "aside")}
-      class={["raea-viewer", p.class]}
+      class={["renderfarm-viewer", p.class]}
       data-aside={aside() ? "" : undefined}
     >
       <div class="media">

@@ -21,7 +21,7 @@ export const withWays = (text: string, ways: Way[]) =>
     .filter(Boolean)
     .join("\n\n");
 
-export const person = (s: Step) => !["raea", "client", "send"].includes(s.by);
+export const person = (s: Step) => !["renderfarm", "client", "send"].includes(s.by);
 /** Who a step sends back to: whoever made it, or for the client, whoever on the team saw it last. */
 export function maker(steps: Step[], path: string[], step: Step) {
   const way = path
@@ -29,7 +29,7 @@ export function maker(steps: Step[], path: string[], step: Step) {
     .flatMap((n) => steps.find((s) => s.name === n) ?? []);
   return (
     (step.by === "client" ? way.findLast(person) : undefined) ??
-    way.findLast((s) => s.by === "raea")
+    way.findLast((s) => s.by === "renderfarm")
   );
 }
 /** The step a way goes to, for one product's path. "" is the end, and nothing is one that isn't on this path. */

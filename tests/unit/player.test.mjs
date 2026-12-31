@@ -1,4 +1,4 @@
-// What must stay true of raea in a browser: it draws what a render draws, keeps to its clock, takes a changed film where the
+// What must stay true of renderfarm in a browser: it draws what a render draws, keeps to its clock, takes a changed film where the
 // last one was, and gives a film's code nothing but the files it was bundled with.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -14,7 +14,7 @@ import { serve as app } from "../../sdk/serve.ts";
 import { clear, folder } from "./clear.mjs";
 
 const here = (n) => fileURLToPath(new URL(n, import.meta.url)),
-  dir = realpathSync(mkdtempSync(join(tmpdir(), "raea-player-test-"))),
+  dir = realpathSync(mkdtempSync(join(tmpdir(), "renderfarm-player-test-"))),
   at = (n) => join(dir, n),
   // in the test's own folder: a film can only be rendered to where it is
   shapes = at("shapes.tsx"),
@@ -86,14 +86,14 @@ before(() => {
   }
   writeFileSync(
     at("kinds.tsx"),
-    `import { film, Part } from "raea";
+    `import { film, Part } from "renderfarm";
 import small from "./small.mp4"; import turned from "./turned.mp4"; ${HEVC ? 'import deep from "./deep.mp4";' : ""}
 export default film({ width: 360, height: 640, frames: ${HEVC ? 30 : 20}, view: () => [small, turned${HEVC ? ", deep" : ""}].map((src, i) =>
   <Part from={i * 10} frames={10}><video src={src} style={{ width: 360, height: 640 }} /></Part>) });`,
   );
   writeFileSync(
     footage,
-    `import { film, Part, useFrame } from "raea";
+    `import { film, Part, useFrame } from "renderfarm";
 import clip from "./clip.mp4";
 export default film({ width: 360, height: 640, frames: 90, view: () => {
   const frame = useFrame();
@@ -127,7 +127,7 @@ test("a bundle is a film's own code, and says nothing of this computer", async (
   );
 });
 
-test("the engine is the same wherever raea was started", () => {
+test("the engine is the same wherever renderfarm was started", () => {
   const from = (cwd) =>
     `${execFileSync(process.execPath, ["-e", `const { engineFor } = await import(${JSON.stringify(here("../../sdk/player/build.ts"))}); console.log((await engineFor(true)).at, (await engineFor(false)).at)`], { cwd })}`;
   assert.equal(from(dir), from(here("..")));
@@ -149,7 +149,7 @@ describe("in Chrome", { skip: !CHROME && "there's no Chrome" }, () => {
       );
     try {
       await c.run(
-        `(async () => { while (!window.raea) await new Promise((go) => setTimeout(go, 20)); Object.assign(window, raea, { made: await raea.site() }); })()`,
+        `(async () => { while (!window.renderfarm) await new Promise((go) => setTimeout(go, 20)); Object.assign(window, renderfarm, { made: await renderfarm.site() }); })()`,
       );
       await use(c, picture);
     } finally {
@@ -217,12 +217,12 @@ describe("in Chrome", { skip: !CHROME && "there's no Chrome" }, () => {
       assert.match(refused, /a mistake/);
     }));
 
-  test("raea serve's page draws a project as it is now, and has it made elsewhere where it can't", async () => {
+  test("renderfarm serve's page draws a project as it is now, and has it made elsewhere where it can't", async () => {
     const { root, put } = folder("drawn"),
       says = (what, first = "") =>
         put(
           "oak/ad/video.tsx",
-          `import { film } from "raea"; ${first}
+          `import { film } from "renderfarm"; ${first}
 export default film({ width: 96, height: 160, frames: 300, view: () => <div style={{ width: 96, height: 160, background: "${what}" }} /> });`,
         );
     put("oak/space.md", "---\n---\n");

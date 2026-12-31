@@ -1,4 +1,4 @@
-// What a client's own programs ask, at /v1: the same as raea generate, with the same words. A program has a key of its own,
+// What a client's own programs ask, at /v1: the same as renderfarm generate, with the same words. A program has a key of its own,
 // which the door knows it by, and what it spends is in the workspace's spent.csv under its name. What's made is kept a week.
 import {
   existsSync,
@@ -80,7 +80,7 @@ export function programmed(root: string) {
   const at = join(root, ".made"),
     media = join(at, "media"),
     fileOf = (id: string) => join(at, `${id}.json`),
-    // those being waited for by this raea
+    // those being waited for by this renderfarm
     on = new Set<string>(),
     coming = new Map<string, Promise<Job>>();
   const read = (id: string, program: string): Job | undefined => {
@@ -113,13 +113,14 @@ export function programmed(root: string) {
       write({ ...j, status: "made", cost: bill.usd });
     } catch (e: any) {
       if (!(e instanceof Refused)) console.error(e);
-      const error = e instanceof Refused ? e.message : "raea went wrong: its own log says how";
+      const error =
+        e instanceof Refused ? e.message : "renderfarm went wrong: its own log says how";
       write({ ...j, status: "failed", cost: bill.usd, error });
     } finally {
       on.delete(j.id);
     }
   };
-  /** One as it is now. One that was being waited for when raea stopped is waited for again. */
+  /** One as it is now. One that was being waited for when renderfarm stopped is waited for again. */
   const now = (j: Job): Job => {
     if (j.status !== "making" || on.has(j.id)) return j;
     if (j.own.going) void carry(j, j.own.going);
@@ -127,7 +128,7 @@ export function programmed(root: string) {
       return write({
         ...j,
         status: "failed",
-        error: "raea was started again while it was made: ask for it again",
+        error: "renderfarm was started again while it was made: ask for it again",
       });
     return j;
   };

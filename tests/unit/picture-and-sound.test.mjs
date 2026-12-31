@@ -11,13 +11,13 @@ import { promisify } from "node:util";
 import { clear } from "./clear.mjs";
 
 const run = promisify(execFile),
-  dir = mkdtempSync(join(tmpdir(), "raea-test-")),
+  dir = mkdtempSync(join(tmpdir(), "renderfarm-test-")),
   at = (n) => join(dir, n),
   here = (n) => fileURLToPath(new URL(n, import.meta.url)),
   big = { maxBuffer: 1 << 29, encoding: "buffer", timeout: 100e3 };
 const ffmpeg = async (...a) =>
   (await run("ffmpeg", ["-nostdin", "-v", "error", "-y", ...a], big)).stdout;
-const raea = (args, env) =>
+const renderfarm = (args, env) =>
   run(process.execPath, [here("../../sdk/cli.mjs"), ...args], {
     env: { ...process.env, SDL_AUDIODRIVER: "dummy", MEDIA: dir, ...env },
     timeout: 110e3,
@@ -27,7 +27,7 @@ const heard = async (f) => {
   return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length));
 };
 const film = async (name) => {
-  await raea(["render", here("films/sounds.tsx"), at(`${name}.mp4`)], { CASE: name });
+  await renderfarm(["render", here("films/sounds.tsx"), at(`${name}.mp4`)], { CASE: name });
   return at(`${name}.mp4`);
 };
 /** How loud part of a sound is, or one pitch in it, in dB. */
@@ -145,7 +145,7 @@ function card(png) {
     bin,
   ]);
 }
-process.env.RAEA_HOME = dir; // its own turns, whatever else this computer is doing
+process.env.RENDERFARM_HOME = dir; // its own turns, whatever else this computer is doing
 after(() => clear(dir));
 
 test("sound lands on its sample and its picture", async () => {
@@ -222,10 +222,10 @@ test("a model wears its picture, the right way up and in its own colours", async
   writeFileSync(at("card.glb"), card(png));
   writeFileSync(
     at("model.tsx"),
-    `import { film } from "raea"; import card from "./card.glb";
+    `import { film } from "renderfarm"; import card from "./card.glb";
 export default film({ width: 320, height: 320, frames: 1, view: () => (<><perspectiveCamera position={[0, 0, 2]} args={[45]} /><model src={card} /></>) });`,
   );
-  await raea(["render", at("model.tsx"), at("model.png")]);
+  await renderfarm(["render", at("model.tsx"), at("model.png")]);
   const seen = await ffmpeg("-i", at("model.png"), "-f", "rawvideo", "-pix_fmt", "rgb24", "-");
   [
     [80, 80],
@@ -284,10 +284,10 @@ test("a shader works on the footage alone, on a model's skin or on everything, a
       Object.entries(scenes).map(async ([name, view]) => {
         writeFileSync(
           at(`${name}.tsx`),
-          `import { film, grade, lut, useFrame } from "raea"; import bars from "./bars.mp4"; import cube from "./not.cube"; const not = lut(cube);
+          `import { film, grade, lut, useFrame } from "renderfarm"; import bars from "./bars.mp4"; import cube from "./not.cube"; const not = lut(cube);
 export default film({ width: 320, height: 320, frames: 20, view: () => (<>${view}<div style={{ position: "absolute", left: 100, top: 100, width: 40, height: 40, background: "#c83264" }} /></>) });`,
         );
-        await raea(["render", at(`${name}.tsx`), at(`${name}.png`), "--at", "f10"]);
+        await renderfarm(["render", at(`${name}.tsx`), at(`${name}.png`), "--at", "f10"]);
         return [
           name,
           await ffmpeg("-i", at(`${name}.png`), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"),
@@ -332,7 +332,7 @@ export default film({ width: 320, height: 320, frames: 20, view: () => (<>${view
 });
 test("a film can be drawn from any frame of it, the ones before only run", async () => {
   await bars();
-  const { stdout } = await raea(["render", here("films/parts.tsx"), at("parts.mp4")]),
+  const { stdout } = await renderfarm(["render", here("films/parts.tsx"), at("parts.mp4")]),
     { whole, parts } = JSON.parse(stdout);
   assert.ok(new Set(whole).size > 95, `only ${new Set(whole).size} frames differ`);
   assert.equal(parts.length, 4);
@@ -343,8 +343,8 @@ test("a game played live is the video it exports", async () => {
   const game = here("films/crates.tsx"),
     input = ["--input", here("films/crates.played.json")];
   await Promise.all([
-    raea(["render", game, at("game.mp4"), ...input, "--prints", at("a.json")]),
-    raea(["play", game, ...input, "--prints", at("b.json")]),
+    renderfarm(["render", game, at("game.mp4"), ...input, "--prints", at("a.json")]),
+    renderfarm(["play", game, ...input, "--prints", at("b.json")]),
   ]);
   const [a, b] = ["a.json", "b.json"].map((n) => JSON.parse(readFileSync(at(n), "utf8")));
   assert.equal(new Set(a.frames).size, 420);

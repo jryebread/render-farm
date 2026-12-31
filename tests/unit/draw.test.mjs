@@ -13,8 +13,8 @@ import { ffmpegNow } from "../../sdk/ffmpeg.ts";
 import { guess, late, slow, took } from "../../sdk/slow.ts";
 
 const sdk = fileURLToPath(new URL("../../sdk/", import.meta.url)),
-  dir = mkdtempSync(join(tmpdir(), "raea-draw-")),
-  raea = (...args) => {
+  dir = mkdtempSync(join(tmpdir(), "renderfarm-draw-")),
+  renderfarm = (...args) => {
     const p = spawnSync(process.execPath, [join(sdk, "cli.mjs"), ...args], {
       cwd: dir,
       encoding: "utf8",
@@ -22,14 +22,14 @@ const sdk = fileURLToPath(new URL("../../sdk/", import.meta.url)),
     return { code: p.status, said: p.stdout + p.stderr };
   },
   ok = (...args) => {
-    const { code, said } = raea(...args);
+    const { code, said } = renderfarm(...args);
     assert.equal(code, 0, said);
     return said;
   },
   scene = (name, view, more = "") =>
     writeFileSync(
       join(dir, name),
-      `import { film, useFrame } from "raea"; import { For } from "solid-js";
+      `import { film, useFrame } from "renderfarm"; import { For } from "solid-js";
       function View() { const f = useFrame(); return <>${view}</>; }
       export default film({ width: 80, height: 60, fps: 10, frames: 20, ${more} view: View });`,
     ),
@@ -97,14 +97,14 @@ test("a camera goes on looking at its place as it moves", () => {
 
 test("a check says in a line what stopped a scene, and whose file it's in", () => {
   scene("page.tsx", "<div>{document.title}</div>");
-  const { code, said } = raea("check", "page.tsx");
+  const { code, said } = renderfarm("check", "page.tsx");
   assert.equal(code, 1);
   assert.match(said, /broken .*page\.tsx.*document is not defined/);
   assert.doesNotMatch(said, /film\.mjs/);
   // footage in an element was left out, and nothing said so
   scene("inside.tsx", `<div><video src="a.mp4" /></div>`);
   assert.match(
-    raea("check", "inside.tsx").said,
+    renderfarm("check", "inside.tsx").said,
     /broken .*inside\.tsx.*footage is in a <div>.*<><Cut \/><div>/,
   );
 });
@@ -113,12 +113,12 @@ test("words are looked at all through a film, and not only as it comes on", () =
   const words = (name, inside) => {
     writeFileSync(
       join(dir, name),
-      `import { film, useFrame } from "raea";
+      `import { film, useFrame } from "renderfarm";
 const at = (left, top, size = 60) => ({ position: "absolute", left, top, "font-size": size + "px" });
 const View = () => { const f = useFrame(); return <div style={{ position: "absolute", inset: 0 }}>${inside}</div>; };
 export default film({ width: 1080, height: 1080, fps: 30, frames: 150, view: View });`,
     );
-    return raea("check", name).said;
+    return renderfarm("check", name).said;
   };
   // each comes on two seconds in, in a page that's there from the start
   const late = (style, text) =>
@@ -151,7 +151,7 @@ export default film({ width: 1080, height: 1080, fps: 30, frames: 150, view: Vie
 test("several shapes that change size as they go are drawn at each size", () => {
   writeFileSync(
     join(dir, "grow.tsx"),
-    `import { film, useFrame, For } from "raea";
+    `import { film, useFrame, For } from "renderfarm";
 import * as THREE from "three/webgpu";
 const one = new THREE.MeshBasicMaterial({ color: "white" });
 const Bar = (p) => { const f = useFrame(); return <mesh material={one} position={[p.i * 2 - 2, 0, 0]}><boxGeometry args={[1, 1 + f() * p.i, 1]} /></mesh>; };
@@ -165,9 +165,9 @@ export default film({ width: 320, height: 180, fps: 30, frames: 5, view: () => <
       ...how,
       ..."-frames:v 1 -pix_fmt gray -f rawvideo -".split(" "),
     ]).filter((v) => v > 128).length;
-  assert.equal(raea("render", "grow.tsx", "grow.mp4").code, 0);
+  assert.equal(renderfarm("render", "grow.tsx", "grow.mp4").code, 0);
   for (const f of [0, 1, 2, 4]) {
-    raea("render", "grow.tsx", "one.png", "--at", `f${f}`);
+    renderfarm("render", "grow.tsx", "one.png", "--at", `f${f}`);
     const [a, b] = [white("grow.mp4", "-vf", `select=eq(n\\,${f})`), white("one.png")];
     assert.ok(b > 100 && Math.abs(a - b) < b * 0.04, `frame ${f}: ${a} beside ${b}`);
   }
@@ -191,7 +191,7 @@ test("words in a drawing are where it has them, over what's before them and unde
   svg(
     `<defs><mask id="m"><text>I</text></mask></defs><rect width="9" height="9" mask="url(#m)" />`,
   );
-  assert.match(raea("check", "label.tsx").said, /words can't be in a drawing's <mask>/);
+  assert.match(renderfarm("check", "label.tsx").said, /words can't be in a drawing's <mask>/);
 });
 
 test("a place is three numbers or Three.js's own, even one that's used again for every frame", () => {
@@ -228,10 +228,10 @@ test("a slow film says what all of it will take, once it's worth knowing", () =>
 });
 
 test("what films took on this computer puts the next guess right", () => {
-  const was = process.env.RAEA_HOME,
+  const was = process.env.RENDERFARM_HOME,
     a = { film: "/a.tsx", chip: "M5" },
     b = { film: "/b.tsx", chip: "M5" };
-  process.env.RAEA_HOME = join(dir, "home");
+  process.env.RENDERFARM_HOME = join(dir, "home");
   try {
     assert.equal(guess(a, 200), undefined);
     took(a, { alone: 200 });
@@ -244,8 +244,8 @@ test("what films took on this computer puts the next guess right", () => {
     assert.equal(guess({ ...a, rays: true }, 400), undefined, "followed light is another matter");
     assert.equal(guess({ ...a, chip: "UHD" }, 400), undefined);
   } finally {
-    if (was === undefined) delete process.env.RAEA_HOME;
-    else process.env.RAEA_HOME = was;
+    if (was === undefined) delete process.env.RENDERFARM_HOME;
+    else process.env.RENDERFARM_HOME = was;
   }
   const more = late(100);
   assert.equal(more(120, 6000), "");
@@ -257,7 +257,7 @@ test("music's notes can be written in any order", () => {
   const tune = (name, notes, kind = "new T.Synth()") =>
     writeFileSync(
       join(dir, name),
-      `import { film, For, music } from "raea";
+      `import { film, For, music } from "renderfarm";
 const tune = music(1, (T) => { const s = ${kind}.toDestination(); ${notes} });
 export default film({ width: 64, height: 64, fps: 30, frames: 30, view: () => <For each={[1]}>{() => <music src={tune} />}</For> });`,
     );
@@ -272,7 +272,7 @@ export default film({ width: 64, height: 64, fps: 30, frames: 30, view: () => <F
     });
   };
   assert.equal(sound("back"), sound("written"));
-  assert.match(raea("render", "both.tsx", "both.mp4").said, /one voice: new T\.PolySynth/);
+  assert.match(renderfarm("render", "both.tsx", "both.mp4").said, /one voice: new T\.PolySynth/);
 });
 
 test("a film is held to what the brief says has to be so", () => {
@@ -297,7 +297,7 @@ test("a film is held to what the brief says has to be so", () => {
     ["broken", "broken", "look", "look"],
   );
   writeFileSync(join(dir, "brief.md"), "## Has to be so\n- 3 seconds\n");
-  assert.match(raea("check", "shapes.tsx").said, /broken .*3 seconds.*it's 2 seconds/);
+  assert.match(renderfarm("check", "shapes.tsx").said, /broken .*3 seconds.*it's 2 seconds/);
 });
 
 test("every page of help is a scene that works", () => {
@@ -406,7 +406,7 @@ test("what Three.js people write is understood", () => {
   like(dot("zoom.png", 88 + 40, 30), [255, 255, 255]);
   like(dot("zoom.png", 88 + 55, 30), [255, 255, 255]);
   scene("wrong.tsx", `<mesh position={f() > 3 ? undefined : [0, 0, 0]} />`);
-  assert.match(raea("check", "wrong.tsx").said, /<Mesh> position is numbers, as \[0, 1, 0\]/);
+  assert.match(renderfarm("check", "wrong.tsx").said, /<Mesh> position is numbers, as \[0, 1, 0\]/);
 });
 
 test("what's meant is understood, or said in a few words", () => {
@@ -424,7 +424,7 @@ test("what's meant is understood, or said in a few words", () => {
   // a sound is wherever it's written, comes and goes, and draws nothing
   writeFileSync(
     join(dir, "heard.tsx"),
-    `import { film, music, useFrame } from "raea"; const tune = music(1, () => {});
+    `import { film, music, useFrame } from "renderfarm"; const tune = music(1, () => {});
     function Bars() { const f = useFrame(), bar = (c) => <div style={{ width: 20, height: 60, background: c }} />;
       return <div style={{ position: "absolute", inset: 0, display: "flex", gap: 10 }}>{f() > 2 && <music src={tune} />}
         <music src={tune} />{bar("#f00")}{f() > 2 && bar("#0f0")}{f() < 2 && <music src={tune} />}</div>; }
@@ -434,14 +434,14 @@ test("what's meant is understood, or said in a few words", () => {
   like(dot("heard.png", 5, 30), [255, 0, 0]);
   like(dot("heard.png", 35, 30), [0, 255, 0]);
   scene("inside.tsx", `<div><mesh /></div>`);
-  assert.match(raea("check", "inside.tsx").said, /<Mesh> is in a <div>: 3D goes beside/);
+  assert.match(renderfarm("check", "inside.tsx").said, /<Mesh> is in a <div>: 3D goes beside/);
   scene("called.tsx", `<div style={{ width: f }} />`);
   assert.match(
-    raea("render", "called.tsx", "x.png").said,
+    renderfarm("render", "called.tsx", "x.png").said,
     /<div>'s width is a function: call it\n?$/,
   );
   scene("words.tsx", `<svg viewBox="0 0 9 9"><text>Hi</text></svg>`);
-  assert.doesNotMatch(raea("render", "words.tsx", "x.png").said, /\n\s+at /);
+  assert.doesNotMatch(renderfarm("render", "words.tsx", "x.png").said, /\n\s+at /);
 });
 
 test("a shape is only left out when none of it can be seen", () => {

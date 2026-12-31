@@ -20,7 +20,7 @@ import { ffmpegNow } from "../../sdk/ffmpeg.ts";
 import { shelf } from "../../sdk/pieces.ts";
 import { clear } from "./clear.mjs";
 
-const dir = mkdtempSync(join(tmpdir(), "raea-test-")),
+const dir = mkdtempSync(join(tmpdir(), "renderfarm-test-")),
   here = (n) => fileURLToPath(new URL(n, import.meta.url)),
   render = (cwd, args, env) => {
     const { status, stdout, stderr } = spawnSync(
@@ -35,9 +35,9 @@ const dir = mkdtempSync(join(tmpdir(), "raea-test-")),
 after(() => clear(dir));
 
 test("one of several renders makes a piece, unless it has stopped", () => {
-  const was = process.env.RAEA_TOGETHER;
+  const was = process.env.RENDERFARM_TOGETHER;
   try {
-    process.env.RAEA_TOGETHER = "these";
+    process.env.RENDERFARM_TOGETHER = "these";
     const [a, b] = [shelf(join(dir, "shelf")), shelf(join(dir, "shelf"))];
     assert.ok(a.mine("x.mp4"));
     assert.ok(!b.mine("x.mp4"), "the other is at it");
@@ -53,8 +53,8 @@ test("one of several renders makes a piece, unless it has stopped", () => {
     symlinkSync(a.at("gone"), a.at("w.mp4.these"));
     a.tidy();
   } finally {
-    if (was === undefined) delete process.env.RAEA_TOGETHER;
-    else process.env.RAEA_TOGETHER = was;
+    if (was === undefined) delete process.env.RENDERFARM_TOGETHER;
+    else process.env.RENDERFARM_TOGETHER = was;
   }
 });
 
@@ -64,7 +64,7 @@ test("what several videos show is drawn once, though they're made side by side",
   writeFileSync(join(space, "factors/offer.csv"), "offer,color\na,#ff0000\nb,#00ff00\nc,#0000ff\n");
   writeFileSync(
     join(space, "s.tsx"),
-    `import { film, Part, useFactor } from "raea"; export default film({ width: 64, height: 64, fps: 30, frames: 180, view: () => { const o = useFactor("offer"); return <><Part from={0} frames={120}><div style={{ width: 64, height: 64, background: "#fff" }} /></Part><Part from={120} frames={60}><div style={{ width: 64, height: 64, background: o.color }} /></Part></>; } });`,
+    `import { film, Part, useFactor } from "renderfarm"; export default film({ width: 64, height: 64, fps: 30, frames: 180, view: () => { const o = useFactor("offer"); return <><Part from={0} frames={120}><div style={{ width: 64, height: 64, background: "#fff" }} /></Part><Part from={120} frames={60}><div style={{ width: 64, height: 64, background: o.color }} /></Part></>; } });`,
   );
   open(start(space), space).close();
   const said = render(space, ["s.tsx", "o.mp4", "--all"]);
@@ -148,7 +148,7 @@ test("a video's frames drawn on where they lie look as they do the other way", {
       ..."-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv".split(" "),
       join(dir, name),
     ]);
-  // with a Mac's own encoders, which is what the FFmpeg raea carries there has
+  // with a Mac's own encoders, which is what the FFmpeg renderfarm carries there has
   const [h264, hevc] =
     process.platform === "darwin"
       ? ["h264_videotoolbox -b:v 20M", "hevc_videotoolbox -b:v 10M"]

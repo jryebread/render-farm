@@ -1,4 +1,4 @@
-// raea in a browser: the same scene, stepped the same way, a little ahead of a clock that's the sound's own. It runs in a
+// renderfarm in a browser: the same scene, stepped the same way, a little ahead of a clock that's the sound's own. It runs in a
 // frame with no way out but files.ts, and does what the page around it asks: load, play, pause, seek.
 import type { Film } from "../index";
 import type { Event } from "../input";
@@ -143,7 +143,7 @@ async function take(bundle: Bundle) {
   };
   await bring(bundle.whole);
   lap("files");
-  (globalThis as any).raea = {
+  (globalThis as any).renderfarm = {
     ...bundle.told,
     project: bundle.project && {
       ...bundle.project,

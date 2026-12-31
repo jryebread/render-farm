@@ -17,7 +17,7 @@ export type Start = {
   text: string;
   product?: string;
   space: string;
-  /** whoever hears of it when raea has a question */
+  /** whoever hears of it when renderfarm has a question */
   by?: string;
   every?: string;
   /** whose clock that's by */
@@ -25,13 +25,13 @@ export type Start = {
   from?: string[];
   /** what's looked for in an app, in somebody's words */
   look?: string;
-  /** whether raea has worked out how to look for it */
+  /** whether renderfarm has worked out how to look for it */
   known?: boolean;
   link?: string;
   /** it's not in use */
   archived?: boolean;
 };
-/** How to look for something in an app, worked out once by an agent and then done by raea as often as it likes, for nothing:
+/** How to look for something in an app, worked out once by an agent and then done by renderfarm as often as it likes, for nothing:
  *  the app's own tool, what it's given, where the list is in what it answers, and which part of each thing is what. */
 export type Plan = {
   tool: string;
@@ -193,7 +193,7 @@ export async function found(root: string, s: Start): Promise<Found[]> {
       .reverse();
   }
   const file = planOf(root, s.name);
-  if (!existsSync(file)) throw new Refused("raea hasn't worked out how to look for that yet");
+  if (!existsSync(file)) throw new Refused("renderfarm hasn't worked out how to look for that yet");
   const plan: Plan = JSON.parse(readFileSync(file, "utf8")),
     of = (x: any, path: string) => path.split(".").reduce((o, k) => (k ? o?.[k] : o), x),
     say = (x: any, path?: string) => {
@@ -289,7 +289,7 @@ export function wrong(root: string, s: Start): string | undefined {
     return "What it starts isn’t offered any more.";
   if (s.from && !/^(clickup|slack)\b/.test(s.from[0]) && !s.known)
     return s.look
-      ? "raea hasn’t worked out how to look for that yet."
+      ? "renderfarm hasn’t worked out how to look for that yet."
       : "It isn’t said what to look for.";
   if (!s.every && !s.from && !s.link) return "It isn’t said what starts it.";
   try {

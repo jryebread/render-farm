@@ -32,7 +32,7 @@ import { clear, folder, forget } from "./clear.mjs";
 
 const { root } = folder("project"),
   cli = resolve(import.meta.dirname, "../../sdk/cli.mjs");
-process.env.RAEA_HOME = root; // its own turns, whatever else this computer is doing
+process.env.RENDERFARM_HOME = root; // its own turns, whatever else this computer is doing
 after(() => clear(root));
 const said = (list) => list.map(([text, from, to]) => ({ text, from, to })),
   words = (list) => JSON.stringify(said(list));
@@ -62,20 +62,20 @@ ffmpegNow([
 ]);
 writeFileSync(join(root, "clip.words.json"), words(SAID));
 // read once: looking through a clip takes a while
-const first = open(join(root, "raea.db"));
+const first = open(join(root, "renderfarm.db"));
 await first.add(clip);
 first.close();
 /** The clip and what's known of it, in another folder. */
 const copied = (dir) => {
   mkdirSync(dir);
-  for (const f of ["clip.mp4", "clip.words.json", "raea.db"])
+  for (const f of ["clip.mp4", "clip.words.json", "renderfarm.db"])
     cpSync(join(root, f), join(dir, f), { preserveTimestamps: true });
 };
 let n = 0;
 const fresh = async () => {
   const dir = join(root, `p${n++}`);
   copied(dir);
-  return { p: open(join(dir, "raea.db")), dir, db: join(dir, "raea.db") };
+  return { p: open(join(dir, "renderfarm.db")), dir, db: join(dir, "renderfarm.db") };
 };
 const me = { by: "person", who: "sam" },
   agent = { by: "agent", who: "agent" },
@@ -94,7 +94,7 @@ const again = async (p, name, options) => {
 const use = (name, options = {}) => [{ op: "use", name, options }],
   /** The edits of one kind that these words, or these seconds, come to. */
   edits = (p, op, ids) => p.ranges(ids).map(({ words: _, ...r }) => ({ op, ...r })),
-  raea = (dir, ...args) => {
+  renderfarm = (dir, ...args) => {
     const { exitCode, stdout, stderr } = Bun.spawnSync([process.execPath, cli, ...args], {
       cwd: dir,
       env: process.env,
@@ -105,7 +105,7 @@ const use = (name, options = {}) => [{ op: "use", name, options }],
   sure =
     (dir) =>
     (...args) => {
-      const { code, out } = raea(dir, ...args);
+      const { code, out } = renderfarm(dir, ...args);
       assert.equal(code, 0, `${args.join(" ")}: ${out}`);
       return out;
     },
@@ -113,14 +113,14 @@ const use = (name, options = {}) => [{ op: "use", name, options }],
     mkdirSync(join(dir, "automations"), { recursive: true });
     writeFileSync(
       join(dir, "automations", `${name}.ts`),
-      `import { automation, remark, remove } from "raea/automation";\nexport default automation(${how});`,
+      `import { automation, remark, remove } from "renderfarm/automation";\nexport default automation(${how});`,
     );
   },
-  /** A film's file: what it takes from raea, and what it is. */
+  /** A film's file: what it takes from renderfarm, and what it is. */
   scene = (dir, takes, is, file = "s.tsx") =>
     writeFileSync(
       join(dir, file),
-      `import { ${takes}, film } from "raea"; export default film({ ${is} });`,
+      `import { ${takes}, film } from "renderfarm"; export default film({ ${is} });`,
     ),
   /** A finished video's first picture, as its dots' colors. */
   dots = (file) =>
@@ -142,7 +142,7 @@ test("a shot every video shares can lose words, or go, in only some of them", as
   ok("remove", "p1", "--in", "opening=b");
   assert.equal(has({ opening: "b" })[0], 10);
   assert.equal(has({ opening: "a" })[0], 1, "it's still in the other");
-  assert.match(raea(dir, "remove", "p1", "--in", "opening=b").out, /changes nothing/);
+  assert.match(renderfarm(dir, "remove", "p1", "--in", "opening=b").out, /changes nothing/);
   // a shot for one size leaves the film its other sizes, when it's made and afterwards
   ok("keep", "7", "--in", "opening=a,size=64x64");
   scene(
@@ -276,13 +276,13 @@ test("damage is said, never guessed at", async () => {
     o = new DatabaseSync(other);
   o.exec("CREATE TABLE x (y)");
   o.close();
-  assert.throws(() => open(other), /isn't raea's/);
+  assert.throws(() => open(other), /isn't renderfarm's/);
   const newer = join(dir, "newer.db");
   copyFileSync(db, newer);
   const w = new DatabaseSync(newer);
   w.exec("PRAGMA user_version = 99");
   w.close();
-  assert.throws(() => open(newer), /newer raea/);
+  assert.throws(() => open(newer), /newer renderfarm/);
   const short = join(dir, "short.db");
   writeFileSync(short, readFileSync(db).subarray(0, 9000));
   assert.throws(() => {
@@ -665,7 +665,7 @@ test("a check can ask for who and what is seen, when the cut shows it", async ()
   };
   p.told(1, "blind", undefined, eyes([], seen));
   p.close();
-  const q = open(join(dir, "raea.db"));
+  const q = open(join(dir, "renderfarm.db"));
   await q.edit(me, () => [
     { op: "keep", source: 1, from: 5 * RATE, to: 9 * RATE },
     { op: "keep", source: 1, from: 0, to: 2 * RATE },
@@ -701,8 +701,8 @@ test("a check can ask for who and what is seen, when the cut shows it", async ()
     [{ level: "look", what: "a face is at the edge (edges)", at: 0 }],
   );
   q.close();
-  assert.match(raea(dir, "find", "dog", "--seen").out, /s1:4\.0-8\.0 +dog \(black\)/);
-  assert.match(raea(dir, "find", "cat").out, /nothing like "cat"/);
+  assert.match(renderfarm(dir, "find", "dog", "--seen").out, /s1:4\.0-8\.0 +dog \(black\)/);
+  assert.match(renderfarm(dir, "find", "cat").out, /nothing like "cat"/);
 });
 test("a cut through a sound is said", async () => {
   const { p } = await fresh();
@@ -761,7 +761,7 @@ test("the commands: every mistake is said in words, and changes nothing", async 
     [["keep", "s1:3-2"], /ends before/],
     [["keep", "s9:1-2"], /no source s9/],
     [["keep", "s1:1-99"], /runs past/],
-    [["keep"], /raea keep IDS/],
+    [["keep"], /renderfarm keep IDS/],
     [["keep", "hello"], /isn't words/],
     [["remove", "5"], /changes nothing/],
     [["remove", "p77"], /isn't a pick/],
@@ -770,7 +770,7 @@ test("the commands: every mistake is said in words, and changes nothing", async 
     [["undo", "55"], /no edit 55/],
     [["why", "9:99"], /nothing of it plays/],
     [["why", "x"], /isn't a time/],
-    [["note", "0:01"], /raea note/],
+    [["note", "0:01"], /renderfarm note/],
     [["approve", "r1"], /only a person/],
     [["keep", "1", "--in", "opening"], /isn't a factor/],
     [["answer", "1", "ok"], /no note 1/],
@@ -784,7 +784,7 @@ test("the commands: every mistake is said in words, and changes nothing", async 
     [["add", "missing.mp4"], /no file/],
     [["add", "clip.words.json"], /isn't a video or a sound/],
   ]) {
-    const r = raea(dir, ...args);
+    const r = renderfarm(dir, ...args);
     assert.equal(r.code, 1, `${args.join(" ")} should fail: ${r.out}`);
     assert.match(r.out, says, args.join(" "));
     assert.ok(!/\n\s+at /.test(r.out), `no stack for ${args.join(" ")}: ${r.out}`);
@@ -796,11 +796,11 @@ test("the commands: every mistake is said in words, and changes nothing", async 
   assert.equal(ok("cut"), cut, "one command is undone as one");
   scene(dir, "Cut", "width: 160, height: 90, view: () => <Cut />");
   renameSync(join(dir, "clip.mp4"), join(dir, "away.mp4"));
-  const none = raea(dir, "render", "s.tsx", "o.mp4");
+  const none = renderfarm(dir, "render", "s.tsx", "o.mp4");
   assert.equal(none.code, 1);
   assert.match(none.out, /not rendered:\n.*gone/);
   renameSync(join(dir, "away.mp4"), join(dir, "clip.mp4"));
-  const late = raea(dir, "fix", "12", "--at", "6.7-7.6");
+  const late = renderfarm(dir, "fix", "12", "--at", "6.7-7.6");
   assert.equal(late.code, 1);
   assert.match(late.out, /past "good" \(13\)/);
   ok("fix", "12-13", "--at", "6.7-7.2,7.2-7.6");
@@ -811,7 +811,7 @@ test("the commands: every mistake is said in words, and changes nothing", async 
 });
 
 const SCENE = (size) =>
-  `import { Cut, During, film, useFactors } from "raea"; export default film({ width: 160, height: 90, sizes: ["160x90", "96x96"], view: () => <><Cut /><div style={{ position: "absolute", top: 0, left: 0, width: 20, height: 20, background: useFactors().opening === "b" ? "#f00" : "#00f" }} /><div style={{ fontSize: ${size} }} /></> });`;
+  `import { Cut, During, film, useFactors } from "renderfarm"; export default film({ width: 160, height: 90, sizes: ["160x90", "96x96"], view: () => <><Cut /><div style={{ position: "absolute", top: 0, left: 0, width: 20, height: 20, background: useFactors().opening === "b" ? "#f00" : "#00f" }} /><div style={{ fontSize: ${size} }} /></> });`;
 test("five things people do: openings, a late note, another take, going back, and what was learned", async () => {
   const { p, dir: made } = await fresh();
   p.close();
@@ -840,7 +840,7 @@ test("five things people do: openings, a late note, another take, going back, an
   const px = dots(join(dir, "o-b-96x96.mp4"));
   assert.equal(px.length, 96 * 96 * 3);
   assert.ok(px[8 * 96 * 3 + 24] > 200 && px[8 * 96 * 3 + 26] < 60, "the scene knows which it is");
-  const which = raea(dir, "note", "0:01", "too slow", ...sam);
+  const which = renderfarm(dir, "note", "0:01", "too slow", ...sam);
   assert.equal(which.code, 1);
   assert.match(which.out, /which video did they watch/);
   const rs = [...ok("log").matchAll(/made (r\d+) o-(\w)-(\w+)/g)].map((m) => [m[1], m[2] + m[3]]),
@@ -880,7 +880,7 @@ test("five things people do: openings, a late note, another take, going back, an
   const there = ok("back", r.a160x90);
   assert.equal(ok("cut"), cut);
   assert.equal(readFileSync(join(dir, "s.tsx"), "utf8"), SCENE(1));
-  ok(...there.match(/raea (back \d+)/)[1].split(" "));
+  ok(...there.match(/renderfarm (back \d+)/)[1].split(" "));
   assert.notEqual(ok("cut"), cut);
   assert.equal(readFileSync(join(dir, "s.tsx"), "utf8"), SCENE(2));
   assert.match(ok("note"), /lose this/);
@@ -894,12 +894,12 @@ test("five things people do: openings, a late note, another take, going back, an
   mkdirSync(june);
   copied(other);
   writeFileSync(join(june, "brief.md"), "---\ntype: interview\n---");
-  assert.match(raea(june, "cut").out, /0:00\.00 in all/);
+  assert.match(renderfarm(june, "cut").out, /0:00\.00 in all/);
   assert.match(
-    raea(june, "brief").out,
+    renderfarm(june, "brief").out,
     /"lose this" \(sam, note \d+ in may; type=interview,opening=a,size=160x90; then approved\)\n  made it shorter\n  .*before\.jpg  .*after\.jpg/,
   );
-  assert.doesNotMatch(raea(other, "brief").out, /lose this/);
+  assert.doesNotMatch(renderfarm(other, "brief").out, /lose this/);
   // said again of another opening: it isn't about the opening
   again("keep", "1-4", "--in", "opening=c");
   const id = again("note", "0:01", "lose this too", ...sam).match(/^\d+/)[0];
@@ -912,12 +912,12 @@ test("five things people do: openings, a late note, another take, going back, an
   writeFileSync(join(june, "brief.md"), "---\ntype: interview\ntake: [1, 2]\n---");
   assert.match(again("cut"), /opening=c,take=1|take=1,opening=c/);
   assert.match(again("cut", "--in", "take=2,mood=dry"), /in all/);
-  const wrong = raea(june, "cut", "--in", "take=3");
+  const wrong = renderfarm(june, "cut", "--in", "take=3");
   assert.match(wrong.out, /there's no take=3: there's 1, 2/);
   // asked for as the film is read, before anything is drawn
   writeFileSync(
     join(june, "g.tsx"),
-    `import { film, useFactors } from "raea"; const f = useFactors(); if (f.size !== "96x96" || f.mood !== "dry" || f.take !== "2") throw new Error(JSON.stringify(f)); export default film({ width: 160, height: 90, frames: 2, view: () => <div /> });`,
+    `import { film, useFactors } from "renderfarm"; const f = useFactors(); if (f.size !== "96x96" || f.mood !== "dry" || f.take !== "2") throw new Error(JSON.stringify(f)); export default film({ width: 160, height: 90, frames: 2, view: () => <div /> });`,
   );
   again("render", "g.tsx", "g.png", "--in", "take=2,mood=dry,size=96x96");
   // the same things as data, for whatever isn't a person reading a terminal
@@ -929,8 +929,8 @@ test("five things people do: openings, a late note, another take, going back, an
   // a word put right is right for both, and so is taking that back; what one cuts is only its own
   const both = (says, not) => {
       for (const d of [dir, june]) {
-        assert.match(raea(d, "find", "1-3").out, says);
-        assert.doesNotMatch(raea(d, "find", "1-3").out, not);
+        assert.match(renderfarm(d, "find", "1-3").out, says);
+        assert.doesNotMatch(renderfarm(d, "find", "1-3").out, not);
       }
     },
     was = ok("cut");
@@ -950,8 +950,8 @@ test("five things people do: openings, a late note, another take, going back, an
   const july = join(space, "july"),
     junes = again("cut");
   renameSync(june, july);
-  assert.match(raea(july, "log").out, /remove .*\n/);
-  assert.equal(raea(july, "cut").out, junes);
+  assert.match(renderfarm(july, "log").out, /remove .*\n/);
+  assert.equal(renderfarm(july, "cut").out, junes);
 });
 test("words off the picture, over a face, or wrapped unlike the rest are said", async () => {
   const { p, dir } = await fresh();
@@ -990,7 +990,7 @@ test("words off the picture, over a face, or wrapped unlike the rest are said", 
       "Captions, Cut",
       `width: ${size}, view: () => <><Cut /><Captions words={${words}}>{(l) => <div style={{ position: "absolute", top: ${top}, ${at}, textAlign: "center", fontSize: ${words === 1 ? 12 : 20} }}>{l.text}</div>}</Captions>${more}</>`,
     );
-    return raea(dir, "check", "s.tsx").out;
+    return renderfarm(dir, "check", "s.tsx").out;
   };
   assert.match(captions(150, 3), /^0 broken, 0 to look at/m);
   assert.match(captions(40, 3), /over a face/);
@@ -1004,7 +1004,7 @@ test("words off the picture, over a face, or wrapped unlike the rest are said", 
     '<div style={{ position: "absolute", left: 280, top: 0, fontSize: 30, whiteSpace: "nowrap" }}>New today</div>',
   );
   assert.match(wide, /0:00\.00 "New today" runs off the picture/);
-  raea(dir, "fix", "13", "extraordinarily-goodness-gracious-me");
+  renderfarm(dir, "fix", "13", "extraordinarily-goodness-gracious-me");
   assert.match(captions(110, 3), /takes \d lines, and most take 1/);
 });
 test("a word put right takes the picks that begin and end on it along", async () => {
@@ -1012,7 +1012,7 @@ test("a word put right takes the picks that begin and end on it along", async ()
   p.close();
   const ok = sure(dir),
     pick = () => {
-      const q = open(join(dir, "raea.db")),
+      const q = open(join(dir, "renderfarm.db")),
         k = q.cut().picks[0];
       q.close();
       return [k.from / RATE, k.to / RATE];
@@ -1030,7 +1030,7 @@ test("a word put right takes the picks that begin and end on it along", async ()
   // a cut through a word says where it's quiet, and how to put it there
   ok("replace", "p1", "s1:3.6-6");
   const said = ok("check"),
-    fix = said.match(/quiet is at 6\.2\d \(raea (replace p1 s1:3\.60-6\.2\d)\)/);
+    fix = said.match(/quiet is at 6\.2\d \(renderfarm (replace p1 s1:3\.60-6\.2\d)\)/);
   assert.ok(fix, said);
   ok(...fix[1].split(" "));
   assert.doesNotMatch(ok("check"), /middle of a sound/);
@@ -1122,7 +1122,7 @@ test("shots end on a song's beats, and no word is cut for it", async () => {
   p.close();
   writeFileSync(
     join(dir, "b.tsx"),
-    `import { beats, film, useFrame } from "raea"; import tune from "./song.wav"; const song = await beats(tune);
+    `import { beats, film, useFrame } from "renderfarm"; import tune from "./song.wav"; const song = await beats(tune);
 export default film({ width: 160, height: 96, frames: 60, view: () => { const f = useFrame(); return <><music src={tune} start={song.start} /><div style={{ position: "absolute", inset: 0, background: song.at.some((b) => Math.round(b * 30) === f()) ? "#ffffff" : "#000000" }} /></>; } });`,
   );
   // as the first to hear it, where the models can only be read
@@ -1143,7 +1143,7 @@ test("a file is listened to: music is heard, and whose voice is whose", async ()
   mkdirSync(dir);
   song(join(dir, "song.wav"), 126, 0, 8);
   writeFileSync(join(dir, "song.words.json"), "[]");
-  const p = open(join(dir, "raea.db")),
+  const p = open(join(dir, "renderfarm.db")),
     r = await p.add(join(dir, "song.wav"));
   assert.equal(r.deaf, undefined);
   assert.ok(
@@ -1151,7 +1151,7 @@ test("a file is listened to: music is heard, and whose voice is whose", async ()
     JSON.stringify(p.seen(1).sounds),
   );
   p.close();
-  assert.match(raea(dir, "find", "--seen").out, /s1:\S+\s+hears /);
+  assert.match(renderfarm(dir, "find", "--seen").out, /s1:\S+\s+hears /);
   const voice = (a, long, off = 0.1) => {
     const v = [Math.cos(a), Math.sin(a), off],
       l = Math.hypot(...v);

@@ -141,7 +141,7 @@ export function Canvas({
   return (
     <div
       {...rest}
-      className={cx("raea raea-canvas", className)}
+      className={cx("renderfarm renderfarm-canvas", className)}
       data-picking={picking ? "" : undefined}
       onKeyDown={(e) => {
         onKeyDown?.(e);

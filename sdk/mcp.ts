@@ -1,6 +1,6 @@
-// raea for the agents outside it (Claude Code, Codex, Cursor): raea mcp. The same commands as anywhere else, a look at a
-// frame, and raea's window opened on something. Only on this computer, and only in one workspace; what a person decides
-// isn't offered. What they're told of it is skills/raea/mcp.md.
+// renderfarm for the agents outside it (Claude Code, Codex, Cursor): renderfarm mcp. The same commands as anywhere else, a look at a
+// frame, and renderfarm's window opened on something. Only on this computer, and only in one workspace; what a person decides
+// isn't offered. What they're told of it is skills/renderfarm/mcp.md.
 import {
   cpSync,
   existsSync,
@@ -20,14 +20,14 @@ import { dirname, home, join, real, resolve, sep } from "./path.ts";
 
 const OPEN = join(home(), "open.json"),
   CLI = fileURLToPath(new URL("cli.mjs", import.meta.url)),
-  SKILL = fileURLToPath(new URL("../skills/raea/", import.meta.url)),
+  SKILL = fileURLToPath(new URL("../skills/renderfarm/", import.meta.url)),
   /** What a person says, and what goes out of here. */
   THEIRS = ["approve", "read", "share"],
   MORE = ["render", "help"];
-/** Where raea is open: its page, and the workspace. */
+/** Where renderfarm is open: its page, and the workspace. */
 type Open = { url: string; root: string };
 
-/** Has a raea that's open on this computer be found by those outside it. */
+/** Has a renderfarm that's open on this computer be found by those outside it. */
 export function opened(is: Open) {
   mkdirSync(dirname(OPEN), { recursive: true });
   writeFileSync(OPEN, JSON.stringify(is));
@@ -35,26 +35,26 @@ export function opened(is: Open) {
 const open = (): Open | undefined =>
   existsSync(OPEN) ? JSON.parse(readFileSync(OPEN, "utf8")) : undefined;
 
-/** Puts how raea is used where agents on this computer look for it, or in a folder's own. */
+/** Puts how renderfarm is used where agents on this computer look for it, or in a folder's own. */
 export function skill(folder = homedir()): string[] {
   const put: string[] = [];
   for (const of of [".claude", ".agents", ".codex"]) {
-    const at = join(folder, of, "skills", "raea"),
-      mark = join(at, ".raea");
+    const at = join(folder, of, "skills", "renderfarm"),
+      mark = join(at, ".renderfarm");
     if (existsSync(at) && !existsSync(mark)) {
       // one from before 0.3 would have an agent write for that, so it's put by, whole
       const was = join(at, "SKILL.md");
-      if (!existsSync(was) || !/Render Anything Engine/.test(readFileSync(was, "utf8")))
+      if (!existsSync(was) || !/Render Farm/.test(readFileSync(was, "utf8")))
         // and one that came from somewhere else is somebody's
-        throw new Refused(`there's a skill called raea in ${at} already: move it away first`);
-      const by = join(folder, ".raea", "skills-before-0.3", of);
+        throw new Refused(`there's a skill called renderfarm in ${at} already: move it away first`);
+      const by = join(folder, ".renderfarm", "skills-before-0.3", of);
       mkdirSync(dirname(by), { recursive: true });
       renameSync(at, existsSync(by) ? `${by}-${Date.now()}` : by);
     }
     rmSync(at, { recursive: true, force: true });
     mkdirSync(at, { recursive: true });
     cpSync(join(SKILL, "SKILL.md"), join(at, "SKILL.md"));
-    writeFileSync(mark, "raea skill put this here, and replaces it\n");
+    writeFileSync(mark, "renderfarm skill put this here, and replaces it\n");
     put.push(at);
   }
   return put;
@@ -85,7 +85,9 @@ const TOOLS: Record<string, object> = {
 export async function mcp(given: string | undefined) {
   const at = given ?? open()?.root;
   if (!at || !existsSync(at))
-    throw new Refused("start raea serve first, or say which workspace: raea mcp FOLDER");
+    throw new Refused(
+      "start renderfarm serve first, or say which workspace: renderfarm mcp FOLDER",
+    );
   const root = real(resolve(at)),
     { intro, of } = words();
   let who = "agent";
@@ -102,10 +104,10 @@ export async function mcp(given: string | undefined) {
     if (to === root || !existsSync(to)) throw new Refused(`there's no ${f} here: where lists them`);
     return to;
   };
-  const raea = async (cwd: string, l: string[]) => {
+  const renderfarm = async (cwd: string, l: string[]) => {
     const p = Bun.spawn([process.execPath, CLI, ...l], {
         cwd,
-        env: { ...process.env, RAEA_AGENT: who, RAEA_PERSON: undefined },
+        env: { ...process.env, RENDERFARM_AGENT: who, RENDERFARM_PERSON: undefined },
         stdin: "ignore",
         stdout: "pipe",
         stderr: "pipe",
@@ -132,19 +134,21 @@ export async function mcp(given: string | undefined) {
       if (command === "help" && args[0] === "skill")
         return said(readFileSync(join(SKILL, "SKILL.md"), "utf8"));
       if (THEIRS.includes(command) || args.some((a) => /^--person(=|$)/.test(a)))
-        throw new Refused(`raea ${command} is for a person: ask them to do it in raea's window`);
+        throw new Refused(
+          `renderfarm ${command} is for a person: ask them to do it in renderfarm's window`,
+        );
       if (!Object.hasOwn(COMMANDS, command) && !MORE.includes(command))
         throw new Refused(`there's no command ${command}: help lists them`);
       // anything it hands over that's a file is one of the workspace's
       for (const a of args.map((a) => a.replace(/^(--)?\w+=|^-\w/, "")))
         if (/^(\/|~|\w:[\\/])|(^|[\\/])\.\.([\\/]|$)/.test(a) || existsSync(resolve(cwd, a)))
           inside(cwd, a);
-      return said(await raea(cwd, [command, ...args]));
+      return said(await renderfarm(cwd, [command, ...args]));
     },
     async look({ folder, file, at }) {
       const cwd = place(folder),
         from = inside(cwd, `${file ?? "scene.tsx"}`),
-        dir = mkdtempSync(join(tmpdir(), "raea-look-")),
+        dir = mkdtempSync(join(tmpdir(), "renderfarm-look-")),
         still = join(dir, "a.png"),
         out = join(dir, "a.jpg"),
         // as 0:14.5, or 14.5
@@ -152,7 +156,7 @@ export async function mcp(given: string | undefined) {
       if (!Number.isFinite(seconds)) throw new Refused("at is a moment, as 0:14.5");
       try {
         const scene = /\.tsx$/.test(from);
-        if (scene) await raea(cwd, ["render", from, still, "--at", `${at ?? "0:00"}`]);
+        if (scene) await renderfarm(cwd, ["render", from, still, "--at", `${at ?? "0:00"}`]);
         const p = Bun.spawnSync([
           ...["ffmpeg", "-v", "error"],
           ...(scene ? ["-i", still] : ["-ss", `${seconds}`, "-i", from]),
@@ -181,7 +185,8 @@ export async function mcp(given: string | undefined) {
             body: JSON.stringify({ at: to }),
             signal: AbortSignal.timeout(5e3),
           }).catch(() => undefined));
-      if (!r || !r.ok) throw new Refused("raea isn't open on this workspace: ask them to open it");
+      if (!r || !r.ok)
+        throw new Refused("renderfarm isn't open on this workspace: ask them to open it");
       return said(`It's showing ${to}.`);
     },
   };
@@ -191,7 +196,7 @@ export async function mcp(given: string | undefined) {
       return {
         protocolVersion: m.params?.protocolVersion ?? "2025-06-18",
         capabilities: { tools: {} },
-        serverInfo: { name: "raea", version: "2" },
+        serverInfo: { name: "renderfarm", version: "2" },
         instructions: intro,
       };
     }

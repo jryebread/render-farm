@@ -6,7 +6,7 @@ icon: M4 8h16v8H4zM9 12h6
 ## Use it
 
 ```tsx
-import { Button, Dot, IconButton } from "@/components/raea/button";
+import { Button, Dot, IconButton } from "@/components/renderfarm/button";
 
 <Button kind="main" icon="send" busy={sending} onClick={send}>Send for review</Button>
 <Button href="/cut.mp4" download="cut.mp4" icon="download">Download</Button>

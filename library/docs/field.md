@@ -6,7 +6,7 @@ icon: M4 9h16v9H4zM4 5h7M8 12v3
 ## Use it
 
 ```tsx
-import { Field, Input } from "@/components/raea/field";
+import { Field, Input } from "@/components/renderfarm/field";
 
 <Field label="Name of the campaign" required error={wrong}>
   <Input value={name} onChange={setName} required />

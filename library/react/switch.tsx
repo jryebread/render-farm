@@ -14,7 +14,7 @@ export const Switch = ({ value, onChange, label, className, ...rest }: SwitchPro
     type="checkbox"
     role="switch"
     aria-label={label}
-    className={cx("raea raea-switch", className)}
+    className={cx("renderfarm renderfarm-switch", className)}
     value={rest.name ? "yes" : undefined}
     {...(onChange && value !== undefined ? { checked: value } : { defaultChecked: value })}
     onChange={(e) => onChange?.(e.currentTarget.checked)}

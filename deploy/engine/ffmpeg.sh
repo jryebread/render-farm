@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# The FFmpeg raea carries, in FOLDER: built from FFmpeg's own release and dav1d's, with only what's named here, so it's
-# LGPL and a third of the size. It reads what people film, record, post and are sent; it writes what raea and its agents
+# The FFmpeg renderfarm carries, in FOLDER: built from FFmpeg's own release and dav1d's, with only what's named here, so it's
+# LGPL and a third of the size. It reads what people film, record, post and are sent; it writes what renderfarm and its agents
 # make. H.264 is written by the Mac's own chip or by Windows itself. A Mac builds a Mac's and a Linux builds Windows'.
-# A Linux has a package for it, so raea carries none there.
+# A Linux has a package for it, so renderfarm carries none there.
 #   deploy/engine/ffmpeg.sh FOLDER
 # It wants a C compiler, python3 and pkg-config, and nasm for Windows'. On Ubuntu:
 #   apt install gcc-mingw-w64-x86-64 libz-mingw-w64-dev nasm pkg-config python3-venv

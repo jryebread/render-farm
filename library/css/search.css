@@ -1,8 +1,8 @@
-.raea-search {
+.renderfarm-search {
   position: relative;
   width: 100%;
   max-width: 400px;
-  > .raea-icon {
+  > .renderfarm-icon {
     position: absolute;
     top: 10px;
     left: 12px;
@@ -13,7 +13,7 @@
   }
 }
 /* only its icon, until it's pressed */
-.raea-search:where([data-folds]) {
+.renderfarm-search:where([data-folds]) {
   display: flex;
   width: var(--key-size);
   overflow: hidden;

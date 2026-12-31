@@ -1,16 +1,16 @@
-# How good is what an agent makes with raea?
+# How good is what an agent makes with renderfarm?
 
-Two files. `bench.py` has agents do made-up jobs with a version of raea's skill and compares what they hand in. `improve.py` uses that to make the skill better.
+Two files. `bench.py` has agents do made-up jobs with a version of renderfarm's skill and compares what they hand in. `improve.py` uses that to make the skill better.
 
 ```
 python -m venv .venv && .venv/bin/pip install dspy gepa pillow
-.venv/bin/python bench.py now ../../../raea-main          this checkout beside another, on 12 jobs
+.venv/bin/python bench.py now ../../../renderfarm-main          this checkout beside another, on 12 jobs
 .venv/bin/python bench.py now none --only story4,game2    beside no skill at all, on the jobs you name
 .venv/bin/python improve.py spring --hours 8              rounds of small changes, keeping what wins
 .venv/bin/python improve.py cuts --part cut.tsx --only cut    the same for a page of help, on jobs that read it
 ```
 
-It needs `claude` and `codex`, each signed in: they do the jobs and judge them, on those plans. raea draws on this computer's graphics chip. Everything is kept in `raea-bench`, in the Mac's Shared folder (or where `RAEA_BENCH` says), so nothing is done twice, and it's outside your home folder so your own notes and skills aren't seen by the agents. While it runs, don't change the checkout it uses: give it another one's folder.
+It needs `claude` and `codex`, each signed in: they do the jobs and judge them, on those plans. renderfarm draws on this computer's graphics chip. Everything is kept in `renderfarm-bench`, in the Mac's Shared folder (or where `RENDERFARM_BENCH` says), so nothing is done twice, and it's outside your home folder so your own notes and skills aren't seen by the agents. While it runs, don't change the checkout it uses: give it another one's folder.
 
 **A job** is drawn by lot from its seed: a kind (motion, data, 3D, story, character, game, versions and so on), who it's for, how it should feel, a size, a length, and how far it reaches:
 

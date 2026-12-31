@@ -18,7 +18,7 @@ export const Dialog = (p: DialogProps) => (
   <dialog
     {...omit(p, "label", "wide", "onClose", "words", "children")}
     aria-label={p.label}
-    class={["raea raea-dialog", p.class]}
+    class={["renderfarm renderfarm-dialog", p.class]}
     data-wide={p.wide ? "" : undefined}
     ref={(d) => queueMicrotask(() => d.showModal())}
     onClose={() => p.onClose()}
@@ -50,7 +50,7 @@ export type AskProps = OwnAsk & Omit<DialogProps, keyof OwnAsk | "label">;
 export const Ask = (p: AskProps) => (
   <Dialog {...omit(p, "title", "submit", "onSubmit", "children")} label={p.title}>
     <form
-      class="raea raea-ask"
+      class="renderfarm renderfarm-ask"
       onSubmit={async (e) => {
         e.preventDefault();
         if (await p.onSubmit(new FormData(e.currentTarget as HTMLFormElement))) p.onClose();

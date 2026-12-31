@@ -228,7 +228,7 @@ export function Library(p: { kind?: Kind }) {
         {(s) => (
           <Dialog label={s.title || "New skill"} wide onClose={() => setSkill()}>
             <form
-              class="raea raea-ask skill"
+              class="renderfarm renderfarm-ask skill"
               onSubmit={async (e) => {
                 e.preventDefault();
                 const { title, text } = Object.fromEntries(
@@ -252,12 +252,12 @@ export function Library(p: { kind?: Kind }) {
             >
               <Input name="title" required aria-label="Name" placeholder="Name" value={s.title} />
               <textarea
-                class="raea-input"
+                class="renderfarm-input"
                 name="text"
                 required
                 rows="12"
-                aria-label="What raea should know"
-                placeholder="What raea should know, in your words"
+                aria-label="What renderfarm should know"
+                placeholder="What renderfarm should know, in your words"
               >
                 {s.text}
               </textarea>
@@ -308,7 +308,10 @@ function Whom(p: { space: Space }) {
           each={known().filter((i) => is().includes(i.name))}
           keyed={(i) => i.name}
           fallback={
-            <Row title="Nobody yet" note="An identity gives raea their logo, colours and voice" />
+            <Row
+              title="Nobody yet"
+              note="An identity gives renderfarm their logo, colours and voice"
+            />
           }
         >
           {(i) => (
@@ -349,7 +352,7 @@ function Whom(p: { space: Space }) {
     </Section>
   );
 }
-/** Who an identity or a space is: its logo, its colours, what raea should know of it, and its work. */
+/** Who an identity or a space is: its logo, its colours, what renderfarm should know of it, and its work. */
 export function About(p: { space?: Space; identity?: Identity }) {
   const at = () =>
       p.space ? [p.space.name, "space.md"] : ["identities", p.identity!.name, "identity.md"],
@@ -409,7 +412,7 @@ export function About(p: { space?: Space; identity?: Identity }) {
               onChange={(text) => text.trim() && void put(at(), "name", text)}
             />
             <textarea
-              class="raea-input"
+              class="renderfarm-input"
               aria-label="What it’s about"
               placeholder={
                 p.identity && what(p.identity) !== "brand"
@@ -454,7 +457,7 @@ export function About(p: { space?: Space; identity?: Identity }) {
         <Show when={p.identity && what(p.identity) !== "brand" && p.identity}>
           {(i) => <Looks identity={i()} />}
         </Show>
-        <Section title={`What raea should know about ${is().title}`}>
+        <Section title={`What renderfarm should know about ${is().title}`}>
           <Say
             label="Tell it something"
             words={{ send: "Add" }}

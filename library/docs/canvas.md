@@ -6,7 +6,7 @@ icon: M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M9.5 9.5h5v5h-5z
 ## Use it
 
 ```tsx react
-import { Canvas } from "@/components/raea/canvas";
+import { Canvas } from "@/components/renderfarm/canvas";
 
 <div style={{ height: 480 }}>
   <Canvas width={1200} height={600} picking={picking} onPick={open} onBox={select}>
@@ -16,7 +16,7 @@ import { Canvas } from "@/components/raea/canvas";
 ```
 
 ```tsx solid
-import { Canvas } from "@/components/raea/canvas";
+import { Canvas } from "@/components/renderfarm/canvas";
 
 <div style={{ height: "480px" }}>
   <Canvas width={1200} height={600} picking={picking()} onPick={open} onBox={select}>

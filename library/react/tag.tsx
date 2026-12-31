@@ -17,7 +17,7 @@ type Own = {
 export type TagProps = Own & Omit<ComponentProps<"button">, keyof Own>;
 /** A word or two on a colour of its own. With an `onClick` it's a button, and `aria-pressed` says whether it's on. */
 export function Tag({ tone, onRemove, words, className, children, ...rest }: TagProps) {
-  const is = { className: cx("raea raea-tag", className), "data-tone": tone };
+  const is = { className: cx("renderfarm renderfarm-tag", className), "data-tone": tone };
   if (rest.onClick && !onRemove)
     return (
       <button type="button" {...rest} {...is}>

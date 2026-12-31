@@ -1,4 +1,4 @@
-// Works beside the rest of raea: looks at one picture at a time with Mirage and answers with what's in it.
+// Works beside the rest of renderfarm: looks at one picture at a time with Mirage and answers with what's in it.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { parentPort, workerData } from "node:worker_threads";

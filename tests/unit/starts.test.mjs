@@ -54,9 +54,9 @@ const asked = [],
 let s, back;
 before(() => {
   back = lend({
-    RAEA_OUTSIDE: `http://localhost:${others.port}`,
+    RENDERFARM_OUTSIDE: `http://localhost:${others.port}`,
     COMPOSIO_API_KEY: "test",
-    RAEA_MINUTE: "40",
+    RENDERFARM_MINUTE: "40",
   });
   s = serve(root, { port: 0, person: "ann" });
 });
@@ -171,7 +171,7 @@ test("what agents use is counted by the token, and stops at a project's budget, 
   // one that's new costs what the dearest does
   assert.equal(cost("somebody-else-9", { inputTokens: 1e6, outputTokens: 0 }), 8);
   const dir = join(root, "cedar/from-a-zap"),
-    p = open(join(root, "cedar/raea.db"), dir);
+    p = open(join(root, "cedar/renderfarm.db"), dir);
   assert.equal(budget(p), 2);
   const m = meter(dir, budget(p));
   m.add(1.5);
@@ -183,7 +183,7 @@ test("what agents use is counted by the token, and stops at a project's budget, 
   m.end();
   assert.equal(used(root).by["cedar/from-a-zap"].toFixed(1), "2.1");
   assert.throws(() => meter(dir, 2).check(), /\$2/);
-  await p.edit({ by: "agent", who: "raea" }, () => [{ op: "ask", text: said.message }]);
+  await p.edit({ by: "agent", who: "renderfarm" }, () => [{ op: "ask", text: said.message }]);
   assert.equal(budget(p), 2);
   const { id } = p.log().at(-1);
   await p.edit({ by: "person", who: "ann", note: id }, () => [{ op: "answer", text: "Go on" }]);

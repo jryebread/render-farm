@@ -40,7 +40,10 @@ export function Chip({
   );
   if (onRemove)
     return (
-      <span {...(rest as ComponentProps<"span">)} className={cx("raea raea-chip", className)}>
+      <span
+        {...(rest as ComponentProps<"span">)}
+        className={cx("renderfarm renderfarm-chip", className)}
+      >
         {inside}
         <IconButton icon="close" label={words?.remove ?? "Remove"} onClick={() => onRemove()} />
       </span>
@@ -51,7 +54,7 @@ export function Chip({
       aria-pressed={value}
       onClick={() => onChange?.(!value)}
       {...rest}
-      className={cx("raea raea-chip", className)}
+      className={cx("renderfarm renderfarm-chip", className)}
     >
       {inside}
     </button>

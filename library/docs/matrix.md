@@ -6,7 +6,7 @@ icon: M4 4h16v16H4zM4 9.5h16M9.5 4v16M14.75 9.5V20M9.5 14.75H20
 ## Use it
 
 ```tsx
-import { Matrix } from "@/components/raea/matrix";
+import { Matrix } from "@/components/renderfarm/matrix";
 
 <Matrix
   items={[

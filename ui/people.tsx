@@ -205,7 +205,7 @@ export function Person(p: { name: string }) {
               </Field>
             )}
             <Show when={mine()}>
-              <div class="raea raea-field">
+              <div class="renderfarm renderfarm-field">
                 <span>Look</span>
                 <Segment
                   label="Look"
@@ -220,7 +220,7 @@ export function Person(p: { name: string }) {
               </div>
             </Show>
             <Show when={!mine() && here().admin}>
-              <div class="raea raea-field">
+              <div class="renderfarm renderfarm-field">
                 <span>What they may do</span>
                 <Segment
                   label="What they may do"

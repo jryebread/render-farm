@@ -106,9 +106,10 @@ const back = lend({
   WORKOS_API_KEY: "x",
   WORKOS_CLIENT_ID: "y",
   WORKOS_API: `http://localhost:${workos.port}`,
-  RAEA_CODE: `${code.url}`,
-  RAEA_CODE_KEY: "k",
-  RAEA_MODELS: process.env.RAEA_MODELS ?? join(process.env.HOME, ".cache/raea/models"),
+  RENDERFARM_CODE: `${code.url}`,
+  RENDERFARM_CODE_KEY: "k",
+  RENDERFARM_MODELS:
+    process.env.RENDERFARM_MODELS ?? join(process.env.HOME, ".cache/renderfarm/models"),
 });
 const { serve } = await import("../../sdk/serve.ts"),
   s = serve(root, { port: 0 });
@@ -135,9 +136,9 @@ const post = async (path, body = {}, headers = {}) => {
   home = join(desk.root, "home"),
   part = (...a) =>
     run([process.execPath, join(import.meta.dir, "../../clouds/part.mjs"), ...a], {
-      RAEA_APP: s.url.replace(/\/$/, ""),
-      RAEA_HOME: home,
-      RAEA_NO_BROWSER: "1",
+      RENDERFARM_APP: s.url.replace(/\/$/, ""),
+      RENDERFARM_HOME: home,
+      RENDERFARM_NO_BROWSER: "1",
     });
 
 test("only somebody who builds for a workspace has a key to its code", async () => {
@@ -156,12 +157,12 @@ test("only somebody who builds for a workspace has a key to its code", async () 
   assert.deepEqual([...new Set(asked.map(String))], ["Bearer k,oak"]);
 });
 
-test("what a terminal has is no way in to raea, and a way in is no key", async () => {
+test("what a terminal has is no way in to renderfarm, and a way in is no key", async () => {
   const hand = await handOf("ann");
-  for (const headers of [bearer(hand), { cookie: `raea=${hand}` }])
+  for (const headers of [bearer(hand), { cookie: `renderfarm=${hand}` }])
     assert.equal((await fetch(new URL("@oak/api", s.url), { headers })).status, 401);
   const to = await fetch(new URL("sign-in", s.url), { redirect: "manual" }),
-    way = to.headers.get("set-cookie").split(";")[0].replace("raea-way=", "");
+    way = to.headers.get("set-cookie").split(";")[0].replace("renderfarm-way=", "");
   assert.equal((await post("@oak/code", {}, bearer(way))).status, 401);
 });
 
@@ -180,7 +181,7 @@ test("part get, a push with a new key each time, and an end to it", async () => 
   const before = made,
     push = () =>
       run(["git", "-C", at, "push", "-q", "origin", "main"], {
-        RAEA_HOME: home,
+        RENDERFARM_HOME: home,
         GIT_TERMINAL_PROMPT: "0",
       });
   await run([

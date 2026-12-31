@@ -48,7 +48,7 @@ export function Field({
     };
   }, [wrong, id]);
   return (
-    <label {...rest} ref={box} className={cx("raea raea-field", className)}>
+    <label {...rest} ref={box} className={cx("renderfarm renderfarm-field", className)}>
       <span>
         {label}
         {required && <small>{words?.required ?? "Must have"}</small>}
@@ -74,7 +74,7 @@ export type InputProps = OwnInput & Omit<ComponentProps<"input">, keyof OwnInput
 /** A line to type in, or a few. */
 export function Input({ value = "", onChange, rows, className, ref, ...rest }: InputProps) {
   const box = useRef<HTMLInputElement>(null),
-    is = { className: cx("raea raea-input", className), defaultValue: value };
+    is = { className: cx("renderfarm renderfarm-input", className), defaultValue: value };
   useImperativeHandle(ref, () => box.current!);
   useEffect(() => {
     box.current!.value = value;

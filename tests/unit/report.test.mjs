@@ -74,7 +74,7 @@ Open on a dog.
       text: "Open on a dog.",
     },
   ]);
-  // what raea doesn't draw is never run, and is said to be wrong
+  // what renderfarm doesn't draw is never run, and is said to be wrong
   for (const x of ['<Script src="x" />', '<Idea title="a">\nno end', "<Posts of={evil()} />"])
     expect(report(x)[0].is).toBe("wrong");
   expect(report("<script>alert(1)</script>")[0]).toEqual({

@@ -1,5 +1,5 @@
 /* the edge between two panels, to drag. It sits in the gap before the second one */
-.raea-divider {
+.renderfarm-divider {
   position: absolute;
   inset: 0 auto 0 -24px;
   z-index: 2;

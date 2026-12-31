@@ -1,5 +1,5 @@
 /* things in a list, in one card with a line between them */
-.raea-rows {
+.renderfarm-rows {
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -9,11 +9,11 @@
   > * + * {
     border-top: 1px solid var(--line);
   }
-  .raea-row {
+  .renderfarm-row {
     padding: 8px 16px;
   }
 }
-.raea-row {
+.renderfarm-row {
   --under: var(--card);
   position: relative;
   display: flex;
@@ -41,19 +41,19 @@
       -webkit-box-orient: vertical;
     }
   }
-  > .raea-icon {
+  > .renderfarm-icon {
     color: var(--soft);
   }
-  .raea-face {
+  .renderfarm-face {
     --size: 32px;
   }
-  .raea-logo {
+  .renderfarm-logo {
     --size: 18px;
   }
-  > .raea-logo {
+  > .renderfarm-logo {
     --size: 32px;
   }
-  &:hover .raea-thumb img {
+  &:hover .renderfarm-thumb img {
     scale: 1.08;
   }
   /* the button that opens it lies over all of it, and what else can be pressed is above that */
@@ -97,7 +97,7 @@
   }
 }
 @media (width < 768px) {
-  .raea-row:has(> .over) > .raea-button:where([data-kind="solid"]) {
+  .renderfarm-row:has(> .over) > .renderfarm-button:where([data-kind="solid"]) {
     padding: 0 8px;
   }
 }

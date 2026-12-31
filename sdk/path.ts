@@ -6,8 +6,8 @@ import * as path from "node:path";
 
 const same = <A extends unknown[]>(f: (...a: A) => string) =>
   process.platform === "win32" ? (...a: A) => f(...a).replaceAll("\\", "/") : f;
-/** What raea keeps on this computer that's no workspace's. */
-export const home = () => process.env.RAEA_HOME ?? join(homedir(), ".raea");
+/** What renderfarm keeps on this computer that's no workspace's. */
+export const home = () => process.env.RENDERFARM_HOME ?? join(homedir(), ".renderfarm");
 /** Where a program is, by the PATH there is now. On Windows one from npm is a claude.cmd, which few can start: what it
  *  starts is given instead, where that's a program. */
 export function found(program: string): string | undefined {

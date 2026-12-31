@@ -1,4 +1,4 @@
-// A client's code, on the computer of somebody who builds it. They sign in to raea in their browser, and git asks raea for a key each time it
+// A client's code, on the computer of somebody who builds it. They sign in to renderfarm in their browser, and git asks renderfarm for a key each time it
 // needs one: it's for that client's repo and no other, lasts an hour, and is never written down.
 import { spawnSync } from "node:child_process";
 import {
@@ -14,8 +14,8 @@ import {
 import { homedir, tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 
-const APP = process.env.RAEA_APP ?? "https://app.renderanything.ai",
-  hands = () => join(process.env.RAEA_HOME ?? join(homedir(), ".raea"), "builds.json"),
+const APP = process.env.RENDERFARM_APP ?? "http://localhost:4100",
+  hands = () => join(process.env.RENDERFARM_HOME ?? join(homedir(), ".renderfarm"), "builds.json"),
   held = () => (existsSync(hands()) ? JSON.parse(readFileSync(hands(), "utf8")) : {});
 const ask = (app, path, body, hand) =>
   fetch(new URL(path, app), {
@@ -29,15 +29,15 @@ const ask = (app, path, body, hand) =>
   });
 const said = async (r) => {
   const is = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(is.error ?? `raea answered ${r.status}`);
+  if (!r.ok) throw new Error(is.error ?? `renderfarm answered ${r.status}`);
   return is;
 };
 
 async function signIn(app) {
   const { code, says, at, every } = await said(await ask(app, "/sign-in/code", {}));
   // to where git shows it too, and never among what git reads
-  console.error(`Sign in to raea, and check it shows ${says}:\n${at}`);
-  if (!process.env.RAEA_NO_BROWSER)
+  console.error(`Sign in to renderfarm, and check it shows ${says}:\n${at}`);
+  if (!process.env.RENDERFARM_NO_BROWSER)
     spawnSync(
       ...(process.platform === "darwin"
         ? ["open", [at]]

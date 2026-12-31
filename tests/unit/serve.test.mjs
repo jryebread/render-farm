@@ -1,4 +1,4 @@
-// raea serve, asked over HTTP as its page asks it: a workspace made from nothing, jobs that wait their turn, and what it
+// renderfarm serve, asked over HTTP as its page asks it: a workspace made from nothing, jobs that wait their turn, and what it
 // must refuse.
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
@@ -8,15 +8,15 @@ import { join, resolve } from "node:path";
 import { after, test } from "node:test";
 import { clear } from "./clear.mjs";
 
-const root = mkdtempSync(join(tmpdir(), "raea-serve-")),
+const root = mkdtempSync(join(tmpdir(), "renderfarm-serve-")),
   cli = resolve(import.meta.dirname, "../../sdk/cli.mjs");
-process.env.RAEA_HOME = mkdtempSync(join(tmpdir(), "raea-home-"));
-process.env.RAEA_AT_ONCE = "1";
+process.env.RENDERFARM_HOME = mkdtempSync(join(tmpdir(), "renderfarm-home-"));
+process.env.RENDERFARM_AT_ONCE = "1";
 const { serve } = await import("../../sdk/serve.ts");
 let s = serve(root, { port: 0, person: "sam" });
 after(() => {
   s.stop();
-  clear(root, process.env.RAEA_HOME);
+  clear(root, process.env.RENDERFARM_HOME);
 });
 const ask = async (path, body, method = body === undefined ? "GET" : "POST", headers = {}) => {
     const r = await fetch(new URL(path, s.url), {
@@ -40,7 +40,7 @@ const ask = async (path, body, method = body === undefined ? "GET" : "POST", hea
     }
   };
 const scene = (view, frames = 4) =>
-  `import { film, useFactors, useFrame, useIdentity } from "raea"; export default film({ width: 64, height: 64, frames: ${frames}, view: () => ${view} });`;
+  `import { film, useFactors, useFrame, useIdentity } from "renderfarm"; export default film({ width: 64, height: 64, frames: ${frames}, view: () => ${view} });`;
 
 test("a workspace from nothing: a space, an identity, a project, footage, a cut, a video", async () => {
   await put("cedar/space.md", "Sells cedar.");
@@ -211,7 +211,7 @@ test("a video is watched while it's made, and only what a change is about is mad
   assert.equal(now.names[0], was.names[0], "what's as it was is the same piece");
   assert.notEqual(now.names.at(-1), was.names.at(-1));
   // one that shows what's outside the workspace is only ever seen as it was made
-  const out = join(root, "..", "raea-outside.png");
+  const out = join(root, "..", "renderfarm-outside.png");
   writeFileSync(
     out,
     Buffer.from(
@@ -246,16 +246,16 @@ test("a video is watched while it's made, and only what a change is about is mad
 
 test("nothing outside the workspace is read or written, and no other site can ask", async () => {
   symlinkSync(homedir(), join(root, "cedar/way-out"));
-  writeFileSync(join(root, "..", "raea-secret"), "x");
+  writeFileSync(join(root, "..", "renderfarm-secret"), "x");
   const no = async (says, ...a) => {
     const r = await ask(...a);
     assert.ok(r.status >= 400, `${a[0]} was answered`);
     assert.match(r.is?.error ?? "", says, a[0]);
   };
-  await no(/outside/, "files/cedar/..%2f..%2fraea-secret");
+  await no(/outside/, "files/cedar/..%2f..%2frenderfarm-secret");
   await no(/outside/, "files/cedar/way-out/hosts");
   await no(/outside/, "files/cedar/way-out/x", "x", "PUT");
-  await no(/command/, "files/cedar/raea.db", "x", "PUT");
+  await no(/command/, "files/cedar/renderfarm.db", "x", "PUT");
   await no(/outside/, "api/cedar/add", { args: ["/etc/hosts"] });
   await no(/outside/, "api/cedar/render", { project: "may", args: ["s.tsx", "../../../x.mp4"] });
   await no(/outside/, "api/cedar/render", {
@@ -273,7 +273,7 @@ test("nothing outside the workspace is read or written, and no other site can as
   // an option hidden among the words isn't one
   const hid = await ok("api/cedar/render", { project: "may", args: ["s.tsx", "--prints=x"] });
   assert.equal((await ends(hid.id)).state, "failed");
-  rmSync(join(root, "..", "raea-secret"));
+  rmSync(join(root, "..", "renderfarm-secret"));
 });
 
 test("while work is paused, or this month's limit is spent, nothing new starts", async () => {
@@ -325,7 +325,7 @@ test("a page that watches a film is told what it's made of", async () => {
   await put("elm/bars/logo.svg", '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>');
   await put(
     "elm/bars/video.tsx",
-    `import { film, Part, useFrame } from "raea"; import logo from "./logo.svg";
+    `import { film, Part, useFrame } from "renderfarm"; import logo from "./logo.svg";
 const at = (top) => ({ position: "absolute", top });
 export default film({ width: 64, height: 64, frames: 40, view: () => { const f = useFrame(); return <>
   <Part frames={20}><div style={at(0)}>{"Typed out".slice(0, 1 + f())}</div></Part>

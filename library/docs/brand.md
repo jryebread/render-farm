@@ -17,7 +17,7 @@ icon: M12 21a9 9 0 1 1 9-9c0 2.5-2 3.5-4 3.5h-2a2 2 0 0 0-1.5 3.3A1.4 1.4 0 0 1 
 }
 ```
 
-Put it anywhere in your own styles, before or after the components': theirs weigh nothing, so yours always win. Every name begins with `raea-`, so none of them is one your app has already. `light-dark()` gives the colour for light first and for dark second, and `color-scheme` decides which: `light`, `dark`, or `light dark` to go by the person's own setting. On one part of a page, `color-scheme: dark` there is enough. It's light unless you say, and dark inside a `.dark` class or a `data-theme="dark"`, which is how most apps with a theme say it.
+Put it anywhere in your own styles, before or after the components': theirs weigh nothing, so yours always win. Every name begins with `renderfarm-`, so none of them is one your app has already. `light-dark()` gives the colour for light first and for dark second, and `color-scheme` decides which: `light`, `dark`, or `light dark` to go by the person's own setting. On one part of a page, `color-scheme: dark` there is enough. It's light unless you say, and dark inside a `.dark` class or a `data-theme="dark"`, which is how most apps with a theme say it.
 
 ## Get it right
 

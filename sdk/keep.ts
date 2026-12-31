@@ -87,7 +87,7 @@ export function keeper(root: string, to: S3Client, { long = LONG, big = BIG, old
           const key = `${path}/${new Date().toISOString()}`;
           if (/\.db$/.test(file)) {
             // as it is between two changes, whoever is writing in it
-            const dir = mkdtempSync(join(tmpdir(), "raea-keep-")),
+            const dir = mkdtempSync(join(tmpdir(), "renderfarm-keep-")),
               copy = join(dir, "copy.db"),
               from = new DatabaseSync(file, { readOnly: true, timeout: 10000 });
             try {

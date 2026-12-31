@@ -1,6 +1,6 @@
 // Whose models a workspace makes things with, in the order they're asked: accounts of its own, by their keys, and then
-// raea's. The keys are the door's, in a file no workspace can read, and are never said again once they're given. On a
-// computer of your own they're in ~/.raea, or in the environment.
+// renderfarm's. The keys are the door's, in a file no workspace can read, and are never said again once they're given. On a
+// computer of your own they're in ~/.renderfarm, or in the environment.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { Refused } from "./edit/project.ts";
 import { dirname, home, join } from "./path.ts";
@@ -9,15 +9,15 @@ export const MAKERS = {
   made: { name: "made.app", env: "MADE_API_KEY" },
   fal: { name: "fal.ai", env: "FAL_KEY" },
   openrouter: { name: "OpenRouter", env: "OPENROUTER_API_KEY" },
-  /** any address that answers as OpenAI's does: a computer of one's own, or a service raea has never heard of */
-  mine: { name: "Your own address", env: "RAEA_MAKER_KEY" },
+  /** any address that answers as OpenAI's does: a computer of one's own, or a service renderfarm has never heard of */
+  mine: { name: "Your own address", env: "RENDERFARM_MAKER_KEY" },
 } as const;
 export type Maker = keyof typeof MAKERS;
 export type Key = { id: Maker; key: string; at?: string /** dollars for each */; price?: number };
 /** What's said of one, which is never its key. */
 export type Known = { id: Maker; name: string; yours: boolean; at?: string; price?: number };
 
-/** A file only raea reads, whole or not at all. */
+/** A file only renderfarm reads, whole or not at all. */
 export function secret<T>(file: string, none: T) {
   return {
     read: (): T => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : none),
@@ -29,10 +29,17 @@ export function secret<T>(file: string, none: T) {
   };
 }
 export const KEYS = () => join(home(), "keys.json");
-/** The ones raea itself pays for. Behind the door only those it's told to. */
-const raeas = (): Key[] => {
-  const { RAEA_MAKERS, RAEA_URL, RAEA_MAKER_AT: at, RAEA_MAKER_PRICE: price } = process.env,
-    may = (RAEA_MAKERS || (RAEA_URL ? "made" : Object.keys(MAKERS).join())).split(/[\s,]+/);
+/** The ones renderfarm itself pays for. Behind the door only those it's told to. */
+const renderfarms = (): Key[] => {
+  const {
+      RENDERFARM_MAKERS,
+      RENDERFARM_URL,
+      RENDERFARM_MAKER_AT: at,
+      RENDERFARM_MAKER_PRICE: price,
+    } = process.env,
+    may = (RENDERFARM_MAKERS || (RENDERFARM_URL ? "made" : Object.keys(MAKERS).join())).split(
+      /[\s,]+/,
+    );
   return (Object.keys(MAKERS) as Maker[]).flatMap((id) => {
     const key = process.env[MAKERS[id].env] ?? "";
     return may.includes(id) && (id === "mine" ? at : key)
@@ -40,12 +47,12 @@ const raeas = (): Key[] => {
       : [];
   });
 };
-/** All of a workspace's, its own first. One it has an account of its own at is never asked on raea's. */
+/** All of a workspace's, its own first. One it has an account of its own at is never asked on renderfarm's. */
 export function makersOf(file: string): (Key & { yours: boolean })[] {
   const own = secret<Key[]>(file, []).read();
   return [
     ...own.map((k) => ({ ...k, yours: true })),
-    ...raeas()
+    ...renderfarms()
       .filter((k) => !own.some((o) => o.id === k.id))
       .map((k) => ({ ...k, yours: false })),
   ];
@@ -86,7 +93,7 @@ const ID = "[\\w-]+",
   };
 /** The request as whoever makes it is to have it, or nothing when it's none of a workspace's business. */
 export function onward(k: Key, req: { method: string; path: string; search: string }) {
-  const mock = process.env.RAEA_OUTSIDE,
+  const mock = process.env.RENDERFARM_OUTSIDE,
     ways: [string, string, string][] =
       k.id === "mine"
         ? [["", k.at!.replace(/\/$/, ""), "GET models|POST (images/generations|audio/speech)"]]
@@ -111,7 +118,7 @@ const TRY: Record<Maker, [method: string, url: string, body?: object]> = {
 };
 async function works(k: Key) {
   const [method, to, body] = TRY[k.id],
-    mock = process.env.RAEA_OUTSIDE,
+    mock = process.env.RENDERFARM_OUTSIDE,
     url = mock ? `${mock}/${k.id}/try` : k.id === "mine" ? `${k.at!.replace(/\/$/, "")}${to}` : to,
     r = await fetch(url, {
       method,
@@ -129,7 +136,7 @@ async function works(k: Key) {
   if (r.status === 401 || r.status === 403) throw new Refused(`${name} doesn't know that key`);
 }
 export type Change = { do: "put" | "first" | "away"; id: Maker } & Partial<Key>;
-/** Changes which there are. `far` is whoever may name an address for raea's own server to ask: nobody else, since what's
+/** Changes which there are. `far` is whoever may name an address for renderfarm's own server to ask: nobody else, since what's
  *  near it answers to it. */
 export async function change(file: string, it: Change, far: boolean): Promise<Known[]> {
   const kept = secret<Key[]>(file, []),
@@ -141,12 +148,12 @@ export async function change(file: string, it: Change, far: boolean): Promise<Kn
   else if (it.do === "put") {
     const k: Key = { id: it.id, key: `${it.key ?? ""}`.trim() };
     if (it.id === "mine") {
-      if (!far) throw new Refused("ask raea to add an address of your own");
+      if (!far) throw new Refused("ask renderfarm to add an address of your own");
       k.at = `${it.at ?? ""}`.trim();
       k.price = Math.max(0, +(it.price ?? 0) || 0);
       const { protocol = "" } = URL.canParse(k.at) ? new URL(k.at) : {};
       if (!/^https?:$/.test(protocol)) throw new Refused("that isn't an address");
-      if (process.env.RAEA_URL && protocol !== "https:")
+      if (process.env.RENDERFARM_URL && protocol !== "https:")
         throw new Refused("it has to be an https address");
     } else if (!/^[\x21-\x7e]{8,400}$/.test(k.key)) throw new Refused("that isn't a key");
     await works(k);
@@ -180,7 +187,7 @@ export function programs(file: string, of: string) {
       if (!is) throw new Refused("it needs a name");
       if (all.some((p) => p.name === is)) throw new Refused(`there's a ${is} already`);
       if (!(most > 0)) throw new Refused("say what it may spend in a month");
-      const key = `raea_${of}_${Buffer.from(crypto.getRandomValues(new Uint8Array(24))).toString("hex")}`,
+      const key = `renderfarm_${of}_${Buffer.from(crypto.getRandomValues(new Uint8Array(24))).toString("hex")}`,
         p = { name: is, most, by, since: new Date().toISOString(), ends: key.slice(-4) };
       kept.write([...all, { ...p, hash: hashed(key) }]);
       return { ...p, key };
@@ -193,7 +200,7 @@ export function programs(file: string, of: string) {
 /** The workspace a key says it's of, which is only to know where to look it up. */
 export const placeOf = (req: Request) => {
   const [, key, of] =
-    /^Bearer (raea_(.+)_[0-9a-f]{48})$/.exec(req.headers.get("authorization") ?? "") ?? [];
+    /^Bearer (renderfarm_(.+)_[0-9a-f]{48})$/.exec(req.headers.get("authorization") ?? "") ?? [];
   return key ? { key, of } : undefined;
 };
 /** What Settings asks of both, for somebody who runs the workspace. */

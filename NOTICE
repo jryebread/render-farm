@@ -1,0 +1,18 @@
+Render Farm
+===========
+
+Render Farm is a personal fork of raea ("Render Anything Engine") by shinyobjectz:
+https://github.com/shinyobjectz/raea
+
+This repository: https://github.com/jryebread/render-farm
+
+Imported from upstream commit 549d8bea9462a7d19fd72e60992d7f06f7461ace
+(package version 0.3.1, default branch).
+
+The LICENSE file and its copyright notice are unchanged. The software remains
+under FSL-1.1-ALv2. Use is for personal, non-competing purposes, as that
+license allows.
+
+Upstream product names, installer hosts, and websites (raea, Render Anything,
+raea.io, renderanything.ai) belong to the original project and are not this
+fork's own.

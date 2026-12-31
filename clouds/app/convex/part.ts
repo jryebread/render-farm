@@ -1,4 +1,4 @@
-// The way in to a client's part, for the raea server that workspace is on. Its key only opens that workspace's: it's made from
+// The way in to a client's part, for the renderfarm server that workspace is on. Its key only opens that workspace's: it's made from
 // ours and the workspace's name (sdk/own.ts makes the same).
 import { ConvexError, v } from "convex/values";
 import { components } from "./_generated/api.js";
@@ -9,7 +9,7 @@ const bytes = (t: string) => new TextEncoder().encode(t);
 async function its({ of, key }: { of: string; key: string }) {
   const by = await crypto.subtle.importKey(
       "raw",
-      bytes(env.RAEA_KEY),
+      bytes(env.RENDERFARM_KEY),
       { name: "HMAC", hash: "SHA-256" },
       false,
       ["verify"],
@@ -57,7 +57,7 @@ const used = {
   ...{ name: v.string(), by: v.string(), had: v.string() },
   given: v.record(v.string(), v.string()),
 };
-/** What raea is to ask elsewhere before a tool can do its work. */
+/** What renderfarm is to ask elsewhere before a tool can do its work. */
 export const asks = query({
   args: used,
   handler: async (ctx, { of, key, ...args }): Promise<string> => {

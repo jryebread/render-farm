@@ -6,7 +6,7 @@ icon: M4 15v4h16v-4M12 4v10M8.5 10.5L12 14l3.5-3.5
 ## Use it
 
 ```tsx
-import { Dropzone, FileButton } from "@/components/raea/dropzone";
+import { Dropzone, FileButton } from "@/components/renderfarm/dropzone";
 
 <Dropzone onFiles={add}>
   <FileButton icon="plus" accept="image/*,video/*" multiple onFiles={add}>Add files</FileButton>

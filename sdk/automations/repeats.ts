@@ -1,5 +1,5 @@
 // A phrase started over: "this is- this is" keeps the last go.
-import { automation, remove } from "raea/automation";
+import { automation, remove } from "renderfarm/automation";
 const plain = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
 export default automation(({ words }, { longest = 6 }) => {
   const out = [];

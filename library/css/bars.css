@@ -1,4 +1,4 @@
-.raea-meter {
+.renderfarm-meter {
   display: flex;
   gap: 2px;
   width: 100%;
@@ -27,7 +27,7 @@
     }
   }
 }
-.raea-row > .raea-meter {
+.renderfarm-row > .renderfarm-meter {
   flex: none;
   width: 112px;
   height: 4px;
@@ -36,7 +36,7 @@
     text-align: right;
   }
 }
-.raea-bars {
+.renderfarm-bars {
   --columns: 128px minmax(40px, 1fr) minmax(40px, auto);
   display: flex;
   flex-direction: column;
@@ -57,10 +57,10 @@
   [data-dim] {
     opacity: 0.55;
   }
-  .raea-meter {
+  .renderfarm-meter {
     overflow: visible;
   }
-  .raea-meter i {
+  .renderfarm-meter i {
     min-width: 4px;
     border-radius: inherit;
   }

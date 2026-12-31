@@ -11,7 +11,7 @@ import "../css/stories.css";
 
 /** Tall cards in a row, to go along. */
 export const Stories = (p: JSX.IntrinsicElements["section"]) => (
-  <section {...omit(p, "children")} class={["raea raea-stories", p.class]}>
+  <section {...omit(p, "children")} class={["renderfarm renderfarm-stories", p.class]}>
     {p.children}
   </section>
 );
@@ -56,7 +56,7 @@ export function Story(p: StoryProps) {
       type="button"
       onClick={() => p.onOpen?.()}
       {...omit(p, ...OWN)}
-      class={["raea raea-story", p.class]}
+      class={["renderfarm renderfarm-story", p.class]}
       data-starting={p.busy && !p.still ? "" : undefined}
       data-reads={p.reads ? "" : undefined}
       data-unread={p.unread ? "" : undefined}
@@ -124,7 +124,7 @@ export const StoryButton = (p: StoryButtonProps) => {
       type="button"
       onClick={() => p.onOpen?.()}
       {...omit(p, "title", "icon", "stills", "onOpen")}
-      class={["raea raea-story", p.class]}
+      class={["renderfarm renderfarm-story", p.class]}
       data-kind={p.icon ? "new" : "pile"}
     >
       <Show

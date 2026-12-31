@@ -59,7 +59,7 @@ const asked = [],
     },
   }),
   back = lend({
-    RAEA_OUTSIDE: `${others.url}`.replace(/\/$/, ""),
+    RENDERFARM_OUTSIDE: `${others.url}`.replace(/\/$/, ""),
     OPENROUTER_API_KEY: "brain-key",
     CARTESIA_API_KEY: "voice-key",
     COMPOSIO_API_KEY: "apps-key",

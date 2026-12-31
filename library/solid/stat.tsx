@@ -23,7 +23,7 @@ export const Stat = (p: StatProps) => (
     disabled={!p.onOpen}
     onClick={() => p.onOpen?.()}
     {...omit(p, "says", "label", "icon", "tone", "onOpen")}
-    class={["raea raea-stat", p.class]}
+    class={["renderfarm renderfarm-stat", p.class]}
     data-tone={p.tone}
   >
     {p.icon && <Icon name={p.icon} />}
@@ -32,7 +32,7 @@ export const Stat = (p: StatProps) => (
 );
 /** Numbers that are the point: a card each, across the whole line. */
 export const Stats = (p: JSX.IntrinsicElements["div"]) => (
-  <div {...omit(p, "children")} class={["raea raea-stats", p.class]}>
+  <div {...omit(p, "children")} class={["renderfarm renderfarm-stats", p.class]}>
     {p.children}
   </div>
 );

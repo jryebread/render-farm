@@ -24,7 +24,12 @@ export const Segment = <T extends string>({
   className,
   ...rest
 }: SegmentProps<T>) => (
-  <span role="group" {...rest} aria-label={label} className={cx("raea raea-segment", className)}>
+  <span
+    role="group"
+    {...rest}
+    aria-label={label}
+    className={cx("renderfarm renderfarm-segment", className)}
+  >
     {items.map((i) => (
       <button key={i.id} type="button" aria-pressed={i.id === value} onClick={() => onChange(i.id)}>
         {i.icon && <Icon name={i.icon} />}

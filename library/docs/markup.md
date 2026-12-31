@@ -6,7 +6,7 @@ icon: M4 5h16v14H4zM8 14c2-5 3 2 5-2s2-1 3 0
 ## Use it
 
 ```tsx
-import { Marks, Markup } from "@/components/raea/markup";
+import { Marks, Markup } from "@/components/renderfarm/markup";
 
 <div style={{ position: "relative" }}>
   <img src="/frame.jpg" alt="The frame at 0:04" />

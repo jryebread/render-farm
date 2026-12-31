@@ -10,7 +10,7 @@ import { arrange, axes, entries, named, spoken, summary } from "../../ui/arrange
 import { page } from "../../ui/page.ts";
 import { clear } from "./clear.mjs";
 
-const root = mkdtempSync(join(tmpdir(), "raea-page-"));
+const root = mkdtempSync(join(tmpdir(), "renderfarm-page-"));
 after(() => clear(root));
 
 test("the page builds, and is for a browser", async () => {
@@ -54,7 +54,7 @@ test("a matrix: the first factor across, the rest nested down, and one every vid
 });
 
 test("where a video stands follows from what was done", async () => {
-  const p = open(join(root, "raea.db")),
+  const p = open(join(root, "renderfarm.db")),
     sam = { by: "person", who: "sam" },
     agent = { by: "agent", who: "agent" },
     stands = () => videosOf(p).map((v) => v.standing);

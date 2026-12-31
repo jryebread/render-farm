@@ -37,13 +37,16 @@ export function Chip(p: ChipProps) {
           aria-pressed={p.value === undefined ? undefined : p.value ? "true" : "false"}
           onClick={() => p.onChange?.(!p.value)}
           {...rest}
-          class={["raea raea-chip", p.class]}
+          class={["renderfarm renderfarm-chip", p.class]}
         >
           <Inside />
         </button>
       }
     >
-      <span {...(rest as JSX.IntrinsicElements["span"])} class={["raea raea-chip", p.class]}>
+      <span
+        {...(rest as JSX.IntrinsicElements["span"])}
+        class={["renderfarm renderfarm-chip", p.class]}
+      >
         <Inside />
         <IconButton
           icon="close"

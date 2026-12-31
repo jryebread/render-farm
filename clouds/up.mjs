@@ -14,11 +14,11 @@ export function token(email, key) {
   return `${said}.${sign("sha256", Buffer.from(said), createPrivateKey(key)).toString("base64url")}`;
 }
 
-/** What raea's own servers say to a client's database. */
+/** What renderfarm's own servers say to a client's database. */
 export const talks =
   (site, key) =>
   async (what, args, as = key) => {
-    const r = await fetch(`${site}/raea`, {
+    const r = await fetch(`${site}/renderfarm`, {
       method: "POST",
       headers: { authorization: `Bearer ${as}` },
       body: JSON.stringify({ do: what, ...args }),
@@ -68,7 +68,7 @@ export async function up(dir, { quiet = false } = {}) {
   delete env.CONVEX_DEPLOY_KEY;
   if (!existsSync(kept)) {
     const { signs, env } = signer(),
-      its = { raea: randomUUID(), signs };
+      its = { renderfarm: randomUUID(), signs };
     // two that begin at once are after the same ports, until each has ports of its own
     for (let i = 0; ; i++)
       try {
@@ -82,7 +82,9 @@ export async function up(dir, { quiet = false } = {}) {
       config = JSON.parse(readFileSync(at, "utf8"));
     config.ports = await free();
     writeFileSync(at, JSON.stringify(config));
-    const all = Object.entries({ RAEA_KEY: its.raea, ...env }).map(([k, x]) => `${k}='${x}'`);
+    const all = Object.entries({ RENDERFARM_KEY: its.renderfarm, ...env }).map(
+      ([k, x]) => `${k}='${x}'`,
+    );
     convexSays(all.join("\n"), "env", "set");
     mkdirSync(join(dir, ".convex"), { recursive: true });
     writeFileSync(kept, JSON.stringify(its), { mode: 0o600 });
@@ -132,11 +134,11 @@ export async function up(dir, { quiet = false } = {}) {
   );
   return {
     url: urls.CONVEX_URL,
-    key: its.raea,
+    key: its.renderfarm,
     signs: its.signs,
     as: (email) => token(email, its.signs),
     convex,
-    raea: talks(urls.CONVEX_SITE_URL, its.raea),
+    renderfarm: talks(urls.CONVEX_SITE_URL, its.renderfarm),
     stop,
   };
 }

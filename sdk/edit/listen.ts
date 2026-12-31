@@ -1,4 +1,4 @@
-// Works beside the rest of raea: listens to a file once, for its words where nobody gave them, whose voice says each
+// Works beside the rest of renderfarm: listens to a file once, for its words where nobody gave them, whose voice says each
 // sentence, and what else is heard. Groq's Whisper has the words where there's a key, and nothing stands in for it; with
 // none, TinyASR does, on this computer. Times are in seconds until read.ts has put them right.
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -74,7 +74,7 @@ export function holes(words: Raw[], talk: [from: number, to: number][], long: nu
  *  at times that can't be. So it's given one piece at a time. It hears a piece again when it still goes round in circles,
  *  and in two halves when it left out what somebody said. */
 export async function groq(x: Float32Array): Promise<Raw[]> {
-  const dir = mkdtempSync(join(tmpdir(), "raea-heard-")),
+  const dir = mkdtempSync(join(tmpdir(), "renderfarm-heard-")),
     all = [...pieces(x, 28 * HZ)],
     out: Raw[][] = [],
     talk: [number, number][] = [];

@@ -6,7 +6,7 @@ icon: M4 5h6v14H4zM14 5h6v14h-6zM12 10v4
 ## Use it
 
 ```tsx react
-import { Divider } from "@/components/raea/divider";
+import { Divider } from "@/components/renderfarm/divider";
 
 <div style={{ display: "grid", gap: 24, gridTemplateColumns: `minmax(0, 1fr) ${width}px` }}>
   <main />
@@ -22,7 +22,7 @@ import { Divider } from "@/components/raea/divider";
 ```
 
 ```tsx solid
-import { Divider } from "@/components/raea/divider";
+import { Divider } from "@/components/renderfarm/divider";
 
 <div style={{ display: "grid", gap: "24px", "grid-template-columns": `minmax(0, 1fr) ${width()}px` }}>
   <main />

@@ -1,4 +1,4 @@
-import { rules } from "@raea/clouds/part";
+import { rules } from "@renderfarm/clouds/part";
 import type { DataModel } from "./_generated/dataModel.js";
 import { chosen, waiting } from "./settings.js";
 

@@ -20,7 +20,7 @@ const LIMIT = 5000,
   MOST = 1e6,
   own = fileURLToPath(new URL("../automations/", import.meta.url));
 
-/** The project's own automations/NAME.ts, or else raea's. */
+/** The project's own automations/NAME.ts, or else renderfarm's. */
 export const fileOf = (dir: string, name: string) =>
   [join(dir, "automations", `${name}.ts`), join(own, `${name}.ts`)].find(
     (f) => /^[\w-]+$/.test(name) && existsSync(f),
@@ -47,17 +47,17 @@ export async function runAutomation(
       minify: { whitespace: true },
       plugins: [
         {
-          name: "raea",
+          name: "renderfarm",
           setup(b) {
-            b.onResolve({ filter: /^raea\/automation$/ }, () => ({
-              path: "raea",
-              namespace: "raea",
+            b.onResolve({ filter: /^renderfarm\/automation$/ }, () => ({
+              path: "renderfarm",
+              namespace: "renderfarm",
             }));
-            b.onLoad({ filter: /.*/, namespace: "raea" }, () => ({
+            b.onLoad({ filter: /.*/, namespace: "renderfarm" }, () => ({
               contents: HELPERS,
               loader: "js",
             }));
-            // what it's made of is its space's, or raea's own
+            // what it's made of is its space's, or renderfarm's own
             b.onLoad({ filter: /.*/ }, ({ path }) => {
               if (![dirname(dir), own].some((d) => `${real(path)}/`.startsWith(`${real(d)}/`)))
                 throw new Error(`${path} is outside its space`);

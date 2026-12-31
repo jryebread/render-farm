@@ -1,4 +1,4 @@
-.raea-stat {
+.renderfarm-stat {
   --c: var(--soft);
   display: inline-flex;
   align-items: center;
@@ -11,7 +11,7 @@
   white-space: nowrap;
   vertical-align: -5px;
   transition: background var(--quick);
-  .raea-icon {
+  .renderfarm-icon {
     width: 13px;
     color: var(--c);
   }
@@ -35,12 +35,12 @@
     opacity: 1;
   }
 }
-.raea-stats {
+.renderfarm-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
   gap: 12px;
   padding: 8px 0;
-  .raea-stat {
+  .renderfarm-stat {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 4px 6px;
@@ -55,7 +55,7 @@
       font: var(--figure);
       letter-spacing: -0.02em;
     }
-    .raea-icon {
+    .renderfarm-icon {
       width: 14px;
     }
     &:hover:enabled {

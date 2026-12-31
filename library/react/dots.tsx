@@ -43,7 +43,7 @@ export function Dots({ rows, onOpen, format, words, className, ...rest }: DotsPr
     ticks = (one: (t: number, left: string) => ReactNode) =>
       line.ticks.map((t) => one(t, `${line.at(t)}%`));
   return (
-    <div {...rest} className={cx("raea raea-dots", className)}>
+    <div {...rest} className={cx("renderfarm renderfarm-dots", className)}>
       {rows.map((row) => {
         const named = lanes(
           row.items.filter((x) => x.named),

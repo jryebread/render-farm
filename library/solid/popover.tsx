@@ -18,7 +18,7 @@ export function Popover(p: PopoverProps) {
         popover="auto"
         {...omit(p, "button", "children")}
         id={id}
-        class={["raea raea-popover", p.class]}
+        class={["renderfarm renderfarm-popover", p.class]}
       >
         {p.children}
       </div>

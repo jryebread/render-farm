@@ -109,11 +109,12 @@ const film = Buffer.alloc(150_000, "footage "),
     },
   });
 const back = lend({
-  RAEA_OUTSIDE: `${others.url}`.replace(/\/$/, ""),
+  RENDERFARM_OUTSIDE: `${others.url}`.replace(/\/$/, ""),
   RESEND_API_KEY: "mail-key",
   COMPOSIO_API_KEY: "apps-key",
   ZERNIO_API_KEY: "posts-key",
-  RAEA_MODELS: process.env.RAEA_MODELS ?? join(process.env.HOME, ".cache/raea/models"),
+  RENDERFARM_MODELS:
+    process.env.RENDERFARM_MODELS ?? join(process.env.HOME, ".cache/renderfarm/models"),
 });
 const { serve } = await import("../../sdk/serve.ts");
 const { command } = await import("../../sdk/edit/commands.ts");
@@ -131,7 +132,7 @@ after(() => {
 const ask = async (path, body, who) => {
   const r = await fetch(new URL(`@oak/${path}`, s.url), {
     ...(body && { method: "POST", body: JSON.stringify(body) }),
-    headers: who ? { "x-raea-guest": encodeURIComponent(who) } : {},
+    headers: who ? { "x-renderfarm-guest": encodeURIComponent(who) } : {},
   });
   return {
     status: r.status,
@@ -215,7 +216,10 @@ test("a step that sends says why it can't on a computer nobody can reach", async
 
 test("what a step names is sent once each, the client's yes moves it on, and the files go to their folder", async () => {
   const { send } = await import("../../sdk/send.ts");
-  Object.assign(process.env, { RAEA_AT: "https://raea.example/@oak/", RAEA_WORKSPACE: "oak" });
+  Object.assign(process.env, {
+    RENDERFARM_AT: "https://renderfarm.example/@oak/",
+    RENDERFARM_WORKSPACE: "oak",
+  });
   await send(may, () => {});
   const mail = asked.filter((a) => a.at === "/mail/emails");
   assert.equal(mail.length, 1);
@@ -223,14 +227,14 @@ test("what a step names is sent once each, the client's yes moves it on, and the
     [mail[0].body.to, mail[0].body.reply_to, mail[0].key],
     [["kim@cedar.example"], "ann@oak.example", "Bearer mail-key"],
   );
-  assert.match(mail[0].body.text, /https:\/\/raea\.example\/@oak\/for\/[\w-]{24}\//);
+  assert.match(mail[0].body.text, /https:\/\/renderfarm\.example\/@oak\/for\/[\w-]{24}\//);
   const said = asked.find((a) => a.at.endsWith("SLACK_SEND_MESSAGE")).body;
   assert.deepEqual(
     [said.user_id, said.connected_account_id, said.arguments.channel],
     ["oak", "slack", "#cedar"],
   );
   assert.equal((await command("stage", [], {}, may)).at, "them");
-  delete process.env.RAEA_AT;
+  delete process.env.RENDERFARM_AT;
   const [video] = (await ask(`${link}api/cedar/videos`, {})).is;
   assert.equal(
     video.versions.at(-1).file,
@@ -250,14 +254,14 @@ test("what a step names is sent once each, the client's yes moves it on, and the
   assert.equal((await sends()).length, 1, "a yes from the client posts nothing");
   await ask("api/cedar/work", { project: "may" });
   await until(async () => (await sends()).filter((j) => j.state === "failed").length === 2);
-  process.env.RAEA_AT = "https://raea.example/@oak/";
+  process.env.RENDERFARM_AT = "https://renderfarm.example/@oak/";
   await send(may, () => {});
   const up = asked.filter((a) => a.at.endsWith("UPLOAD_FROM_URL"));
   assert.equal(up.length, 1);
   assert.equal(up[0].body.arguments.parent_folder_id, "new May");
   assert.match(
     up[0].body.arguments.source_url,
-    /^https:\/\/raea\.example\/@oak\/for\/.*\/files\/cedar\/may\/two\.png$/,
+    /^https:\/\/renderfarm\.example\/@oak\/for\/.*\/files\/cedar\/may\/two\.png$/,
   );
   const [post, ...more] = asked.filter((a) => a.at === "/zernio/posts");
   assert.deepEqual(
@@ -265,9 +269,9 @@ test("what a step names is sent once each, the client's yes moves it on, and the
     [0, [{ platform: "instagram", accountId: "insta-p" }], up[0].body.arguments.source_url],
   );
   assert.equal((await command("stage", [], {}, may)).at, undefined);
-  delete process.env.RAEA_AT;
+  delete process.env.RENDERFARM_AT;
   // which post it became is kept, so how it does can be read
-  const p = open(join(root, "oak/cedar/raea.db"), may);
+  const p = open(join(root, "oak/cedar/renderfarm.db"), may);
   assert.deepEqual(p.log().findLast((e) => e.op === "share" && e.posts).posts, {
     "two.png": "z-post",
   });
@@ -330,7 +334,7 @@ test("files come from an app in parts, whole, and only by this workspace's accou
   );
   assert.ok(readFileSync(join(root, "oak/cedar/files/pic.png")).equals(film));
   await assert.rejects(look("https://www.dropbox.com/home/clips"), /Dropbox isn't connected/);
-  await assert.rejects(look("https://evil.example/x"), /isn't a link raea can open/);
+  await assert.rejects(look("https://evil.example/x"), /isn't a link renderfarm can open/);
 });
 
 test("a report that's sent shows the posts it names, and nothing else that's known", async () => {
@@ -373,10 +377,10 @@ test("a report that's sent shows the posts it names, and nothing else that's kno
   await command("read", ["r1"], { person: "ann" }, week);
   assert.deepEqual(told(), [], "until they've read it");
 
-  // what raea did for ann is news to her, and what she did herself isn't
+  // what renderfarm did for ann is news to her, and what she did herself isn't
   put(`${at}/lane/brief.md`, "---\nname: Lane\nproduct: still\nby: ann\n---\n");
   const { open } = await import("../../sdk/edit/project.ts"),
-    lane = open(join(root, at, "raea.db"), join(root, at, "lane")),
+    lane = open(join(root, at, "renderfarm.db"), join(root, at, "lane")),
     steps = () => news(join(root, "oak")).filter((n) => n.key.startsWith("birch/lane step")).length;
   for (const [by, n] of [
     ["agent", 1],

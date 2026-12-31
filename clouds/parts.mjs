@@ -1,4 +1,4 @@
-// raea's own Convex project, with the parts of the clients that have one put in: each is a component by its workspace's name.
+// renderfarm's own Convex project, with the parts of the clients that have one put in: each is a component by its workspace's name.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,10 +20,10 @@ function kept(from) {
       if (
         path.startsWith(".")
           ? relative(from, join(f.parentPath, path)).startsWith("..")
-          : !/^(convex\/(server|values)|@raea\/clouds\/part)$/.test(path)
+          : !/^(convex\/(server|values)|@renderfarm\/clouds\/part)$/.test(path)
       )
         throw new Error(
-          `convex/${it} brings in ${path}: a part has its own files, convex/server, convex/values and @raea/clouds/part`,
+          `convex/${it} brings in ${path}: a part has its own files, convex/server, convex/values and @renderfarm/clouds/part`,
         );
   }
 }
@@ -52,7 +52,7 @@ export function assemble(to, parts) {
     `import { defineApp } from "convex/server";
 import { v } from "convex/values";
 ${names.map((n) => `import ${n} from "../parts/${n}/convex.config.js";\n`).join("")}
-const app = defineApp({ env: { RAEA_KEY: v.string() } });
+const app = defineApp({ env: { RENDERFARM_KEY: v.string() } });
 ${names.map((n) => `app.use(${n});\n`).join("")}export default app;
 `,
   );

@@ -1,4 +1,4 @@
-.raea-segment {
+.renderfarm-segment {
   display: inline-flex;
   min-width: 0;
   gap: 2px;
@@ -35,14 +35,14 @@
   }
 }
 /* the chosen one's key slides from where it was, where a browser can tie one thing to another */
-@supports (anchor-scope: --raea-chosen) {
-  .raea-segment {
+@supports (anchor-scope: --renderfarm-chosen) {
+  .renderfarm-segment {
     position: relative;
-    anchor-scope: --raea-chosen;
+    anchor-scope: --renderfarm-chosen;
     &::before {
       position: absolute;
       inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
-      position-anchor: --raea-chosen;
+      position-anchor: --renderfarm-chosen;
       border-radius: var(--mid);
       transition: var(--slow);
       transition-property: top, right, bottom, left;
@@ -57,7 +57,7 @@
       content: "";
     }
     > button[aria-pressed="true"] {
-      anchor-name: --raea-chosen;
+      anchor-name: --renderfarm-chosen;
     }
   }
 }

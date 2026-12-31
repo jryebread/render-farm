@@ -1,4 +1,4 @@
-// raea's page. Its address says where you are: #/space/project/video, or a page of the space's or the workspace's own, whose
+// renderfarm's page. Its address says where you are: #/space/project/video, or a page of the space's or the workspace's own, whose
 // name begins with ~. The rail is always there.
 import { render } from "@solidjs/web";
 import { createMemo, createSignal, For, Loading, Match, Show, Switch } from "solid-js";

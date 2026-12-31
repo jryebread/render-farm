@@ -155,21 +155,24 @@ beforeAll(async () => {
   );
   put("oak/identities/cup/cup.png", "x");
   back = lend({
-    ...{ RAEA_OUTSIDE: `${there.url}`.replace(/\/$/, ""), RAEA_HOME: join(root, "home") },
-    ...{ MADE_API_KEY: "raeas-key", FAL_KEY: undefined, OPENROUTER_API_KEY: "brains-key" },
-    ...{ RAEA_MAKERS: "made", RAEA_MAKER_AT: undefined, RAEA_DOOR: undefined },
-    ...{ WORKOS_API_KEY: undefined, WORKOS_CLIENT_ID: undefined, RAEA_URL: undefined },
+    ...{
+      RENDERFARM_OUTSIDE: `${there.url}`.replace(/\/$/, ""),
+      RENDERFARM_HOME: join(root, "home"),
+    },
+    ...{ MADE_API_KEY: "renderfarms-key", FAL_KEY: undefined, OPENROUTER_API_KEY: "brains-key" },
+    ...{ RENDERFARM_MAKERS: "made", RENDERFARM_MAKER_AT: undefined, RENDERFARM_DOOR: undefined },
+    ...{ WORKOS_API_KEY: undefined, WORKOS_CLIENT_ID: undefined, RENDERFARM_URL: undefined },
   });
   ({ gate } = await import("../../sdk/outside.ts"));
   // the door is asked as a workspace asks it: by its socket
   const door = Bun.serve({ unix: join(root, "d.sock"), fetch: (r) => gate("oak", keys)(r) });
-  process.env.RAEA_DOOR = join(root, "d.sock");
+  process.env.RENDERFARM_DOOR = join(root, "d.sock");
   s = { stop: () => door.stop(true) };
   ({ generate } = await import("../../sdk/generate.ts"));
 });
 afterAll(() => {
   s.stop();
-  delete process.env.RAEA_DOOR;
+  delete process.env.RENDERFARM_DOOR;
   back();
   there.stop(true);
   clear(root);
@@ -207,7 +210,7 @@ test("the same line is made by whoever has it, in the words each wants", async (
   expect(await one(w)).toMatchObject({ cost: "$0.30", by: "made.app" });
   expect(sent("POST made/v1/generations").slice(1)).toMatchObject([
     { model: "seedance_2_6_reference", duration: 5, medias: [{ role: "image" }] },
-    "Bearer raeas-key",
+    "Bearer renderfarms-key",
   ]);
   has("fal");
   expect(await one(w)).toMatchObject({ cost: "$0.40", by: "fal.ai, on your own account" });
@@ -323,7 +326,7 @@ test("a workspace asks by its own key, never sees one, and reaches nothing of an
     ["made", false],
   ]);
   expect(who).not.toContain("key");
-  // raea's own account there is for other work, and isn't for making things until raea says so
+  // renderfarm's own account there is for other work, and isn't for making things until renderfarm says so
   expect((await ask("openrouter/videos/models")).status).toBe(503);
   for (const no of [
     ...[
@@ -337,7 +340,7 @@ test("a workspace asks by its own key, never sees one, and reaches nothing of an
     expect([no, (await ask(no)).status]).toEqual([no, 404]);
   expect((await ask("fal/queue/a/b/../../../x", { method: "POST" })).status).not.toBe(200);
 });
-test("a key is tried before it's kept, and an address is raea's to add", async () => {
+test("a key is tried before it's kept, and an address is renderfarm's to add", async () => {
   const { change } = await import("../../sdk/keys.ts"),
     add = (it, far = false) => change(keys, { do: "put", ...it }, far);
   known = false;
@@ -349,7 +352,7 @@ test("a key is tried before it's kept, and an address is raea's to add", async (
     ...["fal", "openrouter", "made"],
   ]);
   const at = "http://169.254.169.254/latest";
-  await expect(add({ id: "mine", at })).rejects.toThrow("ask raea");
+  await expect(add({ id: "mine", at })).rejects.toThrow("ask renderfarm");
   await expect(add({ id: "mine", at: "file:///etc/passwd" }, true)).rejects.toThrow("an address");
   expect((await change(keys, { do: "away", id: "fal" }, false)).map((m) => m.id)).not.toContain(
     "fal",
@@ -389,7 +392,7 @@ test("nobody real is gone by until somebody says they agreed", async () => {
 test("a factor can name who's in it, so a cast is a matrix", async () => {
   const { loaded } = await import("../../sdk/edit/commands.ts"),
     { open } = await import("../../sdk/edit/project.ts"),
-    p = open(join(oak, "cedar/raea.db"), dir);
+    p = open(join(oak, "cedar/renderfarm.db"), dir);
   try {
     expect(loaded(p, { who: "mara", what: "cup", mood: "calm" }).cast).toMatchObject({
       who: { title: "Mara", kind: "person" },
@@ -404,7 +407,7 @@ test("a factor can name who's in it, so a cast is a matrix", async () => {
 // the door, with somebody's program outside it
 const programs = join(root, ".door/programs/oak.json");
 test("a client's own program makes things with a key of its own, and no more than it may", async () => {
-  delete process.env.RAEA_DOOR;
+  delete process.env.RENDERFARM_DOOR;
   const { serve } = await import("../../sdk/serve.ts"),
     it = serve(root, { port: 0, person: "ann" }),
     at = (path, o = {}) => fetch(new URL(path, it.url), o),
@@ -423,7 +426,7 @@ test("a client's own program makes things with a key of its own, and no more tha
         post("@oak/api/programs", { do: "add", name, most }).then((r) => r.json()),
       { key } = await add("Shop", 0.7),
       other = await add("Other", 5);
-    expect(key).toMatch(/^raea_oak_[0-9a-f]{48}$/);
+    expect(key).toMatch(/^renderfarm_oak_[0-9a-f]{48}$/);
     // it's shown once: what's kept can't be turned back into it
     expect(readFileSync(programs, "utf8")).not.toContain(key);
     expect(await (await at("@oak/api/programs")).text()).not.toContain(key.slice(9));
@@ -431,9 +434,15 @@ test("a client's own program makes things with a key of its own, and no more tha
       get = (path, k = key, more = {}) =>
         at(path, { headers: { ...(k && { authorization: `Bearer ${k}` }), ...more } });
     // no key, another workspace's name on it, or a name put on by whoever asks
-    for (const [k, more] of [[""], [key.replace("oak", "elm")], ["", { "x-raea-program": "shop" }]])
+    for (const [k, more] of [
+      [""],
+      [key.replace("oak", "elm")],
+      ["", { "x-renderfarm-program": "shop" }],
+    ])
       expect((await get("v1/identities", k, more)).status).toBe(401);
-    expect((await get("@oak/v1/identities", "", { "x-raea-program": "shop" })).status).toBe(401);
+    expect((await get("@oak/v1/identities", "", { "x-renderfarm-program": "shop" })).status).toBe(
+      401,
+    );
     expect((await get("@oak/files/workspace.md?x", key)).status).toBe(200); // on one's own computer all may
 
     expect(await (await get("v1/identities")).json()).toContainEqual(
@@ -490,10 +499,10 @@ test("a client's own program makes things with a key of its own, and no more tha
     expect((await get("v1/identities")).status).toBe(401);
   } finally {
     it.stop();
-    process.env.RAEA_DOOR = join(root, "d.sock");
+    process.env.RENDERFARM_DOOR = join(root, "d.sock");
   }
 }, 60000);
-test("one that was being made when raea stopped is had all the same", async () => {
+test("one that was being made when renderfarm stopped is had all the same", async () => {
   const { programmed } = await import("../../sdk/api.ts"),
     req = (method, path, body) =>
       new Request(`http://x/v1/${path}`, { method, ...(body && { body: JSON.stringify(body) }) }),
@@ -510,7 +519,7 @@ test("one that was being made when raea stopped is had all the same", async () =
     }),
     file = join(oak, ".made", `${id}.json`);
   await until(() => JSON.parse(readFileSync(file, "utf8")).own.going);
-  // another raea, which knows of it only what's written down
+  // another renderfarm, which knows of it only what's written down
   slow = false;
   const next = programmed(oak);
   expect((await ask(next, "GET", `generations/${id}`)).status).toBe("making");

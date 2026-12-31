@@ -1,4 +1,4 @@
-// A film on a page of its own: `raea page` shows it in a browser on this computer and follows every change to it, or writes the
+// A film on a page of its own: `renderfarm page` shows it in a browser on this computer and follows every change to it, or writes the
 // page as a folder, which plays wherever it's put. Both have the same addresses, so there's one page.
 import {
   copyFileSync,
@@ -19,7 +19,7 @@ import { pack, type Site } from "./player";
 
 export type Options = {
   port?: number;
-  /** which video, as raea's --in has it */
+  /** which video, as renderfarm's --in has it */
   which?: string;
   /** with or without Three.js, whatever is in it */
   flat?: boolean;

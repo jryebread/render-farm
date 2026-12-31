@@ -28,7 +28,7 @@ export const Thumb = ({
 }: ThumbProps) => (
   <span
     {...rest}
-    className={cx("raea raea-thumb", className)}
+    className={cx("renderfarm renderfarm-thumb", className)}
     style={{ "--size": size && `${size}px`, ...style } as CSSProperties}
   >
     {src ? <img src={src} alt={label} /> : (children ?? <Icon name={icon} />)}

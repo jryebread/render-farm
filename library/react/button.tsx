@@ -31,7 +31,7 @@ export function Button({
   children,
   ...rest
 }: ButtonProps) {
-  const is = { className: cx("raea raea-button", className), "data-kind": kind },
+  const is = { className: cx("renderfarm renderfarm-button", className), "data-kind": kind },
     inside = (
       <>
         {icon && <Icon name={icon} />}
@@ -84,7 +84,7 @@ export const IconButton = ({
     aria-pressed={value}
     {...rest}
     aria-label={label}
-    className={cx("raea raea-button", className)}
+    className={cx("renderfarm renderfarm-button", className)}
     data-kind={kind}
     data-square=""
   >
@@ -106,7 +106,7 @@ export const Dot = ({ label, count, className, ...rest }: DotProps) => (
     role={label ? "img" : undefined}
     aria-label={label}
     {...rest}
-    className={cx("raea raea-dot", className)}
+    className={cx("renderfarm renderfarm-dot", className)}
     data-count={count === undefined ? undefined : ""}
   >
     {count}

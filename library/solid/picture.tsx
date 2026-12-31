@@ -30,7 +30,7 @@ export function Picture(p: PictureProps) {
     <label
       data-tip={p.label}
       {...omit(p, "label", "src", "round", "name", "size", "onChange", "children")}
-      class={["raea raea-picture", p.class]}
+      class={["renderfarm renderfarm-picture", p.class]}
       style={{ "--size": p.size && `${p.size}px`, ...p.style }}
       data-round={p.round ? "" : undefined}
     >

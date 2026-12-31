@@ -6,7 +6,7 @@ icon: M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.5 20a7.5 7.5 0 0 1 15 0
 ## Use it
 
 ```tsx
-import { Face, Faces } from "@/components/raea/face";
+import { Face, Faces } from "@/components/renderfarm/face";
 
 <Face photo={maya.photo} label="Maya" size={32} />
 <Face><img src="/robot.svg" alt="" /></Face>

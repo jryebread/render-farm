@@ -7,17 +7,19 @@ import { listed, props, type Table } from "./props.ts";
 
 const here = import.meta.dir,
   read = (f: string) => readFileSync(join(here, f), "utf8"),
-  HOME = "https://renderanything.ai";
+  HOME = "https://github.com/jryebread/render-farm";
 export type Name = string;
-/** The variables the parts go by. They're short here, as the app has them. What's handed out has `raea-` in each, so none is
+/** The variables the parts go by. They're short here, as the app has them. What's handed out has `renderfarm-` in each, so none is
  *  somebody else's `--text`. */
 const VARS = new Set(
   readdirSync(join(here, "css")).flatMap(
-    (f) => read(`css/${f}`).match(/(?<=--)(?!raea-)[a-z][\w-]*/g)!,
+    (f) => read(`css/${f}`).match(/(?<=--)(?!renderfarm-)[a-z][\w-]*/g)!,
   ),
 );
 export const named = (t: string) =>
-  t.replace(/(?<![\w-])--([a-z][\w-]*)/g, (was, name) => (VARS.has(name) ? `--raea-${name}` : was));
+  t.replace(/(?<![\w-])--([a-z][\w-]*)/g, (was, name) =>
+    VARS.has(name) ? `--renderfarm-${name}` : was,
+  );
 /** Every part with a page of its own in docs/, as they're listed. */
 export const GROUPS: Record<string, Name[]> = {
   Review: ["matrix", "player", "markup", "comment", "stories", "timeline", "viewer", "compare"],
@@ -87,7 +89,7 @@ export function uses(name: Name, kind: Kind) {
       .trim(),
     // the parts it's shown with, which don't come with it
     here = files(name, kind).map((f) => f.at),
-    also = [...body.matchAll(/components\/raea\/([\w-]+)"/g)]
+    also = [...body.matchAll(/components\/renderfarm\/([\w-]+)"/g)]
       .map(([, n]) => n)
       .filter((n) => !here.includes(`${n}.tsx`) && !here.includes(`${n}.ts`));
   return also.length
@@ -125,7 +127,7 @@ export function told(name: Name, kind: Kind) {
     );
   return `# ${title}, for ${kind === "solid" ? "Solid 2" : "React"}
 
-${says} Part of Render Anything's components, free to use and change (Apache 2.0).
+${says} Part of Render Farm's components, free to use and change (Apache 2.0).
 
 ## Get it
 
@@ -163,7 +165,7 @@ const listOf = (of: Kind[]) =>
           .join("\n")}`,
     )
     .join("\n\n");
-const FOLDER = "components/raea";
+const FOLDER = "components/renderfarm";
 
 /** All it's made of. They're in one folder there, so what they import is beside them. */
 export const files = (name: Name, kind: Kind) =>
@@ -187,7 +189,7 @@ to=${FOLDER}
 new=$(mktemp -d)
 trap 'rm -rf "\${new:?}"' EXIT
 ${files(name, kind)
-  .map((f) => `cat >"$new/${f.at}" <<'RAEA_END'\n${f.is.trimEnd()}\nRAEA_END`)
+  .map((f) => `cat >"$new/${f.at}" <<'RENDERFARM_END'\n${f.is.trimEnd()}\nRENDERFARM_END`)
   .join("\n")}
 for f in "$new"/*; do
   has=$to/$(basename "$f")
@@ -235,7 +237,7 @@ export async function build(out: string) {
     JSON.stringify(
       {
         $schema: "https://ui.shadcn.com/schema/registry.json",
-        name: "raea",
+        name: "renderfarm",
         homepage: `${HOME}/components`,
         items: all.map((x) => ({ ...x, files: x.files.map(({ content: _, ...f }) => f) })),
       },
@@ -254,7 +256,7 @@ export async function build(out: string) {
   );
   await write(
     "components/llms.txt",
-    `# Render Anything's components\n\n> Parts for apps where people make, compare and approve creative work. React and Solid 2, Apache 2.0.\n\nAll of them at once: ${kinds(
+    `# Render Farm's components\n\n> Parts for apps where people make, compare and approve creative work. React and Solid 2, Apache 2.0.\n\nAll of them at once: ${kinds(
       ALL,
     )
       .map((k) => `[${k === "solid" ? "Solid" : "React"}](${HOME}/components/${item(ALL, k)}.md)`)

@@ -1,5 +1,5 @@
 // A game: a scene with no length. This one also plays itself, which is how you try it and film it with nobody there.
-import { film, game, music, onFrame, onKey, useFactors, useKey, usePointer } from "raea";
+import { film, game, music, onFrame, onKey, useFactors, useKey, usePointer } from "renderfarm";
 import { createSignal, For, Show } from "solid-js";
 
 const ping = music(0.4, (T) => new T.Synth().toDestination().triggerAttackRelease("E5", 0.1, 0));
@@ -54,8 +54,8 @@ function Play(props: { itself?: boolean }) {
     </>
   );
 }
-// raea render game.tsx play.mp4 --in film=yes   the film of it, and --at 0:01,0:05 a look at it
-// raea page game.tsx FOLDER                     the game as a web page; raea play game.tsx is a window
+// renderfarm render game.tsx play.mp4 --in film=yes   the film of it, and --at 0:01,0:05 a look at it
+// renderfarm page game.tsx FOLDER                     the game as a web page; renderfarm play game.tsx is a window
 export default useFactors().film
   ? film({ width: 800, height: 600, fps: 60, frames: 600, view: () => <Play itself /> })
   : game({ width: 800, height: 600, view: () => <Play /> });

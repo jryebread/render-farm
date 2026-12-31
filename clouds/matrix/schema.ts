@@ -36,7 +36,7 @@ export default defineSchema({
     spot,
     file: v.optional(v.string()),
     still: v.optional(v.string()),
-    /** what raea calls it, so that it's sent twice and there once */
+    /** what renderfarm calls it, so that it's sent twice and there once */
     from: v.optional(v.string()),
   })
     .index("n", ["project", "n"])

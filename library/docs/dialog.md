@@ -6,8 +6,8 @@ icon: M3 4h18v16H3zM7 9h10M13 16h4
 ## Use it
 
 ```tsx
-import { Ask } from "@/components/raea/dialog";
-import { Field, Input } from "@/components/raea/field";
+import { Ask } from "@/components/renderfarm/dialog";
+import { Field, Input } from "@/components/renderfarm/field";
 
 {open && (
   <Ask

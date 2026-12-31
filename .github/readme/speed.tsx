@@ -1,12 +1,12 @@
-// The chart in the README: raea render speed.tsx speed.png --at 0:00
-import { film } from "raea";
+// The chart in the README: renderfarm render speed.tsx speed.png --at 0:00
+import { film } from "renderfarm";
 import geist from "../../ui/geist.woff2";
 import serif from "./instrument-serif.ttf";
 import pip from "./pip.svg";
 
 /** The middle of each tool's runs, in seconds: all twelve ads, then all twelve again with a new price. */
 const TIMES: [name: string, all: number, price: number][] = [
-  ["Render Anything", 36.5, 7.9],
+  ["Render Farm", 36.5, 7.9],
   ["Remotion", 728.2, 729.2],
   ["HyperFrames", 861.6, 813],
 ];

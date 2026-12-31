@@ -50,7 +50,7 @@ const all = async (ctx: QueryCtx, id: Id<"project">) => ({
     .collect(),
 });
 
-/** Where a video stands, as raea works it out: sdk/edit/review.ts. */
+/** Where a video stands, as renderfarm works it out: sdk/edit/review.ts. */
 function stands(f: Factors, log: Doc<"log">[]) {
   const versions = log.filter((e) => e.op === "made" && named(e.for) === named(f)),
     last = versions.at(-1);
@@ -210,7 +210,7 @@ export const approve = mutation({
   },
 });
 
-/** What happened after `n`, for raea to act on. */
+/** What happened after `n`, for renderfarm to act on. */
 export const since = query({
   args: { project: v.string(), n: v.number() },
   returns: v.array(

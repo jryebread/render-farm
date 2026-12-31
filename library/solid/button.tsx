@@ -36,7 +36,7 @@ export const Button = (p: ButtonProps) => {
           type="button"
           data-busy={p.busy || undefined}
           {...rest}
-          class={["raea raea-button", p.class]}
+          class={["renderfarm renderfarm-button", p.class]}
           data-kind={p.kind ?? "solid"}
         >
           <Inside />
@@ -45,7 +45,7 @@ export const Button = (p: ButtonProps) => {
     >
       <a
         {...(rest as JSX.IntrinsicElements["a"])}
-        class={["raea raea-button", p.class]}
+        class={["renderfarm renderfarm-button", p.class]}
         data-kind={p.kind ?? "solid"}
         href={p.href}
         target={p.target}
@@ -76,7 +76,7 @@ export const IconButton = (p: IconButtonProps) => (
     aria-pressed={p.value === undefined ? undefined : p.value ? "true" : "false"}
     {...omit(p, "icon", "label", "kind", "value", "children")}
     aria-label={p.label}
-    class={["raea raea-button", p.class]}
+    class={["renderfarm renderfarm-button", p.class]}
     data-kind={p.kind ?? "quiet"}
     data-square=""
   >
@@ -98,7 +98,7 @@ export const Dot = (p: DotProps) => (
     role={p.label ? "img" : undefined}
     aria-label={p.label}
     {...omit(p, "label", "count")}
-    class={["raea raea-dot", p.class]}
+    class={["renderfarm renderfarm-dot", p.class]}
     data-count={p.count === undefined ? undefined : ""}
   >
     {p.count}

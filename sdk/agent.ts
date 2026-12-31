@@ -1,6 +1,6 @@
-// The agent that does a project's work: raea work. Any agent that speaks ACP (agentclientprotocol.com) will do, on the
+// The agent that does a project's work: renderfarm work. Any agent that speaks ACP (agentclientprotocol.com) will do, on the
 // sign-in it already has here. It asks before it runs or changes anything, and it's answered the same whichever it is:
-// raea, and the project's own files. That keeps an honest agent in its place; what holds one that isn't is the container
+// renderfarm, and the project's own files. That keeps an honest agent in its place; what holds one that isn't is the container
 // it's in, since a scene is code.
 import { spawn } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, renameSync, rmSync } from "node:fs";
@@ -18,13 +18,13 @@ import { sandboxed, walls } from "./wall.ts";
 type Agent = {
   /** what it runs as here, if it's installed */
   program: string;
-  /** what speaks ACP for it, which raea fetches the first time, or how it does so itself */
+  /** what speaks ACP for it, which renderfarm fetches the first time, or how it does so itself */
   bridge: string | string[];
   /** the way of working in which it asks first, for one that isn't told to by `env` */
   asks?: string;
   /** the same where no sandbox can hold it, for one that would else rely on its own */
   unheld?: string;
-  /** its sandbox holds whatever it runs, where there's one, and it only asks to be let out for raea render and check */
+  /** its sandbox holds whatever it runs, where there's one, and it only asks to be let out for renderfarm render and check */
   held?: boolean;
   /** what tells the bridge where the program is */
   env?: (program: string) => Record<string, string>;
@@ -34,7 +34,7 @@ type Agent = {
 const HOME = home(),
   SECRETS = ["~/.ssh", "~/.aws", "~/.claude", "~/.codex", "~/.config"];
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url)),
-  read = (name: string) => readFileSync(here(`../skills/raea/${name}`), "utf8");
+  read = (name: string) => readFileSync(here(`../skills/renderfarm/${name}`), "utf8");
 export const AGENTS: Record<string, Agent> = {
   claude: {
     program: "claude",
@@ -48,14 +48,14 @@ export const AGENTS: Record<string, Agent> = {
           settingSources: [],
           strictMcpConfig: true,
           tools: ["Bash", "PowerShell", "Read", "Edit", "Write"],
-          // its shell is held by the system itself, all but raea render and check, since a sandbox has no graphics chip.
-          // where there's no such thing it asks before each, and may run raea only
+          // its shell is held by the system itself, all but renderfarm render and check, since a sandbox has no graphics chip.
+          // where there's no such thing it asks before each, and may run renderfarm only
           sandbox: sandboxed() && {
             enabled: true,
             failIfUnavailable: true,
             autoAllowBashIfSandboxed: true,
             allowUnsandboxedCommands: false,
-            excludedCommands: ["raea render *", "raea check *"],
+            excludedCommands: ["renderfarm render *", "renderfarm check *"],
             network: { allowMachLookup: ["*"] },
             filesystem: {
               allowWrite: [space, HOME],
@@ -104,7 +104,7 @@ export const AGENTS: Record<string, Agent> = {
   // on a key of its own, which its program is given
   qwen: { program: "qwen", bridge: ["--acp"], asks: "default" },
 };
-/** What raea can fetch for somebody who has none of them, from whoever makes it. */
+/** What renderfarm can fetch for somebody who has none of them, from whoever makes it. */
 export const FETCHED: Record<string, string> = {
   claude: "@anthropic-ai/claude-code",
   codex: "@openai/codex",
@@ -137,7 +137,7 @@ async function add(at: string, ...how: string[]): Promise<string | undefined> {
 }
 /** Fetches one. None of what comes with it is run: its program is there as it is. */
 export async function fetched(name: string) {
-  if (!Object.hasOwn(FETCHED, name)) throw new Refused(`raea can't fetch ${name}`);
+  if (!Object.hasOwn(FETCHED, name)) throw new Refused(`renderfarm can't fetch ${name}`);
   const dir = kept(name),
     half = `${dir}.${process.pid}`,
     program = `${name}${process.platform === "win32" ? ".exe" : ""}`,
@@ -178,8 +178,8 @@ async function bridge(name: string, program: string): Promise<string[]> {
   return [process.execPath, join(dir, "node_modules/@agentclientprotocol", short, "dist/index.js")];
 }
 
-/** The line in `/bin/zsh -lc 'raea check'`, when it's exactly that: a shell, one line for it in quotes, and nothing more.
- *  PowerShell's is `"C:\\Program Files\\PowerShell\\7\\pwsh.exe" -Command 'raea check'`. */
+/** The line in `/bin/zsh -lc 'renderfarm check'`, when it's exactly that: a shell, one line for it in quotes, and nothing more.
+ *  PowerShell's is `"C:\\Program Files\\PowerShell\\7\\pwsh.exe" -Command 'renderfarm check'`. */
 function inShell(line: string): string {
   const [, one, two] =
     /^(?:(?:\/usr)?\/bin\/(?:ba|z)?sh -l?c|"C:\\\\(?:Program Files\\\\PowerShell\\\\7\\\\pwsh|[Ww]indows\\\\[Ss]ystem32\\\\WindowsPowerShell\\\\v1\.0\\\\powershell)\.exe" (?:-NoProfile )?-Command) (?:'([^']*)'|"((?:[^"$`\\]|\\["$`\\])*)")$/.exec(
@@ -250,7 +250,9 @@ export function allowed(call: any, dir: string, held = false, space = dir): bool
         .split(/&&|\|\||[|;\n\r]/)
         .map((p) => p.trim())
         .filter(Boolean)
-        .every((p) => /^raea( |$)/.test(p) || looking(p.split(/\s+/).map(back), p, within(space)))
+        .every(
+          (p) => /^renderfarm( |$)/.test(p) || looking(p.split(/\s+/).map(back), p, within(space)),
+        )
     );
   }
   const files = [
@@ -292,7 +294,7 @@ export async function work(
   dir: string,
   name: string | undefined,
   tell: (what: string) => void,
-  what = `${read("work.md")}\n# raea\n${read("SKILL.md").replace(/^---[^]*?---\n/, "")}`,
+  what = `${read("work.md")}\n# renderfarm\n${read("SKILL.md").replace(/^---[^]*?---\n/, "")}`,
   /** all it may write in */
   space = dirname(start(dir)),
   {
@@ -359,11 +361,13 @@ export async function work(
       ...a.env?.(program),
       PATH: `${here("bin")}${delimiter}${process.env.PATH}`,
       ZDOTDIR: here("bin"),
-      RAEA_AGENT: name,
-      RAEA_PERSON: undefined,
-      RAEA_APPS: out.box,
+      RENDERFARM_AGENT: name,
+      RENDERFARM_PERSON: undefined,
+      RENDERFARM_APPS: out.box,
       // what it works with is here already: it asks nothing of others, and has nothing to ask with
-      ...Object.fromEntries(["RAEA_DOOR", "RAEA_HAS", ...SECRET].map((k) => [k, undefined])),
+      ...Object.fromEntries(
+        ["RENDERFARM_DOOR", "RENDERFARM_HAS", ...SECRET].map((k) => [k, undefined]),
+      ),
     },
     stdio: ["pipe", "pipe", "pipe"],
   });

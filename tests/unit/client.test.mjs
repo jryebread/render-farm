@@ -45,11 +45,12 @@ const back = lend({
   WORKOS_API_KEY: "x",
   WORKOS_CLIENT_ID: "y",
   WORKOS_API: `http://localhost:${workos.port}`,
-  RAEA_MODELS: process.env.RAEA_MODELS ?? join(process.env.HOME, ".cache/raea/models"),
+  RENDERFARM_MODELS:
+    process.env.RENDERFARM_MODELS ?? join(process.env.HOME, ".cache/renderfarm/models"),
 });
 const { serve } = await import("../../sdk/serve.ts"),
   { command } = await import("../../sdk/edit/commands.ts");
-process.env.RAEA_AT = "https://raea.example/@oak/";
+process.env.RENDERFARM_AT = "https://renderfarm.example/@oak/";
 const made = {};
 for (const at of ["cedar/may", "cedar/june", "birch/fall", "pine/may"]) {
   const dir = join(root, "oak", at);
@@ -59,7 +60,7 @@ for (const at of ["cedar/may", "cedar/june", "birch/fall", "pine/may"]) {
   if (at !== "cedar/june") await command("share", [], { person: "ann" }, dir);
   await command("made", ["SECRET.png"], {}, dir);
 }
-delete process.env.RAEA_AT;
+delete process.env.RENDERFARM_AT;
 const s = serve(root, { port: 0 });
 after(() => {
   s.stop();
@@ -77,13 +78,13 @@ const signIn = async (email) => {
       });
     return is.headers
       .getSetCookie()
-      .find((c) => c.startsWith("raea="))
+      .find((c) => c.startsWith("renderfarm="))
       .split(";")[0];
   },
   as = async (cookie, path, body, method = body ? "POST" : "GET") => {
     const r = await fetch(new URL(`@oak/${path}`, s.url), {
       method,
-      headers: { cookie, "x-raea-admin": "yes", "x-raea-person": "ann" },
+      headers: { cookie, "x-renderfarm-admin": "yes", "x-renderfarm-person": "ann" },
       ...(body && { body: typeof body === "string" ? body : JSON.stringify(body) }),
     });
     const text = await r.text();
@@ -132,7 +133,7 @@ test("and nothing else, whatever they ask for", async () => {
       "jobs.db",
       "cedar",
       "cedar/space.md",
-      "cedar/raea.db",
+      "cedar/renderfarm.db",
       "cedar/material/plan.md",
       "cedar/may",
       "cedar/may/brief.md",

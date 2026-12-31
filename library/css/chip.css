@@ -1,4 +1,4 @@
-.raea-chip {
+.renderfarm-chip {
   position: relative;
   display: inline-flex;
   flex: none;
@@ -41,7 +41,7 @@
     border: 1.5px solid;
     border-radius: 3px;
   }
-  .raea-face {
+  .renderfarm-face {
     --size: 20px;
   }
   /* a label around an input is a chip too */

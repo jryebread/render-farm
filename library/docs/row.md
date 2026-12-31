@@ -6,9 +6,9 @@ icon: M4 5h16v5H4zM4 14h16v5H4z
 ## Use it
 
 ```tsx
-import { IconButton } from "@/components/raea/button";
-import { Row, Rows } from "@/components/raea/row";
-import { Thumb } from "@/components/raea/thumb";
+import { IconButton } from "@/components/renderfarm/button";
+import { Row, Rows } from "@/components/renderfarm/row";
+import { Thumb } from "@/components/renderfarm/thumb";
 
 <Rows>
   <Row lead={<Thumb src={cut.still} />} title="Summer cut" note="Added today" onOpen={open}>

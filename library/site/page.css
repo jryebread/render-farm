@@ -244,7 +244,7 @@
     align-content: center;
     justify-items: center;
     padding: 40px 32px;
-    > :not(.inline, .raea-button, .raea-segment, .raea-icon) {
+    > :not(.inline, .renderfarm-button, .renderfarm-segment, .renderfarm-icon) {
       width: 100%;
     }
   }
@@ -258,7 +258,7 @@
     label {
       display: grid;
       gap: 6px;
-      &:has(.raea-switch) {
+      &:has(.renderfarm-switch) {
         grid-template-columns: 1fr auto;
         align-items: center;
       }
@@ -469,7 +469,7 @@
     justify-items: center;
     grid-template-columns: minmax(0, 1fr);
   }
-  .live > :not(.inline, .raea-button, .raea-segment, .raea-icon) {
+  .live > :not(.inline, .renderfarm-button, .renderfarm-segment, .renderfarm-icon) {
     width: 100%;
   }
   .grid > section > a {

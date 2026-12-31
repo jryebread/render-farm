@@ -6,7 +6,7 @@ icon: M4 5v14M4 7h12M4 12h16M4 17h7
 ## Use it
 
 ```tsx
-import { Bars, Meter } from "@/components/raea/bars";
+import { Bars, Meter } from "@/components/renderfarm/bars";
 
 <Bars
   items={[

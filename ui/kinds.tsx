@@ -86,7 +86,7 @@ export const Star = (p: {
             type="button"
             class="star no"
             aria-pressed={yes(mine(not()))}
-            data-tip={names(not()) || "raea won’t suggest it again"}
+            data-tip={names(not()) || "renderfarm won’t suggest it again"}
             onClick={() => say("pass", not())}
           >
             <Icon name="close" />
